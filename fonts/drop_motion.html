@@ -9,13 +9,13 @@ h1{font-size:28px;margin:0 18px 0 0}
 .sel button.on{background:#E4283A;color:#fff;border-color:#E4283A}
 .go{all:unset;cursor:pointer;font-weight:800;padding:9px 18px;border-radius:22px;background:#16181D;color:#fff;margin-left:auto}
 a.back{color:#E4283A;font-weight:700;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:16px 40px 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 40px 40px}
 .c{background:#fff;border-radius:18px;padding:16px 18px 12px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.03)}
 .c .lg{height:250px;display:flex;align-items:center;justify-content:center}
 .c b{font-size:18px}.c small{color:#8A8F9C;margin-left:8px}
 svg.logo{width:100%;height:100%;overflow:visible}.rip{opacity:0}
 </style></head><body>
-<header><h1>물방울 g · 움직임 여덟 가지</h1><div class="sel" id="sel"></div><button class="go" id="go">모두 다시 재생</button><a class="back" href="../index.html#11">← 발표로 돌아가기</a></header>
+<header><h1>물방울 g · 움직임 세 가지</h1><div class="sel" id="sel"></div><button class="go" id="go">모두 다시 재생</button><a class="back" href="../index.html#11">← 발표로 돌아가기</a></header>
 <div class="grid" id="grid"></div>
 <script>/*!
  * GSAP 3.15.1
@@ -79,7 +79,8 @@ function defs(svg){let d=svg.querySelector('defs');if(!d){d=el('defs');svg.inser
 /* 축 래퍼: (fx,fy) = 요소 상자 안의 비율 위치를 원점으로 하는 g. 변형은 이 g에만 건다 */
 function pivot(x,fx,fy,b){b=b||x.getBBox();const ox=b.x+b.width*fx,oy=b.y+b.height*fy;
   const o=el('g',{transform:`translate(${ox},${oy})`}),a=el('g',{class:'lxa'}),i=el('g',{transform:`translate(${-ox},${-oy})`});
-  x.parentNode.insertBefore(o,x);o.appendChild(a);a.appendChild(i);i.appendChild(x);a._b=b;return a;}
+  x.parentNode.insertBefore(o,x);o.appendChild(a);a.appendChild(i);i.appendChild(x);a._b=b;
+  const ab=a.getBBox();gsap.set(a,{transformOrigin:`${-ab.x}px ${-ab.y}px`});return a;}
 function maskRise(svg,x){const mv=wrap(x,'lxa'),cg=wrap(mv),b=mv.getBBox(),id='lx'+(uid++),px=b.width*.25;
   const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(el('rect',{x:b.x-px,y:b.y-b.height*3,width:b.width+2*px,height:b.height*4.03}));
   defs(svg).appendChild(cp);cg.setAttribute('clip-path',`url(#${id})`);mv._b=b;mv._cg=cg;return mv;}
@@ -94,60 +95,48 @@ function drawFill(tl,paths,at,o){o=o||{};paths.forEach((p,i)=>{const c=p.getAttr
     .to(p,{fillOpacity:1,duration:.45,ease:'power1.out'},t+d*.72)
     .to(p,{strokeOpacity:0,duration:.35},t+d+.1);});}
 
-/* ── 물방울 g: 여러 갈래 ── */
-const DROP={fall:'떨어져 출렁임',bead:'한 점에서 맺힘',drip:'꼬리에서 똑 떨어짐',fill:'속이 차오름',rise:'물결에서 솟음',stretch:'늘어났다 튕김',ink:'잉크처럼 번짐',swirl:'소용돌이'};
+/* ── 물방울 g: 찌그러짐·사선 이동 없음. 회전·크기는 안쪽 원 중심을 축으로만 ── */
+const DROP={fill:'속이 차오름',ink:'잉크처럼 번짐',swirl:'안쪽 원을 축으로 회전'};
+function holeOf(p){const d=p.getAttribute('d'),parts=d.split(/(?=M)/).filter(s=>s.trim());let best=null;
+  parts.forEach(s=>{const t=el('path',{d:s});p.parentNode.appendChild(t);const b=t.getBBox();t.remove();if(!best||b.width*b.height<best.width*best.height)best=b;});
+  return {x:best.x+best.width/2,y:best.y+best.height/2,r:Math.max(best.width,best.height)/2};}
+function wipe(svg,x,from){const cg=wrap(x,'lxc'),b=cg.getBBox(),id='lx'+(uid++),p=Math.max(b.width,b.height)*.06;
+  const full={x:b.x-p,y:b.y-p,width:b.width+2*p,height:b.height+2*p};
+  const start=from==='bottom'?{x:full.x,y:b.y+b.height+p,width:full.width,height:0}:from==='left'?{x:full.x,y:full.y,width:0,height:full.height}:{x:b.x+b.width/2,y:full.y,width:0,height:full.height};
+  const r=el('rect',start);const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(r);defs(svg).appendChild(cp);cg.setAttribute('clip-path',`url(#${id})`);
+  return {r,start,full};}
 function dropTL(tl,svg,mode){
-  const drp=svg.querySelector('.sy.drop'),bas=[...svg.querySelectorAll('.sy.base')],rps=[...svg.querySelectorAll('.rip')];
-  const b=drp.getBBox(),w=b.width,h=b.height,db=drp.getBoundingClientRect();
-  const near=bas.map(s=>(s.getBoundingClientRect().top-db.bottom)<db.height*.35),anyNear=near.some(x=>x);
-  const P=(fx,fy)=>pivot(drp,fx,fy,b);
-  const baseIn=(at,impact)=>bas.forEach((s,i)=>{const a=pivot(s,.5,0);
-    tl.fromTo(a,{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.6,ease:'expo.out'},at);
-    if(impact!=null&&near[i]){const bh=a._b.height;tl.to(a,{y:bh*.14,scaleY:.8,duration:.11,ease:'power2.out'},impact).to(a,{y:0,scaleY:1,duration:.75,ease:'elastic.out(1.2,.35)'},impact+.11);}});
-  const ripple=at=>{if(!anyNear)return;rps.forEach(r=>{const r2=r.cloneNode();r.parentNode.insertBefore(r2,r);const a=pivot(r,.5,.5),a2=pivot(r2,.5,.5);
-    tl.set([r,r2],{opacity:1},0).fromTo(a,{scale:.35,opacity:0},{keyframes:[{opacity:.95,duration:.02},{scale:1.7,opacity:0,duration:1.1,ease:'power2.out'}]},at)
-      .fromTo(a2,{scale:.3,opacity:0},{keyframes:[{opacity:.6,duration:.02},{scale:1.25,opacity:0,duration:1,ease:'power2.out'}]},at+.26);});};
-  let tL=.6;
-  if(mode==='bead'){const a=P(.5,1);
-    tl.fromTo(a,{scaleX:0,scaleY:0},{keyframes:[{scaleX:.62,scaleY:.78,duration:.4,ease:'power2.out'},{scaleX:1.12,scaleY:.9,duration:.2,ease:'sine.inOut'},{scaleX:.95,scaleY:1.07,duration:.2,ease:'sine.inOut'},{scaleX:1.02,scaleY:.98,duration:.18},{scaleX:1,scaleY:1,duration:.25,ease:'sine.out'}]},.25);
-    baseIn(.1);tL=.6;}
-  else if(mode==='drip'){const f=P(.5,1),a=pivot(drp,.96,.04,b);
-    tl.fromTo(a,{scaleX:.12,scaleY:.08,opacity:0},{keyframes:[{scaleX:.45,scaleY:1.45,opacity:1,duration:.75,ease:'power1.in'},{scaleX:1.12,scaleY:.88,duration:.14,ease:'power2.out'},{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'}]},.15)
-      .fromTo(f,{y:-h*.08},{y:0,duration:.5,ease:'bounce.out'},.85);
-    baseIn(.85,1.0);tL=.85;}
-  else if(mode==='fill'){const ps=[...drp.querySelectorAll('path')];
-    ps.forEach(p=>{const o=p.cloneNode();o.removeAttribute('style');o.setAttribute('fill','none');o.setAttribute('stroke',p.getAttribute('fill')||'#E4283A');o.setAttribute('stroke-width',w*.025);o.setAttribute('stroke-linejoin','round');p.parentNode.appendChild(o);
-      const id='lx'+(uid++),per=w*.5,amp=h*.045,y0=b.y+b.height;let d=`M${b.x-3*w},${y0}`,k=0;for(let x=b.x-3*w;x<b.x+3*w;x+=per/2,k++){d+=` Q${x+per/4},${y0+(k%2?amp:-amp)} ${x+per/2},${y0}`;}
-      d+=` L${b.x+3*w},${b.y+b.height*3} L${b.x-3*w},${b.y+b.height*3}Z`;const wv=el('path',{d});const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(wv);defs(svg).appendChild(cp);
-      tl.call(()=>{p.setAttribute('clip-path',`url(#${id})`);o.style.display='';},null,0)
-        .fromTo(o,{drawSVG:'0%',opacity:1},{drawSVG:'100%',duration:.9,ease:'power2.inOut'},.15)
-        .fromTo(wv,{y:h*.08,x:0},{y:-h*1.14,x:-per*2,duration:1.5,ease:'power1.inOut'},.55)
-        .to(o,{opacity:0,duration:.4},1.9)
-        .call(()=>{p.removeAttribute('clip-path');o.style.display='none';},null,2.35);});
-    baseIn(.05);tL=1.2;}
-  else if(mode==='rise'){const a=P(.5,1);baseIn(.1);ripple(.3);
-    tl.fromTo(a,{y:h*.45,scaleX:.55,scaleY:.15,opacity:0},{keyframes:[{y:-h*.14,scaleX:.9,scaleY:1.15,opacity:1,duration:.45,ease:'power3.out'},{y:0,scaleX:1.08,scaleY:.92,duration:.22,ease:'power2.in'},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.4)'}]},.55);tL=.95;}
-  else if(mode==='stretch'){const a=P(0,.6);
-    tl.fromTo(a,{x:-w*.5,scaleX:.05,scaleY:.55,opacity:0},{keyframes:[{x:0,scaleX:1.28,scaleY:.84,opacity:1,duration:.5,ease:'power3.out'},{scaleX:.9,scaleY:1.08,duration:.2,ease:'sine.inOut'},{scaleX:1.05,scaleY:.97,duration:.18,ease:'sine.inOut'},{scaleX:1,scaleY:1,duration:.3,ease:'sine.out'}]},.2);
-    baseIn(.35);tL=.6;}
-  else if(mode==='ink'){const id='lx'+(uid++),c=el('circle',{cx:b.x+w*.45,cy:b.y+h*.6,r:0});const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(c);defs(svg).appendChild(cp);
-    const a=P(.45,.6),cg=wrap(drp);
-    tl.call(()=>cg.setAttribute('clip-path',`url(#${id})`),null,0)
-      .fromTo(c,{attr:{r:0}},{attr:{r:Math.hypot(w,h)*.85},duration:1.15,ease:'power2.inOut'},.2)
-      .fromTo(a,{scale:.82},{scale:1,duration:1.4,ease:'elastic.out(1,.45)'},.25)
-      .call(()=>cg.removeAttribute('clip-path'),null,1.4);
-    baseIn(.6);tL=.7;}
-  else if(mode==='swirl'){const a=P(.45,.6);
-    tl.fromTo(a,{rotation:-260,scale:0,opacity:0},{rotation:0,scale:1,opacity:1,duration:1.25,ease:'expo.out'},.15);
-    baseIn(.5);tL=.65;}
-  else{const a=P(.45,1),T=.95; // fall
-    tl.fromTo(a,{x:w*.7,y:-h*1.9,rotation:-10,scaleX:.55,scaleY:.72,opacity:0},{x:0,y:-h*.06,rotation:0,scaleX:.9,scaleY:1.12,opacity:1,duration:T-.2,ease:'power2.in'},.2)
-      .to(a,{y:0,scaleX:1.13,scaleY:.85,duration:.12,ease:'power1.out'},T)
-      .to(a,{y:-h*.07,scaleX:.96,scaleY:1.05,duration:.17,ease:'sine.out'},T+.12)
-      .to(a,{y:0,scaleX:1.03,scaleY:.97,duration:.16,ease:'sine.in'},T+.29)
-      .to(a,{scaleX:1,scaleY:1,duration:.4,ease:'elastic.out(1,.4)'},T+.45);
-    baseIn(.25,T);ripple(T+.02);tL=T-.05;}
-  return {tL,origin:db.left+db.width/2};}
+  const drp=svg.querySelector('.sy.drop'),bas=[...svg.querySelectorAll('.sy.base')],path=drp.querySelector('path');
+  const b=drp.getBBox(),w=b.width,h=b.height,db=drp.getBoundingClientRect(),H=holeOf(path);
+  const fx=(H.x-b.x)/w,fy=(H.y-b.y)/h;
+  const lt=[...svg.querySelectorAll('.lt')].map(e=>e.getBoundingClientRect());
+  const sep=lt.length&&db.bottom<=Math.min(...lt.map(r=>r.top))+db.height*.05; // 심볼이 워드마크와 떨어져 있는 형식
+  const ctm=drp.getScreenCTM(),hc=new DOMPoint(H.x,H.y).matrixTransform(ctm);
+  // 물방울 자체
+  let tS=1.0;
+  if(mode==='ink'){const id='lx'+(uid++),c=el('circle',{cx:H.x,cy:H.y,r:0});const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(c);defs(svg).appendChild(cp);
+    const a=pivot(drp,fx,fy,b),cg=wrap(drp,'lxc');cg.setAttribute('clip-path',`url(#${id})`);
+    tl.fromTo(c,{attr:{r:H.r*.6}},{attr:{r:Math.hypot(w,h)*1.05},duration:1.2,ease:'power2.inOut'},.15)
+      .fromTo(a,{scale:.82},{scale:1,duration:1.4,ease:'elastic.out(1,.5)'},.2);tS=1.05;}
+  else if(mode==='swirl'){const a=pivot(drp,fx,fy,b);
+    tl.fromTo(a,{rotation:-300,scale:0,opacity:0},{rotation:0,scale:1,opacity:1,duration:1.35,ease:'expo.out'},.15);tS=.9;}
+  else{ // fill: 윤곽을 긋고, 물결진 수면이 아래에서 위로 차오름
+    const o=path.cloneNode();o.removeAttribute('style');o.setAttribute('fill','none');o.setAttribute('stroke',path.getAttribute('fill')||'#E4283A');o.setAttribute('stroke-width',w*.025);o.setAttribute('stroke-linejoin','round');o.setAttribute('class','lxo');path.parentNode.appendChild(o);
+    const id='lx'+(uid++),per=w*.5,amp=h*.045,y0=b.y+b.height;let d=`M${b.x-3*w},${y0}`,k=0;for(let x=b.x-3*w;x<b.x+3*w;x+=per/2,k++){d+=` Q${x+per/4},${y0+(k%2?amp:-amp)} ${x+per/2},${y0}`;}
+    d+=` L${b.x+3*w},${b.y+b.height*3} L${b.x-3*w},${b.y+b.height*3}Z`;const wv=el('path',{d});const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(wv);defs(svg).appendChild(cp);
+    tl.call(()=>{path.setAttribute('clip-path',`url(#${id})`);o.style.display='';},null,0)
+      .fromTo(o,{drawSVG:'0%',opacity:1},{drawSVG:'100%',duration:.9,ease:'power2.inOut'},.15)
+      .fromTo(wv,{y:h*.08,x:0},{y:-h*1.14,x:-per*2,duration:1.5,ease:'power1.inOut'},.55)
+      .to(o,{opacity:0,duration:.4},1.9)
+      .call(()=>{path.removeAttribute('clip-path');o.style.display='none';},null,2.35);tS=1.3;}
+  // 받침: 늘이지 않고 가운데에서 양옆으로 열리며 드러남
+  const baseAt=sep?(bas.some(s=>{const r=s.getBoundingClientRect();return r.top>Math.max(...lt.map(q=>q.bottom));})?tS+.95:tS-.1):tS-.15;
+  bas.forEach(s=>{const W=wipe(svg,s,'center');tl.fromTo(W.r,{attr:W.start},{attr:W.full,duration:.75,ease:'expo.inOut'},baseAt);});
+  // 떨어진 형식: 안쪽 원 중심에서 신호 고리가 퍼지며 워드마크를 깨움
+  if(sep){const g=drp.parentNode,rr=H.r,sw=w*.014,R=(Math.max(...lt.map(q=>q.right))-Math.min(...lt.map(q=>q.left)))/2/Math.abs(ctm.a),S0=R/rr;
+    [0,.3].forEach((dt,i)=>{const c=el('circle',{cx:H.x,cy:H.y,r:rr,fill:'none',stroke:'#E4283A','stroke-width':sw,opacity:0});g.insertBefore(c,g.firstChild);const a=pivot(c,.5,.5);
+      tl.fromTo(a,{scale:1},{scale:S0*(i?.7:1),duration:1.5,ease:'power2.out'},tS-.1+dt).fromTo(c,{opacity:.6},{opacity:0,duration:1.5,ease:'power1.in'},tS-.1+dt);});}
+  return {tL:sep?tS-.05:tS-.2,origin:hc.x,sep};}
 
 function build(svg,hint,mode){
   const k=kindOf(svg,hint),tl=gsap.timeline({paused:true});
@@ -159,13 +148,13 @@ function build(svg,hint,mode){
   if(k==='drop'){const r=dropTL(tl,svg,mode||LX.dropMode);tL=r.tL;origin=r.origin;}
   else if(sys.length){const sy=sys[0],ps=[...sy.querySelectorAll('path')];
     if(k==='rack'){drawFill(tl,ps.slice(0,1),.1,{d:1.1,sw:.01});
-      ps.slice(1).forEach((p,i)=>{const a=pivot(p,.5,1);tl.fromTo(a,{scaleY:0,opacity:0},{scaleY:1,opacity:1,duration:.6,ease:'back.out(2.2)'},.75+i*.2);});tL=.55;}
+      ps.slice(1).forEach((p,i)=>{const W=wipe(svg,p,'bottom');tl.fromTo(W.r,{attr:W.start},{attr:W.full,duration:.6,ease:'power3.out'},.75+i*.2);});tL=.55;}
     else{const a=pivot(sy,.5,.5);drawFill(tl,ps,.1,{d:1.0});tl.fromTo(a,{scale:.86},{scale:1,duration:1.3,ease:'elastic.out(1,.45)'},.75);tL=.6;}
   }
   if(k==='flow'&&lts.length===1){const r=maskWipe(svg,lts[0]);tl.fromTo(r,{attr:{width:0}},{attr:{width:r._w},duration:1.35,ease:'power3.inOut'},.15);tL=1.2;}
   else if(lts.length){const mv=lts.map(p=>maskRise(svg,p)),W=(Math.max(...xsL)-Math.min(...xsL))||1,o0=origin==null?Math.min(...xsL):origin;
     mv.forEach((m,i)=>{const t=tL+Math.abs(xsL[i]-o0)/W*.5;tl.fromTo(m,{y:m._b.height*1.08},{y:0,duration:1.0,ease:'rise'},t);
-      if(origin!=null){const a=pivot(m.firstChild,.5,1,m._b);tl.fromTo(a,{rotation:xsL[i]<o0?-4:4},{rotation:0,duration:1.0,ease:'rise'},t);}});}
+});}
   if(dot){const b=dot.getBBox(),c=dot.getAttribute('fill')||'#ED1B4E',at=tL+.55,a=pivot(dot,.5,.5,b);
     const ring=el('circle',{cx:b.x+b.width/2,cy:b.y+b.height/2,r:Math.max(b.width,b.height)/2,fill:'none',stroke:c,'stroke-width':Math.max(b.width,b.height)*.06,opacity:0});
     const host=a.parentNode;host.parentNode.insertBefore(ring,host);const ra=pivot(ring,.5,.5);
@@ -181,9 +170,9 @@ function build(svg,hint,mode){
   tl.call(()=>settle(svg),null,tl.duration()+.05);
   return tl;}
 function settle(svg){svg.querySelectorAll('.lxa').forEach(g=>{gsap.set(g,{clearProps:'all'});g.removeAttribute('transform');});
-  svg.querySelectorAll('.kn').forEach(k=>gsap.set(k,{clearProps:'filter'}));svg.querySelectorAll('.rip').forEach(r=>{r.style.opacity='';});gsap.set(svg,{clearProps:'transform'});}
+  svg.querySelectorAll('.kn').forEach(k=>gsap.set(k,{clearProps:'filter'}));svg.querySelectorAll('.lxc').forEach(g=>g.removeAttribute('clip-path'));gsap.set(svg,{clearProps:'transform'});}
 window.LX={
-  dropMode:'fall',DROP,
+  dropMode:'fill',DROP,
   reveal(box,hint,mode){if(!box)return;box.querySelectorAll('svg.logo').forEach(s=>{if(s._tl)s._tl.kill();if(!s._src)s._src=s.innerHTML;else s.innerHTML=s._src;gsap.set(s,{clearProps:'transform'});s._tl=build(s,hint,mode);s._tl.play(0);});},
   cover(svg){if(!svg)return;const ps=[...svg.querySelectorAll('.lt')];if(svg._tl){svg._tl.restart();return;}
     const tl=gsap.timeline({paused:true});
@@ -200,7 +189,7 @@ window.LX={
     tl.fromTo(ps,{drawSVG:'0%',fillOpacity:0},{drawSVG:'100%',duration:1.2,ease:'power2.inOut',stagger:.08},.6)
       .to(ps,{fillOpacity:1,duration:.6,stagger:.08},1.4);svg._tl=tl;},
   head(sec){sec.querySelectorAll('.h2').forEach(h=>{if(!h._sp){h._sp=SplitText.create(h,{type:'words',mask:'words'});}
-    gsap.fromTo(h._sp.words,{yPercent:115,rotation:3},{yPercent:0,rotation:0,duration:1.05,ease:'expo.out',stagger:.045,delay:.12,overwrite:true});});}
+    gsap.fromTo(h._sp.words,{yPercent:115},{yPercent:0,duration:1.05,ease:'expo.out',stagger:.045,delay:.12,overwrite:true});});}
 };
 })();
 </script>
