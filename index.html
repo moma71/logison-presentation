@@ -33,13 +33,14 @@ svg.logo{width:100%;height:100%;overflow:visible}
 .play .sy path{animation:pOn .6s ease both;animation-delay:calc(.25s + var(--j,0)*.22s)}
 .play .tg{animation:fade 1s ease both;animation-delay:1.3s}
 .play .dot{transform-box:fill-box;transform-origin:50% 50%;animation:dotIn .9s cubic-bezier(.3,1.8,.4,1) both;animation-delay:1.0s}
-.play .kn{transform-box:fill-box;transform-origin:50% 50%;animation:knOn 1.2s cubic-bezier(.5,0,.2,1) both;animation-delay:1.1s}
+.play .kn{transform-box:fill-box;transform-origin:50% 50%;animation:knOn .9s cubic-bezier(.3,1.4,.4,1) both,knGlow 1.6s ease-out both;animation-delay:1.1s,1.1s}
+@keyframes knGlow{0%{filter:drop-shadow(0 0 0 rgba(240,138,18,0))}50%{filter:drop-shadow(0 0 18px rgba(240,138,18,.9))}100%{filter:drop-shadow(0 0 0 rgba(240,138,18,0))}}
 @keyframes ltIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @keyframes syIn{0%{opacity:0;transform:scale(.3) rotate(-14deg)}100%{opacity:1;transform:none}}
 @keyframes pOn{from{opacity:0}to{opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes dotIn{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.35)}100%{transform:scale(1)}}
-@keyframes knOn{0%{opacity:0;fill:#16181D;transform:translateX(160%)}55%{opacity:1;fill:#16181D;transform:translateX(0)}100%{fill:#F08A12;transform:translateX(0)}}
+@keyframes knOn{0%{opacity:0;transform:scale(0)}55%{opacity:1;transform:scale(1.15)}75%{transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
 /* 표지 */
 .cover{background:#06080F;color:#fff;align-items:center;justify-content:center;transition:opacity .7s,background 1.2s ease}
 .cover.lit{background:var(--bg);color:var(--ink)}
