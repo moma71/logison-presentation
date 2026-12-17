@@ -26,7 +26,8 @@ html,body{margin:0;height:100%;background:#0B0F1A;overflow:hidden;font-family:Pr
 .s.on .a{opacity:1;transform:none}
 .s.on .d1{transition-delay:.15s}.s.on .d2{transition-delay:.3s}.s.on .d3{transition-delay:.45s}.s.on .d4{transition-delay:.6s}.s.on .d5{transition-delay:.75s}.s.on .d6{transition-delay:.9s}.s.on .d7{transition-delay:1.05s}.s.on .d8{transition-delay:1.2s}
 /* GSAP 사용 시 */
-.gs .s .h2.a{opacity:1;transform:none;transition:none}
+.gs .s .a{opacity:1;transform:none;transition:none}
+.gs .s.on .types .t.win{animation:none}
 .gs .cover .wm .lt{transition:none}
 [data-dir="drop"] .hero{padding-bottom:96px}
 .mot{position:absolute;left:22px;right:22px;bottom:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2}
@@ -177,7 +178,10 @@ svg.logo{width:100%;height:100%;overflow:visible}
 /* 방향 */
 .dir{display:grid;grid-template-columns:1.12fr 1fr;gap:56px;margin-top:30px;flex:1;min-height:0}
 .hero{position:relative;padding:50px 60px;display:flex;align-items:center;justify-content:center;min-height:0}
-.hero .hl{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.hero .hl{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+.hl::after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));mix-blend-mode:overlay;opacity:0;pointer-events:none}
+.hl.sheen::after{animation:sheen 1.1s cubic-bezier(.5,0,.3,1) both}
+@keyframes sheen{0%{left:-30%;opacity:1}100%{left:110%;opacity:1}}
 .hero .hl svg{max-height:100%;max-width:100%}
 .tabs{position:absolute;top:22px;left:24px;display:flex;gap:8px;z-index:2}
 .tabs button{all:unset;cursor:pointer;font-size:19px;font-weight:700;padding:8px 18px;border-radius:20px;background:var(--soft);color:var(--mut)}
@@ -587,7 +591,8 @@ function build(svg,hint,mode){
   const sys=[...svg.querySelectorAll('.sy')],lts=[...svg.querySelectorAll('.lt')],tgs=[...svg.querySelectorAll('.tg')],dot=svg.querySelector('.dot'),kn=svg.querySelector('.kn');
   // 위치는 모든 변형을 걸기 전에 잰다
   const xsL=lts.map(cx),oDot=dot?cx(dot):null,oSy=sys.length?cx(sys[0]):null;
-  tl.fromTo(svg,{scale:.965,transformOrigin:'50% 50%'},{scale:1,duration:2.2,ease:'power3.out'},0);
+  tl.fromTo(svg,{scale:.94,transformOrigin:'50% 50%'},{scale:1,duration:2.8,ease:'expo.out'},0);
+  const gd=guides(svg,lts,sys[0]||svg.querySelector('.sy.drop'));
   let tL=.15,origin=oDot!=null?oDot:oSy;
   if(k==='drop'){const r=dropTL(tl,svg,mode||LX.dropMode);tL=r.tL;origin=r.origin;}
   else if(sys.length){const sy=sys[0],ps=[...sy.querySelectorAll('path')];
@@ -597,7 +602,7 @@ function build(svg,hint,mode){
   }
   if(k==='flow'&&lts.length===1){const r=maskWipe(svg,lts[0]);tl.fromTo(r,{attr:{width:0}},{attr:{width:r._w},duration:1.35,ease:'power3.inOut'},.15);tL=1.2;}
   else if(lts.length){const mv=lts.map(p=>maskRise(svg,p)),W=(Math.max(...xsL)-Math.min(...xsL))||1,o0=origin==null?Math.min(...xsL):origin;
-    mv.forEach((m,i)=>{const t=tL+Math.abs(xsL[i]-o0)/W*.5;tl.fromTo(m,{y:m._b.height*1.08},{y:0,duration:1.0,ease:'rise'},t);
+    mv.forEach((m,i)=>{const t=tL+Math.abs(xsL[i]-o0)/W*.5;m.classList.add('lxm');m.dataset.t=t;tl.fromTo(m,{y:m._b.height*1.08},{y:0,duration:1.0,ease:'rise'},t);
 });}
   if(dot){const b=dot.getBBox(),c=dot.getAttribute('fill')||'#ED1B4E',at=tL+.55,a=pivot(dot,.5,.5,b);
     const ring=el('circle',{cx:b.x+b.width/2,cy:b.y+b.height/2,r:Math.max(b.width,b.height)/2,fill:'none',stroke:c,'stroke-width':Math.max(b.width,b.height)*.025,opacity:0});
@@ -610,13 +615,66 @@ function build(svg,hint,mode){
       .to(kn,{filter:'drop-shadow(0px 0px 0px rgba(240,138,18,0))',duration:1.1,ease:'power2.inOut'},at+.7);}
   if(tgs.length){const mv=tgs.map(t=>wrap(t,'lxa')),xs=mv.map(m=>{const b=m.getBBox();return b.x+b.width/2;}),mid=(Math.min(...xs)+Math.max(...xs))/2;
     tl.fromTo(mv,{x:i=>(xs[i]-mid)*.55,opacity:0},{x:0,opacity:1,duration:1.3,ease:'expo.out',stagger:{each:.012,from:'center'}},tL+.75);}
+  // 설계선: 먼저 그어지고, 로고가 다 서면 사라짐
+  if(gd){tl.fromTo(gd.querySelectorAll('line'),{drawSVG:'50% 50%'},{drawSVG:'0% 100%',duration:.9,ease:'power3.inOut',stagger:.08},0)
+    .to(gd,{opacity:0,duration:.8,ease:'power1.inOut'},tL+1.5);}
+  // 글자: 흐림에서 또렷하게(움직임 잔상)
+  svg.querySelectorAll('.lxm').forEach(m=>{const t=+m.dataset.t||tL;tl.fromTo(m,{filter:`blur(${(m._b.height*.04).toFixed(2)}px)`},{filter:"blur(0px)",duration:.5,ease:'power2.out'},t);});
+  // 빛 한 줄이 가로로 지나감
+  tl.call(()=>{const h=svg.parentNode;if(h){h.classList.remove('sheen');void h.offsetWidth;h.classList.add('sheen');}},null,tL+1.35);
   // 마감: 남은 변형을 모두 지워 원본 자리·간격과 똑같이
   tl.call(()=>settle(svg),null,tl.duration()+.05);
   return tl;}
-function settle(svg){svg.querySelectorAll('.lxa').forEach(g=>{gsap.set(g,{clearProps:'all'});g.removeAttribute('transform');});
+function guides(svg,lts,sym){if(!lts.length)return null;const inv=svg.getScreenCTM().inverse(),pt=(x,y)=>new DOMPoint(x,y).matrixTransform(inv);
+  const rs=lts.map(e=>e.getBoundingClientRect()),top=Math.min(...rs.map(r=>r.top)),bots=rs.map(r=>r.bottom).sort((a,b)=>a-b),bot=bots[Math.floor(bots.length/2)];
+  const vb=svg.viewBox.baseVal,sw=vb.width*.0016,g=el('g',{class:'lxg',stroke:'#E8650F','stroke-width':sw,opacity:.5,fill:'none'});
+  const yT=pt(0,top).y,yB=pt(0,bot).y;[yT,yB].forEach(y=>g.appendChild(el('line',{x1:vb.x,x2:vb.x+vb.width,y1:y,y2:y})));
+  if(sym){const r=sym.getBoundingClientRect(),x=pt(r.left+r.width/2,0).x;g.appendChild(el('line',{x1:x,x2:x,y1:vb.y,y2:vb.y+vb.height}));}
+  svg.insertBefore(g,svg.firstChild);return g;}
+function settle(svg){svg.querySelectorAll('.lxg').forEach(g=>g.remove());svg.querySelectorAll('.lxa').forEach(g=>{gsap.set(g,{clearProps:'all'});g.removeAttribute('transform');});
   svg.querySelectorAll('.kn').forEach(k=>gsap.set(k,{clearProps:'filter'}));svg.querySelectorAll('.lxc').forEach(g=>g.removeAttribute('clip-path'));gsap.set(svg,{clearProps:'transform'});}
+/* ── 쪽 유형별 등장 연출 (흐름: 차분하게 열고 → 쌓아 올리고 → 로고에서 정점 → 풀어 주고 → 차분히 맺음) ── */
+const TYPE={'표지':'open','출발점':'voice','로지슨이 하는 일':'process','로고의 네 가지 길':'concept','우리가 지킨 세 가지':'principle','1차에서 고르신 것':'mapping','현장에 놓아 보면':'mockup','작게 줄여도':'scale','다섯 방향 한눈에':'compare','오늘 정해 주실 것':'close'};
+const q=(s,x)=>[...s.querySelectorAll(x)];
+const PAGE={
+ voice(s,tl){tl.fromTo(q(s,'.need .name'),{opacity:0,y:30},{opacity:1,y:0,duration:1.2,ease:'power3.out'},.5);
+   const qt=s.querySelector('.q');if(qt){if(!qt._sp)qt._sp=SplitText.create(qt,{type:'words'});tl.fromTo(qt._sp.words,{opacity:0,y:18},{opacity:1,y:0,duration:.9,ease:'power2.out',stagger:.16},.8);}
+   tl.fromTo(q(s,'.name > p, .name .avoid'),{opacity:0},{opacity:1,duration:1,stagger:.3},1.9)
+     .fromTo(q(s,'.imp .r'),{opacity:0,x:40},{opacity:1,x:0,duration:.9,ease:'power3.out',stagger:.25},1.4);},
+ process(s,tl){tl.fromTo(q(s,'.flow .info,.flow .track'),{opacity:0,y:20},{opacity:1,y:0,duration:.8,ease:'power2.out',stagger:.15},.4)
+     .fromTo(q(s,'.say .card'),{opacity:0,y:30},{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.35},3.6);},
+ concept(s,tl){const cs=q(s,'.types .t');tl.fromTo(cs,{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.22},.5);
+   cs.forEach((c,i)=>tl.fromTo(q(c,'.crit i.f'),{scale:0},{scale:1,duration:.35,ease:'back.out(3)',stagger:.04},1.0+i*.22));
+   const w=s.querySelector('.t.win');if(w){tl.to(cs.filter(c=>c!==w),{opacity:.5,duration:.8,ease:'power1.inOut'},2.4).to(w,{y:-14,duration:.8,ease:'power3.out'},2.4);}
+   tl.fromTo(q(s,'.lead'),{opacity:0},{opacity:1,duration:1},2.9);},
+ principle(s,tl){tl.fromTo(q(s,'.morph'),{opacity:0,y:30},{opacity:1,y:0,duration:1,ease:'power3.out'},.4);
+   q(s,'.pl .p').forEach((p,i)=>{tl.fromTo(p,{opacity:0,x:50},{opacity:1,x:0,duration:.9,ease:'power3.out'},1.2+i*.45).fromTo(p.querySelector('.n'),{scale:0},{scale:1,duration:.7,ease:'back.out(2.5)'},1.35+i*.45);});},
+ mapping(s,tl){tl.fromTo(q(s,'.picks > *'),{opacity:0,y:-24},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.2},.5)
+     .fromTo(q(s,'.plus'),{clipPath:'inset(0 100% 0 0 round 20px)'},{clipPath:'inset(0 0% 0 0 round 20px)',duration:1.1,ease:'power3.inOut'},1.8)
+     .fromTo(q(s,'.plus .chips span'),{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'back.out(2)',stagger:.15},2.6);},
+ reveal(s,tl){tl.fromTo(q(s,'.hero'),{opacity:0,scale:.985},{opacity:1,scale:1,duration:.5,ease:'power2.out'},0)
+     .fromTo(q(s,'.info2 > *'),{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.18},2.0)
+     .fromTo(q(s,'.vars button'),{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:'power2.out',stagger:.05},2.6)
+     .fromTo(q(s,'.more'),{opacity:0},{opacity:1,duration:.6},3.0);},
+ mockup(s,tl){tl.fromTo(q(s,'.mk .m'),{opacity:0,x:80},{opacity:1,x:0,duration:1,ease:'expo.out',stagger:.3},.4).fromTo(q(s,'.mkbar'),{opacity:0},{opacity:1,duration:.8},1.4);},
+ scale(s,tl){q(s,'.small .c').forEach((c,i)=>{tl.fromTo(c,{opacity:0,y:20},{opacity:1,y:0,duration:.7,ease:'power2.out'},.4+i*.12)
+     .fromTo(q(c,'.z > div'),{opacity:0},{opacity:1,duration:.45,stagger:.35},.9+i*.12);});
+   tl.fromTo(q(s,'.lead'),{opacity:0},{opacity:1,duration:1},2.4);},
+ compare(s,tl){const cs=q(s,'.cmp .c');tl.fromTo(cs,{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.15},.4);
+   cs.forEach((c,i)=>{const lg=c.querySelector('.lg');tl.set(lg,{opacity:0},0).call(()=>{gsap.set(lg,{opacity:1});LX.reveal(lg,i===1?'rack':null);},null,.6+i*.35);});},
+ close(s,tl){tl.fromTo(q(s,'.dec > div'),{opacity:0,y:30},{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.4},.7)
+     .fromTo(q(s,'.steps'),{opacity:0},{opacity:1,duration:.8},2.2)
+     .fromTo(q(s,'.steps > div'),{opacity:.25},{opacity:1,duration:.5,stagger:.35},2.3)
+     .fromTo(q(s,'.endwm'),{opacity:0},{opacity:1,duration:.3},.5);},
+ open(){}
+};
+function page(s){if(s._ptl)s._ptl.kill();const k=s.dataset.dir?'reveal':TYPE[s.dataset.t];LX.head(s);
+  const tl=gsap.timeline();tl.fromTo(q(s,'.eb'),{opacity:0,y:10},{opacity:1,y:0,duration:.7,ease:'power2.out'},0);
+  if(PAGE[k])PAGE[k](s,tl);else tl.fromTo(q(s,'.a:not(.h2):not(.eb)'),{opacity:0,y:30},{opacity:1,y:0,duration:.8,stagger:.12},.3);
+  s._ptl=tl;}
+
 window.LX={
-  dropMode:'fill',DROP,
+  dropMode:'fill',DROP,page,TYPE,
   reveal(box,hint,mode){if(!box)return;box.querySelectorAll('svg.logo').forEach(s=>{if(s._tl)s._tl.kill();if(!s._src)s._src=s.innerHTML;else s.innerHTML=s._src;gsap.set(s,{clearProps:'transform'});s._tl=build(s,hint,mode);s._tl.play(0);});},
   cover(svg){if(!svg)return;const ps=[...svg.querySelectorAll('.lt')];if(svg._tl){svg._tl.restart();return;}
     const tl=gsap.timeline({paused:true});
@@ -669,7 +727,7 @@ const MK=[['박스','boxH','boxV','symBox'],['방패','shH','shV','symSh'],['랙
 const mkbar=document.getElementById('mkbar'); mkbar.innerHTML=MK.map(m=>`<span>${m[0]}</span>`).join('');
 let mki=0,mkT=null;
 function mkShow(i){mki=i;const m=MK[i];document.querySelectorAll('.slot').forEach(s=>s.classList.add('fade'));
-  setTimeout(()=>{document.querySelectorAll('.slot').forEach(s=>{const t=s.dataset.slot;s.innerHTML=L[t==='h'?m[1]:t==='v'?m[2]:m[3]];s.classList.remove('fade');});},350);
+  setTimeout(()=>{document.querySelectorAll('.slot').forEach(s=>{const t=s.dataset.slot;s.innerHTML=L[t==='h'?m[1]:t==='v'?m[2]:m[3]];s.classList.remove('fade');if(window.LX&&t!=='i')LX.reveal(s,i===2?'rack':null);});},350);
   [...mkbar.children].forEach((x,j)=>x.classList.toggle('on',j===i));}
 [...mkbar.children].forEach((x,j)=>x.onclick=()=>{mkShow(j);});
 // 작게
@@ -690,7 +748,7 @@ function show(n){
   S.forEach((s,i)=>{const p=s.querySelector('.pn');if(p)p.textContent=`${i+1} / ${S.length}`});
   document.querySelector('#bar i').style.width=(cur/(S.length-1)*100)+'%';
   const s=S[cur];
-  if(window.LX){LX.head(s);const e=s.querySelector('.endwm svg');if(e)LX.ends(e);}
+  if(window.LX){LX.page(s);const e=s.querySelector('.endwm svg');if(e)LX.ends(e);}
   s.querySelectorAll('.meter .bar i').forEach(x=>x.style.width='0');
   if(s._reset) setTimeout(()=>s._reset(),30);
   setTimeout(()=>s.querySelectorAll('.meter .bar i').forEach(x=>x.style.width=x.dataset.w+'%'),60);
