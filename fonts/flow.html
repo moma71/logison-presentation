@@ -19,7 +19,8 @@ main{padding:24px 40px 60px}
 .gh{font-size:15px;font-weight:800;color:var(--mut);padding:4px 8px}
 .fn{display:flex;align-items:center;font-size:16px;font-weight:700;padding:0 8px}.fn span{color:var(--mut);font-weight:600;margin-right:8px}
 .cell{background:#fff;border:1px solid var(--line);border-radius:14px;height:180px;display:flex;align-items:center;justify-content:center;padding:18px 22px;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
-.grid.v .cell{height:260px}
+.grid.v .cell{height:260px}.grid.b .cell{height:240px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:8%;width:100%;height:100%;align-items:center}.two>div{height:100%;display:flex;align-items:center;justify-content:center;min-width:0}.two svg{max-width:100%;max-height:100%}
 .cell:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
 .cell svg{max-width:100%;max-height:100%}
 #ov{position:fixed;inset:0;background:rgba(246,244,239,.97);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;flex-direction:column;gap:20px}
@@ -190,17 +191,18 @@ const DS=LOGI.ALL_DESIGNS;
 let st={o:OPTS[0].id,form:null};
 const h=location.hash.slice(1); if(OPTS.some(o=>o.id===h)) st.o=h;
 function d(){return DS.find(x=>x.id===st.o);}
-function forms(){const x=d();return [x.h!==0?'h':null,x.v?'v':null].filter(Boolean);}
+function forms(){const x=d();const f=[x.h!==0?'h':null,x.v?'v':null].filter(Boolean);return f.length===2?['b','h','v']:f;}
+function cellSvg(fi,cs,form){return form==='b'?`<div class="two"><div>${M.svg(fi,cs,st.o,'h','use')}</div><div>${M.svg(fi,cs,st.o,'v','use')}</div></div>`:M.svg(fi,cs,st.o,form,'use');}
 function draw(){
  const fs=forms(); if(!fs.includes(st.form)) st.form=fs[0];
  let gi=0; document.getElementById('opts').innerHTML='<span class="lab">안</span>'+OPTS.map(o=>(o.sep?'<span class="sep"></span>':'')+`<button data-o="${o.id}" class="${o.id===st.o?'on':''}">${o.l}</button>`).join('');
- document.getElementById('forms').innerHTML='<span class="lab">모양</span>'+[['h','가로로 길게'],['v','위아래로']].map(([k,l])=>`<button data-f="${k}" class="${st.form===k?'on':''}" ${fs.includes(k)?'':'disabled'}>${l}</button>`).join('');
+ document.getElementById('forms').innerHTML='<span class="lab">모양</span>'+[['b','가로형 + 세로형 함께'],['h','가로형'],['v','세로형']].map(([k,l])=>`<button data-f="${k}" class="${st.form===k?'on':''}" ${fs.includes(k)?'':'disabled'}>${l}</button>`).join('');
  let g=`<div class="grid ${st.form}"><div class="gh">글꼴</div>`+CASES.map(c=>`<div class="gh">${c[1]}</div>`).join('');
- F.forEach((f,fi)=>{g+=`<div class="fn"><span>${fi+1}</span>${f.name}</div>`+CASES.map(c=>`<div class="cell" data-z="${fi}|${c[0]}">${M.svg(fi,c[0],st.o,st.form,'use')}</div>`).join('');});
+ F.forEach((f,fi)=>{g+=`<div class="fn"><span>${fi+1}</span>${f.name}</div>`+CASES.map(c=>`<div class="cell" data-z="${fi}|${c[0]}">${cellSvg(fi,c[0],st.form)}</div>`).join('');});
  document.getElementById('grid').innerHTML=g+'</div>';
  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{st.o=b.dataset.o;history.replaceState(null,'','#'+st.o);draw();});
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.form=b.dataset.f;draw();});
- document.querySelectorAll('[data-z]').forEach(c=>c.onclick=()=>{const [fi,cs]=c.dataset.z.split('|');document.getElementById('ovs').innerHTML=M.svg(+fi,cs,st.o,st.form,'use');document.getElementById('ovt').textContent=`${OPTS.find(o=>o.id===st.o).l} · ${F[fi].name} · ${CASES.find(x=>x[0]===cs)[1]}`;document.getElementById('ov').style.display='flex';});
+ document.querySelectorAll('[data-z]').forEach(c=>c.onclick=()=>{const [fi,cs]=c.dataset.z.split('|');document.getElementById('ovs').innerHTML=cellSvg(+fi,cs,st.form);document.getElementById('ovt').textContent=`${OPTS.find(o=>o.id===st.o).l} · ${F[fi].name} · ${CASES.find(x=>x[0]===cs)[1]}`;document.getElementById('ov').style.display='flex';});
 }
 document.getElementById('ov').onclick=()=>document.getElementById('ov').style.display='none';
 draw();
