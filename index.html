@@ -15,7 +15,9 @@ html,body{margin:0;height:100%;background:#0B0F1A;overflow:hidden;font-family:Pr
 .s{position:absolute;inset:0;background:var(--bg);padding:80px 110px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;overflow:hidden}
 .s.on{opacity:1;visibility:visible;transition:opacity .7s ease}
 .s.dark{background:var(--nv);color:#F6F4EF}
-.eb{font-size:24px;font-weight:700;color:var(--ord);letter-spacing:.02em;margin:0 0 14px}
+.eb{font-size:24px;font-weight:700;color:var(--ord);letter-spacing:.02em;margin:0 0 14px;position:relative;width:fit-content}
+.eb .lxs{position:absolute;left:0;bottom:-6px;height:2px;width:22%;background:linear-gradient(90deg,transparent,#E8650F,transparent);opacity:0;pointer-events:none}
+.lead .cnt{font-style:normal;color:var(--ord);font-weight:800;font-variant-numeric:tabular-nums}
 .dark .eb{color:#FF9A4D}
 .h2{font-size:60px;line-height:1.22;font-weight:800;letter-spacing:-.02em;margin:0;max-width:1650px}
 .lead{font-size:28px;line-height:1.6;color:var(--mut);margin:22px 0 0;max-width:1500px}
@@ -440,7 +442,7 @@ svg.logo{width:100%;height:100%;overflow:visible}
   <p class="eb a">작게 줄여도 보입니다</p>
   <h2 class="h2 a d1">송장 한 귀퉁이, 앱 화면 구석에서도 로지슨으로 읽힙니다</h2>
   <div class="small" id="small"></div>
-  <p class="lead a d6" style="font-size:22px">왼쪽부터 64 · 32 · 16 픽셀. 16픽셀은 휴대폰 화면의 글자 한 자 크기입니다.</p>
+  <p class="lead a d6" style="font-size:22px">왼쪽부터 <em class="cnt" data-n="64">64</em> · <em class="cnt" data-n="32">32</em> · <em class="cnt" data-n="16">16</em> 픽셀. 16픽셀은 휴대폰 화면의 글자 한 자 크기입니다.</p>
   <span class="pn"></span>
 </section>
 
@@ -678,17 +680,21 @@ const PAGE={
  mockup(s,tl){tl.fromTo(q(s,'.mk .m'),{opacity:0,x:80},{opacity:1,x:0,duration:1,ease:'expo.out',stagger:.3},.4).fromTo(q(s,'.mkbar'),{opacity:0},{opacity:1,duration:.8},1.4);},
  scale(s,tl){q(s,'.small .c').forEach((c,i)=>{tl.fromTo(c,{opacity:0,y:20},{opacity:1,y:0,duration:.7,ease:'power2.out'},.4+i*.12)
      .fromTo(q(c,'.z > div'),{opacity:0},{opacity:1,duration:.45,stagger:.35},.9+i*.12);});
-   tl.fromTo(q(s,'.lead'),{opacity:0},{opacity:1,duration:1},2.4);},
+   tl.fromTo(q(s,'.lead'),{opacity:0},{opacity:1,duration:1},2.4);
+   q(s,'.lead .cnt').forEach((e,i)=>{const n=+e.dataset.n,o={v:0};e.textContent='0';tl.to(o,{v:n,duration:.7,ease:'power2.out',onUpdate:()=>{e.textContent=Math.round(o.v);}},2.5+i*.25);});},
  compare(s,tl){const cs=q(s,'.cmp .c');tl.fromTo(cs,{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.15},.4);
    cs.forEach((c,i)=>{const lg=c.querySelector('.lg');tl.set(lg,{opacity:0},0).call(()=>{gsap.set(lg,{opacity:1});LX.reveal(lg,i===1?'rack':null);},null,.6+i*.35);});},
  close(s,tl){tl.fromTo(q(s,'.dec > div'),{opacity:0,y:30},{opacity:1,y:0,duration:1.2,ease:'power2.out',stagger:.4},.7)
      .fromTo(q(s,'.steps'),{opacity:0},{opacity:1,duration:.8},2.2)
      .fromTo(q(s,'.steps > div'),{opacity:.25},{opacity:1,duration:.5,stagger:.35},2.3)
+     .to(q(s,'.steps > div:not(.now)'),{opacity:.45,duration:.6,ease:'power1.inOut'},4.0)
      .fromTo(q(s,'.endwm'),{opacity:0},{opacity:1,duration:.3},.5);},
  open(){}
 };
 function page(s){if(s._ptl)s._ptl.kill();const k=s.dataset.dir?'reveal':TYPE[s.dataset.t];LX.head(s);
   const tl=gsap.timeline();tl.fromTo(q(s,'.eb'),{opacity:0,y:10},{opacity:1,y:0,duration:.7,ease:'power2.out'},0);
+  q(s,'.eb').forEach(e=>{let k=e.querySelector('.lxs');if(!k){k=document.createElement('i');k.className='lxs';e.appendChild(k);}
+    tl.fromTo(k,{left:'-22%',opacity:0},{left:'100%',duration:1.1,ease:'power2.inOut'},.35).to(k,{opacity:.9,duration:.3},.35).to(k,{opacity:0,duration:.35},1.1);});
   if(PAGE[k])PAGE[k](s,tl);else tl.fromTo(q(s,'.a:not(.h2):not(.eb)'),{opacity:0,y:30},{opacity:1,y:0,duration:.8,stagger:.12},.3);
   s._ptl=tl;}
 
@@ -766,7 +772,7 @@ function show(n,skip){
   n=Math.max(0,Math.min(S.length-1,n));
   if(cur===0&&n===1&&!cover.classList.contains('lit')){lightOn();return;}
   if(!skip&&window.gsap&&CH.has(n)&&n===cur+1){if(show._b)return;show._b=1;
-    const out=S[cur];gsap.timeline({onComplete:()=>{show._b=0;}}).set(txo,{opacity:1}).to(out,{scale:1.35,filter:'blur(8px)',duration:.42,ease:'power3.in'},0).fromTo(txo,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',duration:.42,ease:'power3.in'},0).call(()=>{show(n,true);gsap.set(out,{clearProps:'transform,filter'});}).to(txo,{opacity:0,duration:.55,ease:'power2.out'},'+=.05').set(txo,{clipPath:'circle(0% at 50% 50%)'});return;}
+    const out=S[cur];const ac=[...out.querySelectorAll('.hero .sy,.endwm .lt,.sw,.dot,.kn')].find(e=>{const r=e.getBoundingClientRect();return r.width>0});let cx=50,cy=50,ox='50%',oy='50%';if(ac){const r=ac.getBoundingClientRect(),o=out.getBoundingClientRect(),ax=r.left+r.width/2,ay=r.top+r.height/2;cx=ax/innerWidth*100;cy=ay/innerHeight*100;ox=((ax-o.left)/o.width*100)+'%';oy=((ay-o.top)/o.height*100)+'%';}gsap.timeline({onComplete:()=>{show._b=0;}}).set(txo,{opacity:1}).to(out,{scale:1.35,transformOrigin:ox+' '+oy,filter:'blur(8px)',duration:.42,ease:'power3.in'},0).fromTo(txo,{clipPath:`circle(0% at ${cx}% ${cy}%)`},{clipPath:`circle(150% at ${cx}% ${cy}%)`,duration:.42,ease:'power3.in'},0).call(()=>{show(n,true);gsap.set(out,{clearProps:'transform,transformOrigin,filter'});}).to(txo,{opacity:0,duration:.55,ease:'power2.out'},'+=.05').set(txo,{clipPath:'circle(0% at 50% 50%)'});return;}
   cur=n; S.forEach((s,i)=>s.classList.toggle('on',i===cur));
   S.forEach((s,i)=>{const p=s.querySelector('.pn');if(p)p.textContent=`${i+1} / ${S.length}`});
   document.querySelector('#bar i').style.width=(cur/(S.length-1)*100)+'%';
