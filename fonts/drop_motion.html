@@ -107,7 +107,7 @@ function wipe(svg,x,from){const cg=wrap(x,'lxc'),b=cg.getBBox(),id='lx'+(uid++),
   const start=from==='bottom'?{x:full.x,y:b.y+b.height+p,width:full.width,height:0}:from==='left'?{x:full.x,y:full.y,width:0,height:full.height}:{x:b.x+b.width/2,y:full.y,width:0,height:full.height};
   const r=el('rect',start);const cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'});cp.appendChild(r);defs(svg).appendChild(cp);cg.setAttribute('clip-path',`url(#${id})`);
   return {r,start,full};}
-function dropTL(tl,svg,mode){
+function dropTL(tl,svg,mode,t0){t0=t0||0;const _tl=tl;tl={fromTo:(...x)=>{x[3]=(x[3]||0)+t0;_tl.fromTo(...x);return tl;},to:(...x)=>{x[2]=(x[2]||0)+t0;_tl.to(...x);return tl;},call:(f,p,t)=>{_tl.call(f,p,(t||0)+t0);return tl;},set:(...x)=>{_tl.set(...x);return tl;}};
   const drp=svg.querySelector('.sy.drop'),bas=[...svg.querySelectorAll('.sy.base')],path=drp.querySelector('path');
   const b=drp.getBBox(),w=b.width,h=b.height,db=drp.getBoundingClientRect(),H=holeOf(path);
   const fx=(H.x-b.x)/w,fy=(H.y-b.y)/h;
@@ -138,57 +138,64 @@ function dropTL(tl,svg,mode){
   if(sep){const g=drp.parentNode,rr=H.r,sw=w*.006,R=(Math.max(...lt.map(q=>q.right))-Math.min(...lt.map(q=>q.left)))/2/Math.abs(ctm.a),S0=R/rr;
     [0].forEach((dt,i)=>{const c=el('circle',{cx:H.x,cy:H.y,r:rr,fill:'none',stroke:'#E4283A','stroke-width':sw,opacity:0});g.insertBefore(c,g.firstChild);const a=pivot(c,.5,.5);
       tl.fromTo(a,{scale:1},{scale:S0*(i?.7:1),duration:1.5,ease:'power2.out'},tS-.1+dt).fromTo(c,{opacity:.14},{opacity:0,duration:1.6,ease:'sine.inOut'},tS-.1+dt);});}
-  return {tL:sep?tS-.05:tS-.2,origin:hc.x,sep};}
+  return {tL:(sep?tS-.05:tS-.2)+t0,origin:hc.x,sep};}
 
-function build(svg,hint,mode){
+/* 로고 공개 (참고 영상 V1 266.8–270.6s 역설계)
+   ① 어두운 무대: 설계선(라벨 포함)이 먼저 그어지고, 액센트(심볼·점·손잡이·물방울)만 홀로 자기 자리에 등장
+   ② 불이 켜지는 하드 컷: 카드 배경이 어둠→밝음으로 한 프레임에 바뀌고, 그 순간 글자가 가림막 아래서 솟음(흐림→선명, 2프레임 간격)
+   ③ 로고는 멈추고, 설계선만 0.3초 남았다 사라짐 → 태그라인 → 빛 한 줄 */
+function echo(tl,a,from,to,at,dur,ease,n){ // 잔상: 같은 축 래퍼를 복제해 몇 프레임 늦게 따라오게(찌그러짐 없이 움직임 흐림을 표현)
+  const o=a.parentNode;for(let i=1;i<=n;i++){const c=o.cloneNode(true);o.parentNode.insertBefore(c,o);c.classList.add('lxe');const ca=c.firstChild;
+    tl.fromTo(ca,{...from,opacity:.42/i},{...to,opacity:.42/i,duration:dur,ease},at+i*.035).to(ca,{opacity:0,duration:.12},at+dur+i*.035);}}
+function build(svg,hint,mode,stage){
   const k=kindOf(svg,hint),tl=gsap.timeline({paused:true});
   const sys=[...svg.querySelectorAll('.sy')],lts=[...svg.querySelectorAll('.lt')],tgs=[...svg.querySelectorAll('.tg')],dot=svg.querySelector('.dot'),kn=svg.querySelector('.kn');
-  // 위치는 모든 변형을 걸기 전에 잰다
   const xsL=lts.map(cx),oDot=dot?cx(dot):null,oSy=sys.length?cx(sys[0]):null;
-  tl.fromTo(svg,{scale:.94,transformOrigin:'50% 50%'},{scale:1,duration:2.8,ease:'expo.out'},0);
-  const gd=guides(svg,lts,sys[0]||svg.querySelector('.sy.drop'));
-  let tL=.15,tEnd=null,origin=oDot!=null?oDot:oSy;
-  if(k==='drop'){const r=dropTL(tl,svg,mode||LX.dropMode);tL=r.tL;origin=r.origin;}
+  const card=stage?svg.closest('.hero'):null;
+  tl.fromTo(svg,{scale:.96,transformOrigin:'50% 50%'},{scale:1,duration:3.2,ease:'power2.out'},0);
+  const gd=guides(svg,lts,sys[0]||svg.querySelector('.sy.drop')||dot||kn);
+  let tCut=.9,tEnd=null,origin=oDot!=null?oDot:oSy;const A=.25; // 액센트 시작
+  // ① 액센트 홀로
+  if(k==='drop'){const r=dropTL(tl,svg,mode||LX.dropMode,A-.1);tCut=r.tL+.1;origin=r.origin;}
   else if(sys.length){const sy=sys[0],ps=[...sy.querySelectorAll('path')];
-    // 글자가 먼저 서고, 비어 있던 자리에 심볼이 마지막으로 들어와 완성(액센트는 마지막)
-    if(k==='rack'){drawFill(tl,ps.slice(0,1),.75,{d:1.0,sw:.01});
-      ps.slice(1).forEach((p,i)=>{const W=wipe(svg,p,'bottom');tl.fromTo(W.r,{attr:W.start},{attr:W.full,duration:.6,ease:'power3.out'},1.35+i*.2);});tL=.15;tEnd=2.5;}
-    else{const a=pivot(sy,.5,.5);drawFill(tl,ps,.8,{d:.9});tl.fromTo(a,{scale:.9},{scale:1,duration:1.2,ease:'elastic.out(1,.45)'},1.45);tL=.15;tEnd=2.6;}
-  }
-  if(k==='flow'&&lts.length===1){const r=maskWipe(svg,lts[0]);tl.fromTo(r,{attr:{width:0}},{attr:{width:r._w},duration:1.35,ease:'power3.inOut'},.15);tL=1.2;}
+    if(k==='rack'){drawFill(tl,ps.slice(0,1),A,{d:.8,sw:.01});
+      ps.slice(1).forEach((p,i)=>{const W=wipe(svg,p,'bottom');tl.fromTo(W.r,{attr:W.start},{attr:W.full,duration:.45,ease:'power3.out'},A+.75+i*.16);});tCut=A+1.25;}
+    else{const a=pivot(sy,.5,.5);drawFill(tl,ps,A,{d:.75,st:.12});tl.fromTo(a,{scale:.92},{scale:1,duration:.9,ease:'expo.out'},A+.55);tCut=A+1.15;}}
+  if(dot){const b=dot.getBBox(),a=pivot(dot,.5,.5,b),h=b.height;
+    // 위에서 수직으로 떨어져 o 자리에 안착 (잔상 4장, 착지 후 정지)
+    tl.fromTo(a,{y:-h*4.2,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.in'},A+.1).fromTo(a,{y:0},{keyframes:[{y:-h*.35,duration:.14,ease:'power2.out'},{y:0,duration:.14,ease:'power2.in'}]},A+.6);
+    echo(tl,a,{y:-h*4.2},{y:0},A+.1,.5,'power3.in',4);tCut=A+1.0;}
+  if(kn){const a=pivot(kn,.5,.5);
+    // 어둠 속 스위치 손잡이만 깜빡이며 켜짐
+    tl.fromTo(kn,{opacity:0},{keyframes:[{opacity:1,duration:.05},{opacity:.2,duration:.08},{opacity:1,duration:.05},{opacity:.45,duration:.1},{opacity:1,duration:.15}]},A+.1)
+      .fromTo(kn,{filter:'drop-shadow(0px 0px 0px rgba(240,138,18,0))'},{filter:'drop-shadow(0px 0px 22px rgba(240,138,18,1))',duration:.35,ease:'power2.out'},A+.45)
+      .to(kn,{filter:'drop-shadow(0px 0px 0px rgba(240,138,18,0))',duration:.9,ease:'power2.inOut'},A+1.0);tCut=A+.85;}
+  // ② 하드 컷: 불이 켜짐
+  if(card){tl.call(()=>card.classList.add('dk'),null,0).call(()=>card.classList.remove('dk'),null,tCut);}
+  if(k==='flow'&&lts.length===1){const r=maskWipe(svg,lts[0]);tl.fromTo(r,{attr:{width:0}},{attr:{width:r._w},duration:.75,ease:'expo.out'},tCut);}
   else if(lts.length){const mv=lts.map(p=>maskRise(svg,p)),W=(Math.max(...xsL)-Math.min(...xsL))||1,o0=origin==null?Math.min(...xsL):origin;
-    mv.forEach((m,i)=>{const t=tL+Math.abs(xsL[i]-o0)/W*.5;m.classList.add('lxm');m.dataset.t=t;tl.fromTo(m,{y:m._b.height*1.08},{y:0,duration:1.0,ease:'rise'},t);
-});}
-  if(dot){const b=dot.getBBox(),c=dot.getAttribute('fill')||'#ED1B4E',at=tL+.55,a=pivot(dot,.5,.5,b);
-    const ring=el('circle',{cx:b.x+b.width/2,cy:b.y+b.height/2,r:Math.max(b.width,b.height)/2,fill:'none',stroke:c,'stroke-width':Math.max(b.width,b.height)*.025,opacity:0});
-    const host=a.parentNode;host.parentNode.insertBefore(ring,host);const ra=pivot(ring,.5,.5);
-    tl.fromTo(a,{scale:0},{scale:1,duration:1.1,ease:'elastic.out(1.15,.4)'},at)
-      .fromTo(dot,{opacity:0},{keyframes:[{opacity:1,duration:.06},{opacity:.3,duration:.07},{opacity:1,duration:.06},{opacity:.55,duration:.08},{opacity:1,duration:.2}]},at)
-      .fromTo(ra,{scale:.6},{scale:2.1,duration:1.1,ease:'power2.out'},at+.12).fromTo(ring,{opacity:.15},{opacity:0,duration:1.3,ease:'sine.inOut'},at+.12);}
-  if(kn){const at=tL+.35,a=pivot(kn,.5,.5);
-    tl.fromTo(a,{scale:0},{scale:1,duration:.9,ease:'back.out(3)'},at)
-      .fromTo(kn,{opacity:0},{keyframes:[{opacity:1,duration:.06},{opacity:.3,duration:.07},{opacity:1,duration:.06},{opacity:.55,duration:.08},{opacity:1,duration:.2}]},at+.15)
-      .fromTo(kn,{filter:'drop-shadow(0px 0px 0px rgba(240,138,18,0))'},{filter:'drop-shadow(0px 0px 16px rgba(240,138,18,0.95))',duration:.45,ease:'power2.out'},at+.25)
-      .to(kn,{filter:'drop-shadow(0px 0px 0px rgba(240,138,18,0))',duration:1.1,ease:'power2.inOut'},at+.7);}
+    // 심볼에서 가까운 글자부터, 2프레임(≈0.067s) 간격
+    const ord=xsL.map((x,i)=>[Math.abs(x-o0),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    ord.forEach((i,r)=>{const m=mv[i],t=tCut+r*.067;m.classList.add('lxm');m.dataset.t=t;tl.fromTo(m,{y:m._b.height*1.1},{y:0,duration:.6,ease:'expo.out'},t);});}
+  // 받침·고리 등 액센트에 딸린 것은 dropTL 안에서 처리
   if(tgs.length){const mv=tgs.map(t=>wrap(t,'lxa')),xs=mv.map(m=>{const b=m.getBBox();return b.x+b.width/2;}),mid=(Math.min(...xs)+Math.max(...xs))/2;
-    tl.fromTo(mv,{x:i=>(xs[i]-mid)*.55,opacity:0},{x:0,opacity:1,duration:1.3,ease:'expo.out',stagger:{each:.012,from:'center'}},tL+.75);}
-  // 설계선: 먼저 그어지고, 로고가 다 서면 사라짐
-  if(gd){tl.fromTo(gd.querySelectorAll('line'),{drawSVG:'50% 50%'},{drawSVG:'0% 100%',duration:.5,ease:'power3.out',stagger:.05},0)
-    .to(gd,{opacity:0,duration:.4,ease:'power1.in'},tL+.95);}
-  // 글자: 흐림에서 또렷하게(움직임 잔상)
-  svg.querySelectorAll('.lxm').forEach(m=>{const t=+m.dataset.t||tL;tl.fromTo(m,{filter:`blur(${(m._b.height*.04).toFixed(2)}px)`},{filter:"blur(0px)",duration:.5,ease:'power2.out'},t);});
-  // 빛 한 줄이 가로로 지나감
-  tl.call(()=>{const h=svg.parentNode;if(h){h.classList.remove('sheen');void h.offsetWidth;h.classList.add('sheen');}},null,tEnd||tL+1.35);
-  // 마감: 남은 변형을 모두 지워 원본 자리·간격과 똑같이
-  tl.call(()=>settle(svg),null,tl.duration()+.05);
+    tl.fromTo(mv,{x:i=>(xs[i]-mid)*.5,opacity:0},{x:0,opacity:1,duration:1.0,ease:'expo.out',stagger:{each:.01,from:'center'}},tCut+.45);}
+  // ③ 설계선: 무대에서 먼저 그어지고, 불이 켜진 뒤 0.3초 남았다 사라짐
+  if(gd){tl.fromTo(gd.querySelectorAll('line'),{drawSVG:'50% 50%'},{drawSVG:'0% 100%',duration:.45,ease:'expo.out',stagger:.06},0)
+    .fromTo(gd.querySelectorAll('text'),{opacity:0},{opacity:1,duration:.2,stagger:.06},.25)
+    .to(gd,{opacity:0,duration:.25,ease:'power1.in'},tCut+.6);}
+  svg.querySelectorAll('.lxm').forEach(m=>{const t=+m.dataset.t||tCut;tl.fromTo(m,{filter:`blur(${(m._b.height*.06).toFixed(2)}px)`},{filter:"blur(0px)",duration:.35,ease:'power2.out'},t);});
+  tl.call(()=>{const h=svg.parentNode;if(h){h.classList.remove('sheen');void h.offsetWidth;h.classList.add('sheen');}},null,tCut+1.1);
+  tl.call(()=>{settle(svg);if(card)card.classList.remove('dk');},null,tl.duration()+.05);
   return tl;}
 function guides(svg,lts,sym){if(!lts.length)return null;const inv=svg.getScreenCTM().inverse(),pt=(x,y)=>new DOMPoint(x,y).matrixTransform(inv);
   const rs=lts.map(e=>e.getBoundingClientRect()),top=Math.min(...rs.map(r=>r.top)),bots=rs.map(r=>r.bottom).sort((a,b)=>a-b),bot=bots[Math.floor(bots.length/2)];
-  const vb=svg.viewBox.baseVal,sw=vb.width*.0016,g=el('g',{class:'lxg',stroke:'#E8650F','stroke-width':sw,opacity:.5,fill:'none'});
-  const yT=pt(0,top).y,yB=pt(0,bot).y;[yT,yB].forEach(y=>g.appendChild(el('line',{x1:vb.x,x2:vb.x+vb.width,y1:y,y2:y})));
+  const vb=svg.viewBox.baseVal,sw=vb.width*.0014,fs=vb.width*.016,g=el('g',{class:'lxg',stroke:'#E8650F','stroke-width':sw,opacity:.6,fill:'none'});
+  const yT=pt(0,top).y,yB=pt(0,bot).y;
+  [[yT,'대문자 높이'],[yB,'기준선']].forEach(([y,l])=>{g.appendChild(el('line',{x1:vb.x,x2:vb.x+vb.width,y1:y,y2:y}));const t=el('text',{x:vb.x+fs*.4,y:y-fs*.45,'font-size':fs,fill:'#E8650F',stroke:'none','font-family':'Pretendard,sans-serif','font-weight':600});t.textContent=l;g.appendChild(t);});
   if(sym){const r=sym.getBoundingClientRect(),x=pt(r.left+r.width/2,0).x;g.appendChild(el('line',{x1:x,x2:x,y1:vb.y,y2:vb.y+vb.height}));}
   svg.insertBefore(g,svg.firstChild);return g;}
-function settle(svg){svg.querySelectorAll('.lxo').forEach(o=>o.style.display='none');svg.querySelectorAll('.dot,.kn').forEach(k=>gsap.set(k,{clearProps:'opacity'}));svg.querySelectorAll('.lxg').forEach(g=>g.remove());svg.querySelectorAll('.lxa').forEach(g=>{gsap.set(g,{clearProps:'all'});g.removeAttribute('transform');});
+function settle(svg){svg.querySelectorAll('.lxe').forEach(e=>e.remove());svg.querySelectorAll('.lxo').forEach(o=>o.style.display='none');svg.querySelectorAll('.dot,.kn').forEach(k=>gsap.set(k,{clearProps:'opacity'}));svg.querySelectorAll('.lxg').forEach(g=>g.remove());svg.querySelectorAll('.lxa').forEach(g=>{gsap.set(g,{clearProps:'all'});g.removeAttribute('transform');});
   svg.querySelectorAll('.kn').forEach(k=>gsap.set(k,{clearProps:'filter'}));svg.querySelectorAll('.lxc').forEach(g=>g.removeAttribute('clip-path'));gsap.set(svg,{clearProps:'transform'});}
 /* ── 쪽 유형별 등장 연출 (흐름: 차분하게 열고 → 쌓아 올리고 → 로고에서 정점 → 풀어 주고 → 차분히 맺음) ── */
 const TYPE={'표지':'open','출발점':'voice','로지슨이 하는 일':'process','로고의 네 가지 길':'concept','우리가 지킨 세 가지':'principle','1차에서 고르신 것':'mapping','현장에 놓아 보면':'mockup','작게 줄여도':'scale','다섯 방향 한눈에':'compare','오늘 정해 주실 것':'close'};
@@ -235,7 +242,7 @@ function page(s){if(s._ptl)s._ptl.kill();const k=s.dataset.dir?'reveal':TYPE[s.d
 
 window.LX={
   dropMode:'fill',DROP,page,TYPE,
-  reveal(box,hint,mode){if(!box)return;box.querySelectorAll('svg.logo').forEach(s=>{if(s._tl)s._tl.kill();if(!s._src)s._src=s.innerHTML;else s.innerHTML=s._src;gsap.set(s,{clearProps:'transform'});s._tl=build(s,hint,mode);s._tl.play(0);});},
+  reveal(box,hint,mode){if(!box)return;const stage=box.classList.contains('hl');(box._tls||[]).forEach(t=>t.kill());box._tls=[];const cd=box.closest('.hero');if(cd)cd.classList.remove('dk');box.querySelectorAll('svg.logo').forEach(s=>{if(s._tl)s._tl.kill();if(!s._src)s._src=s.innerHTML;else s.innerHTML=s._src;gsap.set(s,{clearProps:'transform'});s._tl=build(s,hint,mode,stage);box._tls.push(s._tl);s._tl.play(0);});},
   cover(svg){if(!svg)return;const ps=[...svg.querySelectorAll('.lt')];if(svg._tl){svg._tl.restart();return;}
     const tl=gsap.timeline({paused:true});
     ps.forEach(p=>{const b=p.getBBox();gsap.set(p,{attr:{stroke:'#16181D','stroke-width':b.height*.018,'stroke-linejoin':'round'}});});
