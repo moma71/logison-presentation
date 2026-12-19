@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOGISON 로고 사용 안내서</title>
+<meta name="claude:search" content="LOGISON 브랜드 로고 사용 안내서(BI 매뉴얼). 로고 구성, 비례, 여백, 최소 크기, 색, 서체, 금지 사례를 움직이는 정보 그래픽으로 보여 주고, 웹·앱·SNS·명함·택배 상자·차량·간판 등 온라인과 오프라인 활용 예시를 담았다. 용도를 고르면 크기·여백·색값·파일 형식을 자동으로 계산해 내려받는 양식이 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#101216);--ink:light-dark(#16181D,#ECEDEF);--mut:light-dark(#5E6470,#A3A8B2);--line:light-dark(#E3E2DE,#2A2E36);--soft:light-dark(#F4F3F0,#181B21);--card:light-dark(#FFFFFF,#16191F);--red:#E4283A;--band:#16181D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;font-weight:700;padding:7px 12px;border-radius:99px}
+nav a:hover,nav a.on{background:var(--ink);color:var(--bg)}
+nav a.k{color:var(--red)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;margin-top:10px}
+.hero{padding:40px 0 56px;border:0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;letter-spacing:-.03em}
+.hero h1 b{color:var(--red)}
+.stage{background:#fff;border-radius:22px;display:grid;place-items:center;padding:6% 8%;aspect-ratio:1.15/1;position:relative}
+.stage svg{width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+.facts div{border-top:3px solid var(--ink);padding-top:8px}
+.facts b{display:block;font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{font-size:13.5px;color:var(--mut)}
+.btn{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;cursor:pointer;min-height:44px}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,nav a:focus-visible{outline:3px solid #1F6FEB;outline-offset:2px}
+.part{background:var(--band);color:#fff;padding:56px 0;border:0}
+.part h2{font-size:clamp(34px,6vw,64px)}
+.part p{color:#C9CED6;font-size:18px;margin-top:12px}
+.part .num{color:var(--red);font-weight:900;font-size:18px;display:block;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pane{background:#fff;border-radius:18px;padding:20px;color:#16181D}
+.pane svg{display:block;width:100%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.tabs button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab{font-size:13px;color:var(--mut)}
+.big{font-size:clamp(40px,6vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:14.5px}
+.bar{height:26px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar i.r{background:var(--red)}
+.in .bar i{width:var(--v)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.sw .c{height:150px;display:flex;align-items:flex-end;padding:14px;font-weight:900;font-size:20px}
+.sw dl{margin:0;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.sw dt{color:var(--mut)}.sw dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.ratio{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:18px 0 8px;border:1px solid var(--line)}
+.ratio span{display:flex;align-items:center;padding-left:12px;font-weight:700;font-size:14px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1);white-space:nowrap;overflow:hidden}
+.in .ratio span{width:var(--v)}
+.ver{border-radius:16px;aspect-ratio:1.25/1;display:grid;place-items:center;padding:12%;position:relative}
+.ver svg{width:100%;height:100%}
+.ver small{position:absolute;left:12px;bottom:10px;font-size:12.5px;font-weight:700}
+.ver em{position:absolute;right:12px;bottom:10px;font-size:12px;font-style:normal;font-weight:700}
+.dont{position:relative;background:#fff;border-radius:16px;aspect-ratio:1.2/1;display:grid;place-items:center;padding:14%;overflow:hidden;border:1px solid var(--line)}
+.dont svg.l{width:100%;height:100%;overflow:visible}
+.dont .x{position:absolute;right:10px;top:10px;width:36px;height:36px}
+.dont .x circle,.dont .x path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease .3s}
+.in .dont .x circle,.in .dont .x path{stroke-dashoffset:0}
+.cap{font-size:14.5px;font-weight:700;margin-top:8px}
+.cap span{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.flow b{display:block;font-size:15px;margin-bottom:6px}
+.flow .pic{background:#fff;border-radius:10px;height:110px;display:grid;place-items:center;padding:10px;margin-bottom:10px}
+.flow .pic svg{height:100%;max-width:100%}
+.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px}
+.smp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.smp .sc{background:var(--soft);padding:16px;aspect-ratio:1.45/1;display:grid;place-items:center}
+.smp .sc svg{width:100%;height:100%}
+.smp .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.smp h3{font-size:17px;margin:0}
+.smp ul{margin:0;padding:0;list-style:none;font-size:13.5px;display:grid;gap:3px}
+.smp li{display:grid;grid-template-columns:72px 1fr;gap:8px}
+.smp li span{color:var(--mut)}
+.smp .btn{margin-top:auto;align-self:flex-start;font-size:14px;padding:8px 12px}
+.dl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1) .2s}
+.in .dl{stroke-dashoffset:0}
+.dt{opacity:0;transition:opacity .5s ease .9s}
+.in .dt{opacity:1}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ai{opacity:0;transform:translateY(26px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*55ms + .1s)}
+.ai.dr{transform:translateY(-70px);animation-name:drop;animation-duration:.8s}
+.ai.ba{transform:translateY(0);animation-name:fade}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.ex g.pt{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ex.in.open g.d{transform:translateY(-34px)}.ex.in.open g.b{transform:translateY(-12px)}.ex.in.open g.w{transform:translateY(14px)}.ex.in.open g.t{transform:translateY(40px)}
+.ex .lbl{opacity:0;transition:opacity .5s ease 1s}.ex.in.open .lbl{opacity:1}
+.gl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease;transition-delay:calc(var(--i)*30ms)}
+.in .gl{stroke-dashoffset:0}
+.cs rect.z{opacity:0;transition:opacity .6s ease;transition-delay:calc(var(--i)*150ms + .2s)}
+.in .cs rect.z{opacity:1}
+.form{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.ctl{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ctl label{display:grid;gap:6px;font-size:14px;font-weight:700}
+select,input[type=number],input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 11px;border-radius:99px;cursor:pointer;min-height:38px;display:flex;align-items:center;gap:6px}
+.chips button.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.chips i{width:14px;height:14px;border-radius:50%;border:1px solid #0003;display:inline-block}
+.out{display:grid;gap:16px}
+.pv{background:var(--soft);border-radius:18px;padding:18px;display:grid;place-items:center;min-height:320px}
+.pv svg{width:100%;max-height:520px}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec th{text-align:left;font-weight:500;color:var(--mut);padding:8px 10px 8px 0;border-bottom:1px solid var(--line);width:140px;vertical-align:top}
+.spec td{padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+.spec td small{display:block;font-weight:400;color:var(--mut)}
+.cdot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #0003;vertical-align:-1px;margin-right:6px}
+.warn{background:#FFF1F2;color:#9F1239;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700}
+.ok{background:#ECFDF3;color:#05603A;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{font-size:14px;padding:9px 13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+#toast.on{opacity:1}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.note a{color:inherit}
+.tsc{display:grid;gap:8px;margin-top:8px}
+.tsc div{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tsc span{color:var(--mut);font-size:13px}
+.tsc em{font-style:normal;color:var(--mut);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.mini{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:16px;height:220px;padding:16px;color:#16181D;position:relative}
+.mini .m{display:block}
+.mini small{position:absolute;left:14px;top:12px;font-size:13px;font-weight:700}
+footer{padding:40px 0 60px;color:var(--mut);font-size:13.5px}
+@media(max-width:900px){.hero .w,.g2,.form{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+@media(max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:96px minmax(0,1fr) 64px}.facts b{font-size:24px}.tsc div{grid-template-columns:80px minmax(0,1fr)}.tsc em{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ai,.rv{opacity:1!important;transform:none!important}.dl,.gl{stroke-dashoffset:0!important}.dt,.lbl,.cs rect.z{opacity:1!important}.bar i,.ratio span{width:var(--v)!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+ <a href="#top">처음</a><a href="#parts">구성</a><a href="#forms">4가지 형태</a><a href="#grid">비례</a><a href="#space">여백</a><a href="#min">최소 크기</a><a href="#color">색</a><a href="#type">서체</a><a href="#dont">하지 말 것</a><a href="#choose">형태 고르기</a><a href="#online">온라인</a><a href="#offline">오프라인</a><a href="#auto" class="k">자동 규격 양식</a>
+</div></nav>
+
+<section class="hero" id="top"><div class="w">
+ <div>
+  <h1>LOGISON<br>로고 사용 <b>안내서</b></h1>
+  <p class="lead">누가, 어디에 쓰더라도 로지슨이 늘 같은 얼굴로 보이도록 정한 약속입니다. 앞부분은 <b>로고 자체의 규칙</b>, 뒷부분은 <b>웹·SNS부터 명함·상자·차량까지의 활용 규칙</b>이고, 맨 끝 <b>자동 규격 양식</b>에서 용도만 고르면 크기·여백·색 번호·파일이 바로 나옵니다.</p>
+  <div class="facts">
+   <div><b>4+1</b><span>로고 형태 (4가지 + 심볼만)</span></div>
+   <div><b>1X</b><span>로고 둘레 최소 여백</span></div>
+   <div><b id="fMin">—</b><span>태그라인 포함 최소 폭</span></div>
+   <div><b>2색</b><span>로지슨 레드 · 잉크</span></div>
+   <div><b>20곳</b><span>온·오프라인 활용 예시</span></div>
+   <div><b>8가지</b><span>하지 말아야 할 사용</span></div>
+  </div>
+  <button class="btn" id="replay">로고 그려지는 순서 다시 보기</button>
+ </div>
+ <div class="stage" id="heroStage"></div>
+</div></section>
+
+<section class="part"><div class="w"><span class="num">1부</span><h2>기본 로고 규칙</h2><p>로고를 이루는 부품, 비례, 여백, 최소 크기, 색, 서체, 하지 말아야 할 것.</p></div></section>
+
+<section id="parts"><div class="w g2">
+ <div>
+  <h2>네 부품이 한 몸입니다</h2>
+  <p class="lead">물방울 g, 스마일 받침, 이름 글자, 태그라인. 네 부품의 크기와 거리는 고정되어 있어 따로 떼거나 옮기지 않습니다.</p>
+  <dl class="kv" style="margin-top:18px">
+   <dt>① 물방울 g</dt><dd>막힘없이 흐르는 물류. 이름 속 g를 대신하는 대표 그림</dd>
+   <dt>② 스마일 받침</dt><dd>물건과 고객을 아래에서 받쳐 주는 웃음</dd>
+   <dt>③ 이름 글자</dt><dd>LOGISON · 대문자 · 굵은 고딕체</dd>
+   <dt>④ 태그라인</dt><dd>BRAND FULFILLMENT · 하는 일을 한 줄로</dd>
+  </dl>
+  <button class="btn" id="exBtn" style="margin-top:18px">부품 펼쳐 보기 / 합치기</button>
+ </div>
+ <div class="pane ex rv open" id="exPane"></div>
+</div></section>
+
+<section id="forms"><div class="w">
+ <h2>형태는 네 가지, 대표는 하나</h2>
+ <p class="lead">놓일 자리의 모양에 따라 고릅니다. 정해지지 않았으면 언제나 <b>대표 형태</b>를 씁니다.</p>
+ <div class="g4" id="formCards" style="margin-top:24px"></div>
+</div></section>
+
+<section id="grid"><div class="w">
+ <h2>모든 거리는 X 하나로 잽니다</h2>
+ <p class="lead"><b>X</b> = 이름 글자 L의 높이. 로고를 키우거나 줄여도 모든 부품은 X의 몇 배로 정해져 있어 비례가 변하지 않습니다.</p>
+ <div class="tabs" id="gridTabs"></div>
+ <div class="g2">
+  <div class="pane rv" id="gridPane"></div>
+  <div><div class="rows rv" id="gridRows"></div><p class="note">숫자는 로고 원본 도면에서 직접 잰 값입니다. 막대 길이는 로고 전체 폭 대비 비율입니다.</p></div>
+ </div>
+</div></section>
+
+<section id="space"><div class="w g2">
+ <div class="pane cs rv" id="spacePane"></div>
+ <div>
+  <h2>둘레에 X만큼은 비워 둡니다</h2>
+  <p class="lead">로고 네 변 바깥으로 최소 <b>1X</b>는 글자·사진·선·종이 끝이 들어오지 않게 합니다. 여유가 있다면 2X 이상이 더 좋습니다.</p>
+  <div class="big" style="margin-top:20px">1X <span style="font-size:.4em;color:var(--mut);font-weight:700">최소</span></div>
+  <div class="big" style="color:var(--red)">2X <span style="font-size:.4em;color:var(--mut);font-weight:700">권장</span></div>
+  <p class="note">예: 명함에 로고 폭 38mm로 넣으면 X ≈ <span id="spaceEx">—</span>mm. 종이 끝에서 그만큼 떨어뜨립니다.</p>
+ </div>
+</div></section>
+
+<section id="min"><div class="w">
+ <h2>너무 작으면 태그라인부터 뺍니다</h2>
+ <p class="lead">작아질수록 가는 글자부터 안 보입니다. 아래 크기보다 작아지면 한 단계 단순한 형태로 바꿉니다.</p>
+ <div class="g2" style="margin-top:24px;align-items:start">
+  <div>
+   <h3>인쇄물 (mm, 로고 폭)</h3>
+   <div class="rows rv" id="minPrint"></div>
+   <h3 style="margin-top:26px">화면 (px, 로고 폭)</h3>
+   <div class="rows rv" id="minScreen"></div>
+   <p class="note">기준: 인쇄는 태그라인 글자 높이 1.2mm·이름 글자 높이 2.5mm, 화면은 태그라인 7px·이름 글자 12px 이상이 되도록 계산했습니다.</p>
+  </div>
+  <div>
+   <h3>직접 줄여 보기</h3>
+   <label class="lab" for="minSl">화면 위 로고 폭 <b id="minVal">—</b></label>
+   <input type="range" id="minSl" min="14" max="320" value="240">
+   <div class="mini" id="minBox"><small id="minTag">—</small><span class="m" id="minLogo"></span></div>
+   <p class="note">막대를 왼쪽으로 밀면 기준에 맞춰 태그라인 → 받침·이름 → 심볼만 순서로 형태가 바뀝니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="color"><div class="w">
+ <h2>색은 레드와 잉크, 둘이면 충분합니다</h2>
+ <p class="lead">바탕은 넓게 희게, 글자는 잉크, 레드는 물방울 하나에만. 레드가 적을수록 더 눈에 띕니다.</p>
+ <div class="ratio rv" id="ratio"></div>
+ <p class="note" style="margin-top:0">화면·인쇄물 한 장 안의 권장 면적 비율</p>
+ <div class="g3" id="swatches" style="margin-top:24px"></div>
+ <h3 style="margin-top:40px">바탕에 따라 고르는 여섯 가지 색 조합</h3>
+ <p class="lab">오른쪽 아래 숫자는 글자와 바탕의 밝기 차이(대비)입니다. 4.5 이상이면 누구나 잘 읽습니다.</p>
+ <div class="g3 rv" id="versions" style="margin-top:14px"></div>
+ <p class="note">인쇄용 숫자(CMYK)와 별색(팬톤) 번호는 화면 색에서 옮긴 가장 가까운 값입니다. 첫 인쇄 때 인쇄소 색 견본으로 한 번 맞춰 보세요. 팬톤 참고: <a href="https://www.pantone.com/color-finder/185-c">PANTONE 185 C</a> · <a href="https://www.pantone.com/color-finder/Black-6-C">PANTONE Black 6 C</a> (2026-12 확인)</p>
+</div></section>
+
+<section id="type"><div class="w g2" style="align-items:start">
+ <div>
+  <h2>로고 글자는 그림, 문서 글자는 따로</h2>
+  <p class="lead">로고 속 LOGISON은 <b>Neue Frutiger World Bold</b>를 바탕으로 다듬은 그림 파일이라 서체를 설치하지 않아도 됩니다. 로고 글자를 키보드로 다시 치지 않습니다.</p>
+  <dl class="kv" style="margin-top:18px">
+   <dt>로고 글자</dt><dd>Neue Frutiger World Bold (외곽선 처리 완료)</dd>
+   <dt>한글 문서</dt><dd>본고딕(Noto Sans KR) — 무료, 이 안내서도 이 서체</dd>
+   <dt>영문 문서</dt><dd>Neue Frutiger World (유료) 또는 Noto Sans (무료)</dd>
+  </dl>
+  <p class="note">문서용 서체는 이 안내서가 제안하는 기본값입니다. 회사 사정에 맞춰 바꿀 수 있지만, 한 번 정하면 모든 자료에 같은 서체를 씁니다.</p>
+ </div>
+ <div class="card rv">
+  <div class="pane" id="typeLogo" style="padding:24px 28px"></div>
+  <div class="tsc" id="typeScale"></div>
+ </div>
+</div></section>
+
+<section id="dont"><div class="w">
+ <h2>이렇게는 쓰지 않습니다</h2>
+ <p class="lead">아래 여덟 가지는 로고를 다른 회사의 것처럼 보이게 만듭니다. 크기 조절은 언제나 가로·세로를 함께.</p>
+ <div class="g4 rv" id="donts" style="margin-top:24px"></div>
+</div></section>
+
+<section class="part"><div class="w"><span class="num">2부</span><h2>활용 규칙</h2><p>온라인 9곳, 오프라인 11곳. 각 예시의 숫자는 맨 끝 자동 규격 양식과 같은 계산으로 나온 값입니다.</p></div></section>
+
+<section id="choose"><div class="w">
+ <h2>자리 모양을 보고 형태를 고릅니다</h2>
+ <p class="lead">가로로 긴 자리, 네모난 자리, 아주 작은 자리. 세 가지 질문이면 끝납니다.</p>
+ <div class="flow rv" id="flow"></div>
+</div></section>
+
+<section id="online"><div class="w">
+ <h2>온라인 활용</h2>
+ <p class="lead">예시 속 이름·문구는 견본입니다. 화면용은 px(화면 점) 단위, 파일은 SVG(늘려도 깨지지 않는 그림)와 PNG(사진형 그림)를 함께 씁니다.</p>
+ <div class="samples" id="onS"></div>
+ <p class="note">플랫폼 권장 크기 참고(2026-12 확인, 바뀔 수 있음): <a href="https://developer.apple.com/design/human-interface-guidelines/app-icons">앱 아이콘 1024px</a> · <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">파비콘 48px 배수</a> · <a href="https://help.instagram.com/1631821640426723">인스타그램 사진 1080px</a> · <a href="https://support.google.com/youtube/answer/2972003">유튜브 배너 2560×1440</a></p>
+</div></section>
+
+<section id="offline"><div class="w">
+ <h2>오프라인 활용</h2>
+ <p class="lead">인쇄·제작물은 mm 단위. 인쇄소·간판 업체에는 SVG(또는 이를 바꾼 AI·PDF)와 색 번호를 함께 넘깁니다.</p>
+ <div class="samples" id="offS"></div>
+ <p class="note">상자·차량·간판 크기는 흔히 쓰는 규격을 예로 든 것입니다. 실제 크기를 넣으려면 자동 규격 양식에서 가로·세로만 바꾸면 됩니다.</p>
+</div></section>
+
+<section class="part"><div class="w"><span class="num">3부</span><h2>상황별 자동 규격 양식</h2><p>용도를 고르거나 크기를 넣으면 형태·로고 크기·여백·색 번호·파일 형식이 계산되고, 그대로 내려받을 수 있습니다.</p></div></section>
+
+<section id="auto"><div class="w">
+ <div class="form">
+  <div class="ctl">
+   <label>어디에 쓰나요?<select id="aUse"></select></label>
+   <div><div class="lab" style="font-weight:700;color:var(--ink);margin-bottom:6px">크기 (가로 × 세로)</div>
+    <div class="two"><input type="number" id="aW" min="1" step="any" aria-label="가로"><input type="number" id="aH" min="1" step="any" aria-label="세로"><select id="aU" aria-label="단위"><option value="px">px</option><option value="mm">mm</option></select></div></div>
+   <div><div class="lab" style="font-weight:700;color:var(--ink);margin-bottom:6px">바탕</div><div class="chips" id="aBg"></div></div>
+   <label>로고 형태<select id="aF"><option value="auto">자동으로 고르기</option><option value="rep">대표 · 글자 위에 올리기</option><option value="hor">글자 안에 띄우기 (가로형)</option><option value="wrap">위아래로 감싸기</option><option value="nob">받침 없애기</option><option value="sym">심볼만</option></select></label>
+   <label>태그라인<select id="aT"><option value="auto">자동 (작으면 뺌)</option><option value="on">항상 넣기</option><option value="off">빼기</option></select></label>
+   <label>로고 크기 조절 <span class="lab" id="aSv">100%</span><input type="range" id="aS" min="50" max="150" value="100"></label>
+   <button class="btn" id="aReset">이 용도의 기본값으로</button>
+  </div>
+  <div class="out">
+   <div class="pv rv in" id="aPv"></div>
+   <div id="aMsg"></div>
+   <table class="spec" id="aSpec"></table>
+   <div class="acts">
+    <button class="btn p" id="dZip">전부 한 번에 받기 (.zip)</button>
+    <button class="btn" id="dLogo">로고만 SVG</button>
+    <button class="btn" id="dLogoPng">로고만 PNG (투명)</button>
+    <button class="btn" id="dArt">완성 시안 SVG</button>
+    <button class="btn" id="dArtPng">완성 시안 PNG</button>
+    <button class="btn" id="dTxt">규격서 (.txt)</button>
+    <button class="btn" id="dCsv">규격 데이터 (.csv)</button>
+    <button class="btn" id="dCopy">규격 복사</button>
+   </div>
+   <p class="note">내려받기가 막힌 화면에서는 [규격 복사]를 눌러 붙여 넣으세요. 인쇄용 PNG는 300dpi 기준이며, 아주 큰 제작물은 긴 변 4000px 미리보기로 줄여 저장합니다(실제 제작은 SVG 사용).</p>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="w">LOGISON 로고 사용 안내서 · 2026-12 · 기본값: 스마일 받침 · Neue Frutiger World Bold · 대문자 LOGISON · 로지슨 레드 #E4283A. 로고 원본 파일 외의 다른 그림으로 다시 그리지 않습니다.</div></footer>
+<div id="toast"></div>
+
+<script>const LD={"rep":{"it":[{"t":"g","key":"8U0","d":"M 7.0625 0 L 41.65625 0 L 41.65625 -10.078125 L 18.90625 -10.078125 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":0,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U1","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":40.656,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U2","d":"M 35.28125 0.59375 C 42 0.59375 48.71875 -0.34375 55.015625 -2.515625 L 55.015625 -34.015625 L 31.25 -34.015625 L 31.25 -24.609375 L 43.765625 -24.609375 L 43.765625 -10 C 41.921875 -9.40625 39.3125 -9.15625 36.875 -9.15625 C 23.9375 -9.15625 16.625 -17.296875 16.625 -29.484375 C 16.625 -41.921875 24.703125 -49.734375 37.125 -49.734375 C 43.171875 -49.734375 49.0625 -48.296875 52.671875 -46.453125 L 53.515625 -56.953125 C 48.71875 -58.625 43.015625 -59.21875 37.21875 -59.21875 C 16.890625 -59.21875 3.953125 -47.796875 3.953125 -29.5625 C 3.953125 -10.84375 17.296875 0.59375 35.28125 0.59375 Z M 35.28125 0.59375 ","x":106.512,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U3","d":"M 7.0625 0 L 18.90625 0 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":167.328,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U4","d":"M 20.40625 1.015625 C 33.9375 1.015625 42.5 -6.046875 42.5 -17.296875 C 42.5 -25.953125 37.890625 -31 26.96875 -34.859375 C 18.3125 -37.96875 16.375 -40.234375 16.375 -43.84375 C 16.375 -47.875 20.328125 -50.484375 26.546875 -50.484375 C 30.15625 -50.484375 33.859375 -49.8125 38.46875 -47.96875 L 39.390625 -57.546875 C 34.78125 -59.046875 30.40625 -59.640625 25.203125 -59.640625 C 12.6875 -59.640625 4.203125 -53.09375 4.203125 -42.671875 C 4.203125 -34.359375 8.65625 -29.65625 19.0625 -25.875 C 27.96875 -22.59375 30.40625 -20.25 30.40625 -15.796875 C 30.40625 -11.09375 25.953125 -8.484375 19.734375 -8.484375 C 15.625 -8.484375 11 -9.40625 5.96875 -11.84375 L 4.875 -1.515625 C 9.75 0.171875 14.78125 1.015625 20.40625 1.015625 Z M 20.40625 1.015625 ","x":193.284,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U5","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":239.316,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U6","d":"M 7.0625 0 L 17.71875 0 L 17.71875 -27.390625 C 17.71875 -32.421875 17.5625 -43.171875 17.296875 -46.78125 L 17.46875 -46.78125 C 19.0625 -42.921875 22.9375 -34.53125 25.953125 -28.734375 L 40.984375 0 L 55.9375 0 L 55.9375 -58.625 L 45.28125 -58.625 L 45.28125 -34.015625 C 45.28125 -28.140625 45.53125 -16.796875 45.78125 -12.515625 L 45.609375 -12.515625 C 43.84375 -16.625 39.8125 -25.453125 37.625 -29.65625 L 22.84375 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":305.172,"y":0,"s":1,"c":"#16181D"},{"t":"s","id":"N5_drop","x":126.82501802243732,"y":-245.89128931009793,"s":1.0677440131382507},{"t":"s","id":"N5_arc","x":121.95684543788705,"y":-129.52027150292818,"s":1.0677440131382507},{"t":"p","d":"M105.1311818943839 0V700H419.28960603520534Q539.9572506286672 700 605.1462699077955 651.6997066219615Q670.3352891869238 603.3994132439229 670.3352891869238 518.7774518021794Q670.3352891869238 462.46647108130765 644.446563285834 423.1219614417435Q618.5578373847443 383.77745180217937 575.7361693210394 363.0884325230511Q532.9145012573345 342.3994132439229 483.1156747694887 342.3994132439229L500.96018440905283 372.28960603520534Q560.8474434199497 372.28960603520534 607.1691114836547 351.3673512154233Q653.4907795473596 330.44509639564126 680.0685247275776 289.6005867560771Q706.6462699077955 248.75607711651298 706.6462699077955 188.91156747694887Q706.6462699077955 99.22254819782061 639.5014668901929 49.61127409891031Q572.3566638725902 0 439.28960603520534 0ZM204.51508801341157 81.49371332774518H434.84450963956414Q518.1311818943839 81.49371332774518 562.2745180217937 109.17057837384745Q606.4178541492037 136.8474434199497 606.4178541492037 197.3566638725901Q606.4178541492037 257.8658843252305 562.2745180217937 285.8872590108969Q518.1311818943839 313.9086336965633 434.84450963956414 313.9086336965633H196.13704945515508V395.4023470243085H409.77745180217937Q486.13118189438393 395.4023470243085 528.1190276613579 423.1569572506287Q570.1068734283319 450.91156747694885 570.1068734283319 506.9543168482816Q570.1068734283319 562.9970662196145 528.1190276613579 590.7516764459347Q486.13118189438393 618.5062866722549 409.77745180217937 618.5062866722549H204.51508801341157Z","c":"#16181D","x":33.61602500000001,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H378.44509639564126Q514.2011735121542 700 592.2682313495391 635.2774518021794Q670.3352891869238 570.5549036043587 670.3352891869238 455.6433361274099Q670.3352891869238 380.2652975691534 635.2240150880134 325.80951383067895Q600.1127409891031 271.3537300922045 534.8124476110645 242.16471081307628Q469.51215423302597 212.97569153394804 378.44509639564126 212.97569153394804H160.04568315171835L204.51508801341157 259.1341156747695V0ZM573.4178541492037 0 394.6404023470243 254H502.4023470243085L682.0243084660519 0ZM204.51508801341157 249.31098072087175 160.04568315171835 297.8474434199497H375.3780385582565Q471.3537300922045 297.8474434199497 520.7303017602683 339.4130343671417Q570.1068734283319 380.9786253143336 570.1068734283319 455.6433361274099Q570.1068734283319 531.3080469404862 520.7303017602683 572.3736378876781Q471.3537300922045 613.43922883487 375.3780385582565 613.43922883487H160.04568315171835L204.51508801341157 662.8202011735121Z","c":"#16181D","x":53.147325,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M-1.1341156747694896 0 316.2652975691534 700H414.8046940486169L733.048616932104 0H628.1311818943839L344.91156747694885 644.3080469404862H385.31391450125733L102.09430008382229 0ZM133.7347024308466 174.68608549874267 161.46940486169322 255.33528918692372H555.0884325230511L583.6676445934619 174.68608549874267Z","c":"#16181D","x":72.2515,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":91.4268625,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H399.6890192791283Q512.3780385582565 700 597.4893126571668 655.7667644593462Q682.6005867560771 611.5335289186924 730.2896060352053 532.9557837384745Q777.9786253143336 454.3780385582565 777.9786253143336 350Q777.9786253143336 245.6219614417435 730.2896060352053 167.04421626152558Q682.6005867560771 88.46647108130763 597.4893126571668 44.233235540653816Q512.3780385582565 0 399.6890192791283 0ZM204.51508801341157 86.56077116512992H394.3109807208717Q481.0427493713328 86.56077116512992 544.4193210393964 119.8489103101425Q607.7958927074602 153.13704945515508 642.773051131601 212.43587594300084Q677.7502095557418 271.7347024308466 677.7502095557418 350Q677.7502095557418 429.10980720871754 642.773051131601 487.98637887678126Q607.7958927074602 546.8629505448449 544.4193210393964 580.1510896898575Q481.0427493713328 613.43922883487 394.3109807208717 613.43922883487H204.51508801341157Z","c":"#16181D","x":111.74122499999999,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":144.83831249999997,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M395.3109807208717 -8.067057837384745Q256.79882648784576 -8.067057837384745 177.96500419111482 71.0Q99.1311818943839 150.06705783738474 99.1311818943839 302.28960603520534V700H198.51508801341157V305.82313495389775Q198.51508801341157 189.46940486169322 250.08067896060354 135.2483235540654Q301.6462699077955 81.02724224643755 396.15549036043586 81.02724224643755Q490.6647108130763 81.02724224643755 542.2303017602683 135.2483235540654Q593.7958927074602 189.46940486169322 593.7958927074602 305.82313495389775V700H691.4907795473596V302.28960603520534Q691.4907795473596 150.06705783738474 612.6569572506287 71.0Q533.8231349538977 -8.067057837384745 395.3109807208717 -8.067057837384745Z","c":"#16181D","x":162.63263749999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":182.64801249999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":199.85859999999997,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V0Z","c":"#16181D","x":217.65292499999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":230.82006249999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":248.03064999999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L500.7347024308466 171.20410729253982H457.10980720871754L767.1525565800503 700H849.1797988264879L850.0243084660519 0H754.0184409052808L753.1739312657166 548.546102263202H775.5305951383068L500.0456831517184 84.6433361274099H454.2652975691534L176.0913663034367 548.546102263202H201.13704945515508V0Z","c":"#16181D","x":265.24123749999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V86.56077116512992H613.3566638725902V0ZM196.13704945515508 313.06412405699916V397.93587594300084H555.8901927912825V313.06412405699916Z","c":"#16181D","x":287.59156249999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":305.88419999999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M243.73176865046102 0V613.43922883487H4V700H582.8474434199497V613.43922883487H343.1156747694887V0Z","c":"#16181D","x":326.1985625,"y":33.416250000000005,"s":0.0142375,"flip":1}],"b":[7.0625,-245.89128931009793,361.10949999999997,33.416250000000005]},"hor":{"it":[{"t":"g","key":"8U0","d":"M 7.0625 0 L 41.65625 0 L 41.65625 -10.078125 L 18.90625 -10.078125 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":0,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U1","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":40.656,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U3","d":"M 7.0625 0 L 18.90625 0 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":189.56603770974655,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U4","d":"M 20.40625 1.015625 C 33.9375 1.015625 42.5 -6.046875 42.5 -17.296875 C 42.5 -25.953125 37.890625 -31 26.96875 -34.859375 C 18.3125 -37.96875 16.375 -40.234375 16.375 -43.84375 C 16.375 -47.875 20.328125 -50.484375 26.546875 -50.484375 C 30.15625 -50.484375 33.859375 -49.8125 38.46875 -47.96875 L 39.390625 -57.546875 C 34.78125 -59.046875 30.40625 -59.640625 25.203125 -59.640625 C 12.6875 -59.640625 4.203125 -53.09375 4.203125 -42.671875 C 4.203125 -34.359375 8.65625 -29.65625 19.0625 -25.875 C 27.96875 -22.59375 30.40625 -20.25 30.40625 -15.796875 C 30.40625 -11.09375 25.953125 -8.484375 19.734375 -8.484375 C 15.625 -8.484375 11 -9.40625 5.96875 -11.84375 L 4.875 -1.515625 C 9.75 0.171875 14.78125 1.015625 20.40625 1.015625 Z M 20.40625 1.015625 ","x":215.52203770974654,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U5","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":261.5540377097466,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U6","d":"M 7.0625 0 L 17.71875 0 L 17.71875 -27.390625 C 17.71875 -32.421875 17.5625 -43.171875 17.296875 -46.78125 L 17.46875 -46.78125 C 19.0625 -42.921875 22.9375 -34.53125 25.953125 -28.734375 L 40.984375 0 L 55.9375 0 L 55.9375 -58.625 L 45.28125 -58.625 L 45.28125 -34.015625 C 45.28125 -28.140625 45.53125 -16.796875 45.78125 -12.515625 L 45.609375 -12.515625 C 43.84375 -16.625 39.8125 -25.453125 37.625 -29.65625 L 22.84375 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":327.4100377097466,"y":0,"s":1,"c":"#16181D"},{"t":"s","id":"N5_drop","x":109.21428833452337,"y":-78.98991431631559,"s":0.7398763834344875},{"t":"s","id":"N5_arc","x":105.84096487733476,"y":1.6475481581388607,"s":0.7398763834344875},{"t":"p","d":"M105.1311818943839 0V700H419.28960603520534Q539.9572506286672 700 605.1462699077955 651.6997066219615Q670.3352891869238 603.3994132439229 670.3352891869238 518.7774518021794Q670.3352891869238 462.46647108130765 644.446563285834 423.1219614417435Q618.5578373847443 383.77745180217937 575.7361693210394 363.0884325230511Q532.9145012573345 342.3994132439229 483.1156747694887 342.3994132439229L500.96018440905283 372.28960603520534Q560.8474434199497 372.28960603520534 607.1691114836547 351.3673512154233Q653.4907795473596 330.44509639564126 680.0685247275776 289.6005867560771Q706.6462699077955 248.75607711651298 706.6462699077955 188.91156747694887Q706.6462699077955 99.22254819782061 639.5014668901929 49.61127409891031Q572.3566638725902 0 439.28960603520534 0ZM204.51508801341157 81.49371332774518H434.84450963956414Q518.1311818943839 81.49371332774518 562.2745180217937 109.17057837384745Q606.4178541492037 136.8474434199497 606.4178541492037 197.3566638725901Q606.4178541492037 257.8658843252305 562.2745180217937 285.8872590108969Q518.1311818943839 313.9086336965633 434.84450963956414 313.9086336965633H196.13704945515508V395.4023470243085H409.77745180217937Q486.13118189438393 395.4023470243085 528.1190276613579 423.1569572506287Q570.1068734283319 450.91156747694885 570.1068734283319 506.9543168482816Q570.1068734283319 562.9970662196145 528.1190276613579 590.7516764459347Q486.13118189438393 618.5062866722549 409.77745180217937 618.5062866722549H204.51508801341157Z","c":"#16181D","x":35.283877828231,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H378.44509639564126Q514.2011735121542 700 592.2682313495391 635.2774518021794Q670.3352891869238 570.5549036043587 670.3352891869238 455.6433361274099Q670.3352891869238 380.2652975691534 635.2240150880134 325.80951383067895Q600.1127409891031 271.3537300922045 534.8124476110645 242.16471081307628Q469.51215423302597 212.97569153394804 378.44509639564126 212.97569153394804H160.04568315171835L204.51508801341157 259.1341156747695V0ZM573.4178541492037 0 394.6404023470243 254H502.4023470243085L682.0243084660519 0ZM204.51508801341157 249.31098072087175 160.04568315171835 297.8474434199497H375.3780385582565Q471.3537300922045 297.8474434199497 520.7303017602683 339.4130343671417Q570.1068734283319 380.9786253143336 570.1068734283319 455.6433361274099Q570.1068734283319 531.3080469404862 520.7303017602683 572.3736378876781Q471.3537300922045 613.43922883487 375.3780385582565 613.43922883487H160.04568315171835L204.51508801341157 662.8202011735121Z","c":"#16181D","x":55.99657358156128,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M-1.1341156747694896 0 316.2652975691534 700H414.8046940486169L733.048616932104 0H628.1311818943839L344.91156747694885 644.3080469404862H385.31391450125733L102.09430008382229 0ZM133.7347024308466 174.68608549874267 161.46940486169322 255.33528918692372H555.0884325230511L583.6676445934619 174.68608549874267Z","c":"#16181D","x":76.28214433489157,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":96.63890258822185,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H399.6890192791283Q512.3780385582565 700 597.4893126571668 655.7667644593462Q682.6005867560771 611.5335289186924 730.2896060352053 532.9557837384745Q777.9786253143336 454.3780385582565 777.9786253143336 350Q777.9786253143336 245.6219614417435 730.2896060352053 167.04421626152558Q682.6005867560771 88.46647108130763 597.4893126571668 44.233235540653816Q512.3780385582565 0 399.6890192791283 0ZM204.51508801341157 86.56077116512992H394.3109807208717Q481.0427493713328 86.56077116512992 544.4193210393964 119.8489103101425Q607.7958927074602 153.13704945515508 642.773051131601 212.43587594300084Q677.7502095557418 271.7347024308466 677.7502095557418 350Q677.7502095557418 429.10980720871754 642.773051131601 487.98637887678126Q607.7958927074602 546.8629505448449 544.4193210393964 580.1510896898575Q481.0427493713328 613.43922883487 394.3109807208717 613.43922883487H204.51508801341157Z","c":"#16181D","x":118.13466084155213,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":153.5945398482127,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M395.3109807208717 -8.067057837384745Q256.79882648784576 -8.067057837384745 177.96500419111482 71.0Q99.1311818943839 150.06705783738474 99.1311818943839 302.28960603520534V700H198.51508801341157V305.82313495389775Q198.51508801341157 189.46940486169322 250.08067896060354 135.2483235540654Q301.6462699077955 81.02724224643755 396.15549036043586 81.02724224643755Q490.6647108130763 81.02724224643755 542.2303017602683 135.2483235540654Q593.7958927074602 189.46940486169322 593.7958927074602 305.82313495389775V700H691.4907795473596V302.28960603520534Q691.4907795473596 150.06705783738474 612.6569572506287 71.0Q533.8231349538977 -8.067057837384745 395.3109807208717 -8.067057837384745Z","c":"#16181D","x":172.57026060154297,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":193.76703135487324,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":212.1590146082035,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V0Z","c":"#16181D","x":231.13473536153379,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":245.48326861486407,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":263.87525186819437,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L500.7347024308466 171.20410729253982H457.10980720871754L767.1525565800503 700H849.1797988264879L850.0243084660519 0H754.0184409052808L753.1739312657166 548.546102263202H775.5305951383068L500.0456831517184 84.6433361274099H454.2652975691534L176.0913663034367 548.546102263202H201.13704945515508V0Z","c":"#16181D","x":282.26723512152466,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V86.56077116512992H613.3566638725902V0ZM196.13704945515508 313.06412405699916V397.93587594300084H555.8901927912825V313.06412405699916Z","c":"#16181D","x":305.7989558748549,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":325.2729891281852,"y":58.45232591808253,"s":0.0142375,"flip":1},{"t":"p","d":"M243.73176865046102 0V613.43922883487H4V700H582.8474434199497V613.43922883487H343.1156747694887V0Z","c":"#16181D","x":346.7687473815155,"y":58.45232591808253,"s":0.0142375,"flip":1}],"b":[7.0625,-78.98991431631559,383.3475377097465,58.45232591808253]},"wrap":{"it":[{"t":"g","key":"8U0","d":"M 7.0625 0 L 41.65625 0 L 41.65625 -10.078125 L 18.90625 -10.078125 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":0,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U1","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":40.656,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U2","d":"M 35.28125 0.59375 C 42 0.59375 48.71875 -0.34375 55.015625 -2.515625 L 55.015625 -34.015625 L 31.25 -34.015625 L 31.25 -24.609375 L 43.765625 -24.609375 L 43.765625 -10 C 41.921875 -9.40625 39.3125 -9.15625 36.875 -9.15625 C 23.9375 -9.15625 16.625 -17.296875 16.625 -29.484375 C 16.625 -41.921875 24.703125 -49.734375 37.125 -49.734375 C 43.171875 -49.734375 49.0625 -48.296875 52.671875 -46.453125 L 53.515625 -56.953125 C 48.71875 -58.625 43.015625 -59.21875 37.21875 -59.21875 C 16.890625 -59.21875 3.953125 -47.796875 3.953125 -29.5625 C 3.953125 -10.84375 17.296875 0.59375 35.28125 0.59375 Z M 35.28125 0.59375 ","x":106.512,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U3","d":"M 7.0625 0 L 18.90625 0 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":167.328,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U4","d":"M 20.40625 1.015625 C 33.9375 1.015625 42.5 -6.046875 42.5 -17.296875 C 42.5 -25.953125 37.890625 -31 26.96875 -34.859375 C 18.3125 -37.96875 16.375 -40.234375 16.375 -43.84375 C 16.375 -47.875 20.328125 -50.484375 26.546875 -50.484375 C 30.15625 -50.484375 33.859375 -49.8125 38.46875 -47.96875 L 39.390625 -57.546875 C 34.78125 -59.046875 30.40625 -59.640625 25.203125 -59.640625 C 12.6875 -59.640625 4.203125 -53.09375 4.203125 -42.671875 C 4.203125 -34.359375 8.65625 -29.65625 19.0625 -25.875 C 27.96875 -22.59375 30.40625 -20.25 30.40625 -15.796875 C 30.40625 -11.09375 25.953125 -8.484375 19.734375 -8.484375 C 15.625 -8.484375 11 -9.40625 5.96875 -11.84375 L 4.875 -1.515625 C 9.75 0.171875 14.78125 1.015625 20.40625 1.015625 Z M 20.40625 1.015625 ","x":193.284,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U5","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":239.316,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U6","d":"M 7.0625 0 L 17.71875 0 L 17.71875 -27.390625 C 17.71875 -32.421875 17.5625 -43.171875 17.296875 -46.78125 L 17.46875 -46.78125 C 19.0625 -42.921875 22.9375 -34.53125 25.953125 -28.734375 L 40.984375 0 L 55.9375 0 L 55.9375 -58.625 L 45.28125 -58.625 L 45.28125 -34.015625 C 45.28125 -28.140625 45.53125 -16.796875 45.78125 -12.515625 L 45.609375 -12.515625 C 43.84375 -16.625 39.8125 -25.453125 37.625 -29.65625 L 22.84375 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":305.172,"y":0,"s":1,"c":"#16181D"},{"t":"s","id":"N5_drop","x":98.05421238888265,"y":-219.07557865421404,"s":1.4869814644987065},{"t":"s","id":"N5_arc","x":91.2746076239438,"y":16.692437605491154,"s":1.4869814644987065},{"t":"p","d":"M105.1311818943839 0V700H419.28960603520534Q539.9572506286672 700 605.1462699077955 651.6997066219615Q670.3352891869238 603.3994132439229 670.3352891869238 518.7774518021794Q670.3352891869238 462.46647108130765 644.446563285834 423.1219614417435Q618.5578373847443 383.77745180217937 575.7361693210394 363.0884325230511Q532.9145012573345 342.3994132439229 483.1156747694887 342.3994132439229L500.96018440905283 372.28960603520534Q560.8474434199497 372.28960603520534 607.1691114836547 351.3673512154233Q653.4907795473596 330.44509639564126 680.0685247275776 289.6005867560771Q706.6462699077955 248.75607711651298 706.6462699077955 188.91156747694887Q706.6462699077955 99.22254819782061 639.5014668901929 49.61127409891031Q572.3566638725902 0 439.28960603520534 0ZM204.51508801341157 81.49371332774518H434.84450963956414Q518.1311818943839 81.49371332774518 562.2745180217937 109.17057837384745Q606.4178541492037 136.8474434199497 606.4178541492037 197.3566638725901Q606.4178541492037 257.8658843252305 562.2745180217937 285.8872590108969Q518.1311818943839 313.9086336965633 434.84450963956414 313.9086336965633H196.13704945515508V395.4023470243085H409.77745180217937Q486.13118189438393 395.4023470243085 528.1190276613579 423.1569572506287Q570.1068734283319 450.91156747694885 570.1068734283319 506.9543168482816Q570.1068734283319 562.9970662196145 528.1190276613579 590.7516764459347Q486.13118189438393 618.5062866722549 409.77745180217937 618.5062866722549H204.51508801341157Z","c":"#16181D","x":33.61602500000001,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H378.44509639564126Q514.2011735121542 700 592.2682313495391 635.2774518021794Q670.3352891869238 570.5549036043587 670.3352891869238 455.6433361274099Q670.3352891869238 380.2652975691534 635.2240150880134 325.80951383067895Q600.1127409891031 271.3537300922045 534.8124476110645 242.16471081307628Q469.51215423302597 212.97569153394804 378.44509639564126 212.97569153394804H160.04568315171835L204.51508801341157 259.1341156747695V0ZM573.4178541492037 0 394.6404023470243 254H502.4023470243085L682.0243084660519 0ZM204.51508801341157 249.31098072087175 160.04568315171835 297.8474434199497H375.3780385582565Q471.3537300922045 297.8474434199497 520.7303017602683 339.4130343671417Q570.1068734283319 380.9786253143336 570.1068734283319 455.6433361274099Q570.1068734283319 531.3080469404862 520.7303017602683 572.3736378876781Q471.3537300922045 613.43922883487 375.3780385582565 613.43922883487H160.04568315171835L204.51508801341157 662.8202011735121Z","c":"#16181D","x":53.147325,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M-1.1341156747694896 0 316.2652975691534 700H414.8046940486169L733.048616932104 0H628.1311818943839L344.91156747694885 644.3080469404862H385.31391450125733L102.09430008382229 0ZM133.7347024308466 174.68608549874267 161.46940486169322 255.33528918692372H555.0884325230511L583.6676445934619 174.68608549874267Z","c":"#16181D","x":72.2515,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":91.4268625,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H399.6890192791283Q512.3780385582565 700 597.4893126571668 655.7667644593462Q682.6005867560771 611.5335289186924 730.2896060352053 532.9557837384745Q777.9786253143336 454.3780385582565 777.9786253143336 350Q777.9786253143336 245.6219614417435 730.2896060352053 167.04421626152558Q682.6005867560771 88.46647108130763 597.4893126571668 44.233235540653816Q512.3780385582565 0 399.6890192791283 0ZM204.51508801341157 86.56077116512992H394.3109807208717Q481.0427493713328 86.56077116512992 544.4193210393964 119.8489103101425Q607.7958927074602 153.13704945515508 642.773051131601 212.43587594300084Q677.7502095557418 271.7347024308466 677.7502095557418 350Q677.7502095557418 429.10980720871754 642.773051131601 487.98637887678126Q607.7958927074602 546.8629505448449 544.4193210393964 580.1510896898575Q481.0427493713328 613.43922883487 394.3109807208717 613.43922883487H204.51508801341157Z","c":"#16181D","x":111.74122499999999,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":144.83831249999997,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M395.3109807208717 -8.067057837384745Q256.79882648784576 -8.067057837384745 177.96500419111482 71.0Q99.1311818943839 150.06705783738474 99.1311818943839 302.28960603520534V700H198.51508801341157V305.82313495389775Q198.51508801341157 189.46940486169322 250.08067896060354 135.2483235540654Q301.6462699077955 81.02724224643755 396.15549036043586 81.02724224643755Q490.6647108130763 81.02724224643755 542.2303017602683 135.2483235540654Q593.7958927074602 189.46940486169322 593.7958927074602 305.82313495389775V700H691.4907795473596V302.28960603520534Q691.4907795473596 150.06705783738474 612.6569572506287 71.0Q533.8231349538977 -8.067057837384745 395.3109807208717 -8.067057837384745Z","c":"#16181D","x":162.63263749999996,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":182.64801249999996,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":199.85859999999997,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V0Z","c":"#16181D","x":217.65292499999995,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":230.82006249999995,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":248.03064999999995,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L500.7347024308466 171.20410729253982H457.10980720871754L767.1525565800503 700H849.1797988264879L850.0243084660519 0H754.0184409052808L753.1739312657166 548.546102263202H775.5305951383068L500.0456831517184 84.6433361274099H454.2652975691534L176.0913663034367 548.546102263202H201.13704945515508V0Z","c":"#16181D","x":265.24123749999995,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V86.56077116512992H613.3566638725902V0ZM196.13704945515508 313.06412405699916V397.93587594300084H555.8901927912825V313.06412405699916Z","c":"#16181D","x":287.59156249999995,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":305.88419999999996,"y":107.76985180003308,"s":0.0142375,"flip":1},{"t":"p","d":"M243.73176865046102 0V613.43922883487H4V700H582.8474434199497V613.43922883487H343.1156747694887V0Z","c":"#16181D","x":326.1985625,"y":107.76985180003308,"s":0.0142375,"flip":1}],"b":[7.0625,-219.07557865421404,361.10949999999997,107.76985180003308]},"nob":{"it":[{"t":"g","key":"8U0","d":"M 7.0625 0 L 41.65625 0 L 41.65625 -10.078125 L 18.90625 -10.078125 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":0,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U1","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":40.656,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U2","d":"M 35.28125 0.59375 C 42 0.59375 48.71875 -0.34375 55.015625 -2.515625 L 55.015625 -34.015625 L 31.25 -34.015625 L 31.25 -24.609375 L 43.765625 -24.609375 L 43.765625 -10 C 41.921875 -9.40625 39.3125 -9.15625 36.875 -9.15625 C 23.9375 -9.15625 16.625 -17.296875 16.625 -29.484375 C 16.625 -41.921875 24.703125 -49.734375 37.125 -49.734375 C 43.171875 -49.734375 49.0625 -48.296875 52.671875 -46.453125 L 53.515625 -56.953125 C 48.71875 -58.625 43.015625 -59.21875 37.21875 -59.21875 C 16.890625 -59.21875 3.953125 -47.796875 3.953125 -29.5625 C 3.953125 -10.84375 17.296875 0.59375 35.28125 0.59375 Z M 35.28125 0.59375 ","x":106.512,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U3","d":"M 7.0625 0 L 18.90625 0 L 18.90625 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":167.328,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U4","d":"M 20.40625 1.015625 C 33.9375 1.015625 42.5 -6.046875 42.5 -17.296875 C 42.5 -25.953125 37.890625 -31 26.96875 -34.859375 C 18.3125 -37.96875 16.375 -40.234375 16.375 -43.84375 C 16.375 -47.875 20.328125 -50.484375 26.546875 -50.484375 C 30.15625 -50.484375 33.859375 -49.8125 38.46875 -47.96875 L 39.390625 -57.546875 C 34.78125 -59.046875 30.40625 -59.640625 25.203125 -59.640625 C 12.6875 -59.640625 4.203125 -53.09375 4.203125 -42.671875 C 4.203125 -34.359375 8.65625 -29.65625 19.0625 -25.875 C 27.96875 -22.59375 30.40625 -20.25 30.40625 -15.796875 C 30.40625 -11.09375 25.953125 -8.484375 19.734375 -8.484375 C 15.625 -8.484375 11 -9.40625 5.96875 -11.84375 L 4.875 -1.515625 C 9.75 0.171875 14.78125 1.015625 20.40625 1.015625 Z M 20.40625 1.015625 ","x":193.284,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U5","d":"M 32.765625 1.015625 C 50.234375 1.015625 61.578125 -10.84375 61.578125 -29.5625 C 61.578125 -48.125 50.65625 -59.640625 33.4375 -59.640625 C 15.03125 -59.640625 4.28125 -48.640625 4.28125 -29.234375 C 4.28125 -10.671875 15.453125 1.015625 32.765625 1.015625 Z M 33.09375 -8.140625 C 23.359375 -8.140625 16.96875 -16.46875 16.96875 -29.234375 C 16.96875 -42.078125 23.359375 -50.484375 32.765625 -50.484375 C 42.59375 -50.484375 48.96875 -42.421875 48.96875 -29.3125 C 48.96875 -16.71875 42.421875 -8.140625 33.09375 -8.140625 Z M 33.09375 -8.140625 ","x":239.316,"y":0,"s":1,"c":"#16181D"},{"t":"g","key":"8U6","d":"M 7.0625 0 L 17.71875 0 L 17.71875 -27.390625 C 17.71875 -32.421875 17.5625 -43.171875 17.296875 -46.78125 L 17.46875 -46.78125 C 19.0625 -42.921875 22.9375 -34.53125 25.953125 -28.734375 L 40.984375 0 L 55.9375 0 L 55.9375 -58.625 L 45.28125 -58.625 L 45.28125 -34.015625 C 45.28125 -28.140625 45.53125 -16.796875 45.78125 -12.515625 L 45.609375 -12.515625 C 43.84375 -16.625 39.8125 -25.453125 37.625 -29.65625 L 22.84375 -58.625 L 7.0625 -58.625 Z M 7.0625 0 ","x":305.172,"y":0,"s":1,"c":"#16181D"},{"t":"s","id":"N5_drop","x":113.29536077011396,"y":-214.35502592069224,"s":1.4137803678353784},{"t":"p","d":"M105.1311818943839 0V700H419.28960603520534Q539.9572506286672 700 605.1462699077955 651.6997066219615Q670.3352891869238 603.3994132439229 670.3352891869238 518.7774518021794Q670.3352891869238 462.46647108130765 644.446563285834 423.1219614417435Q618.5578373847443 383.77745180217937 575.7361693210394 363.0884325230511Q532.9145012573345 342.3994132439229 483.1156747694887 342.3994132439229L500.96018440905283 372.28960603520534Q560.8474434199497 372.28960603520534 607.1691114836547 351.3673512154233Q653.4907795473596 330.44509639564126 680.0685247275776 289.6005867560771Q706.6462699077955 248.75607711651298 706.6462699077955 188.91156747694887Q706.6462699077955 99.22254819782061 639.5014668901929 49.61127409891031Q572.3566638725902 0 439.28960603520534 0ZM204.51508801341157 81.49371332774518H434.84450963956414Q518.1311818943839 81.49371332774518 562.2745180217937 109.17057837384745Q606.4178541492037 136.8474434199497 606.4178541492037 197.3566638725901Q606.4178541492037 257.8658843252305 562.2745180217937 285.8872590108969Q518.1311818943839 313.9086336965633 434.84450963956414 313.9086336965633H196.13704945515508V395.4023470243085H409.77745180217937Q486.13118189438393 395.4023470243085 528.1190276613579 423.1569572506287Q570.1068734283319 450.91156747694885 570.1068734283319 506.9543168482816Q570.1068734283319 562.9970662196145 528.1190276613579 590.7516764459347Q486.13118189438393 618.5062866722549 409.77745180217937 618.5062866722549H204.51508801341157Z","c":"#16181D","x":33.61602500000001,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H378.44509639564126Q514.2011735121542 700 592.2682313495391 635.2774518021794Q670.3352891869238 570.5549036043587 670.3352891869238 455.6433361274099Q670.3352891869238 380.2652975691534 635.2240150880134 325.80951383067895Q600.1127409891031 271.3537300922045 534.8124476110645 242.16471081307628Q469.51215423302597 212.97569153394804 378.44509639564126 212.97569153394804H160.04568315171835L204.51508801341157 259.1341156747695V0ZM573.4178541492037 0 394.6404023470243 254H502.4023470243085L682.0243084660519 0ZM204.51508801341157 249.31098072087175 160.04568315171835 297.8474434199497H375.3780385582565Q471.3537300922045 297.8474434199497 520.7303017602683 339.4130343671417Q570.1068734283319 380.9786253143336 570.1068734283319 455.6433361274099Q570.1068734283319 531.3080469404862 520.7303017602683 572.3736378876781Q471.3537300922045 613.43922883487 375.3780385582565 613.43922883487H160.04568315171835L204.51508801341157 662.8202011735121Z","c":"#16181D","x":53.147325,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M-1.1341156747694896 0 316.2652975691534 700H414.8046940486169L733.048616932104 0H628.1311818943839L344.91156747694885 644.3080469404862H385.31391450125733L102.09430008382229 0ZM133.7347024308466 174.68608549874267 161.46940486169322 255.33528918692372H555.0884325230511L583.6676445934619 174.68608549874267Z","c":"#16181D","x":72.2515,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":91.4268625,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H399.6890192791283Q512.3780385582565 700 597.4893126571668 655.7667644593462Q682.6005867560771 611.5335289186924 730.2896060352053 532.9557837384745Q777.9786253143336 454.3780385582565 777.9786253143336 350Q777.9786253143336 245.6219614417435 730.2896060352053 167.04421626152558Q682.6005867560771 88.46647108130763 597.4893126571668 44.233235540653816Q512.3780385582565 0 399.6890192791283 0ZM204.51508801341157 86.56077116512992H394.3109807208717Q481.0427493713328 86.56077116512992 544.4193210393964 119.8489103101425Q607.7958927074602 153.13704945515508 642.773051131601 212.43587594300084Q677.7502095557418 271.7347024308466 677.7502095557418 350Q677.7502095557418 429.10980720871754 642.773051131601 487.98637887678126Q607.7958927074602 546.8629505448449 544.4193210393964 580.1510896898575Q481.0427493713328 613.43922883487 394.3109807208717 613.43922883487H204.51508801341157Z","c":"#16181D","x":111.74122499999999,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":144.83831249999997,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M395.3109807208717 -8.067057837384745Q256.79882648784576 -8.067057837384745 177.96500419111482 71.0Q99.1311818943839 150.06705783738474 99.1311818943839 302.28960603520534V700H198.51508801341157V305.82313495389775Q198.51508801341157 189.46940486169322 250.08067896060354 135.2483235540654Q301.6462699077955 81.02724224643755 396.15549036043586 81.02724224643755Q490.6647108130763 81.02724224643755 542.2303017602683 135.2483235540654Q593.7958927074602 189.46940486169322 593.7958927074602 305.82313495389775V700H691.4907795473596V302.28960603520534Q691.4907795473596 150.06705783738474 612.6569572506287 71.0Q533.8231349538977 -8.067057837384745 395.3109807208717 -8.067057837384745Z","c":"#16181D","x":162.63263749999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":182.64801249999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V0ZM195.29253981559094 282.9300083822297V369.4907795473596H555.8901927912825V282.9300083822297Z","c":"#16181D","x":199.85859999999997,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V0Z","c":"#16181D","x":217.65292499999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":230.82006249999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H204.51508801341157V86.56077116512992H584.3566638725902V0Z","c":"#16181D","x":248.03064999999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L500.7347024308466 171.20410729253982H457.10980720871754L767.1525565800503 700H849.1797988264879L850.0243084660519 0H754.0184409052808L753.1739312657166 548.546102263202H775.5305951383068L500.0456831517184 84.6433361274099H454.2652975691534L176.0913663034367 548.546102263202H201.13704945515508V0Z","c":"#16181D","x":265.24123749999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H599.2011735121542V613.43922883487H204.51508801341157V86.56077116512992H613.3566638725902V0ZM196.13704945515508 313.06412405699916V397.93587594300084H555.8901927912825V313.06412405699916Z","c":"#16181D","x":287.59156249999995,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M105.1311818943839 0V700H187.15842414082147L649.5092204526404 125.185666387259H607.2623637887679V700H706.6462699077955V0H624.6190276613579L162.26823134953898 574.8143336127409H204.51508801341157V0Z","c":"#16181D","x":305.88419999999996,"y":33.416250000000005,"s":0.0142375,"flip":1},{"t":"p","d":"M243.73176865046102 0V613.43922883487H4V700H582.8474434199497V613.43922883487H343.1156747694887V0Z","c":"#16181D","x":326.1985625,"y":33.416250000000005,"s":0.0142375,"flip":1}],"b":[7.0625,-214.35502592069224,361.10949999999997,33.416250000000005]},"cap":58.625,"S":{"N5_drop":{"w":122.10049521906804,"h":99.99648187229373,"paths":[{"d":"M 74.97170295450148,91.91686223651283 C 59.521846556869455,102.46548189538395 38.649681970971784,102.6741449280315 22.952477821156414,92.60673973490094 C 20.44617690092899,90.99897934570923 18.17667335482971,88.76581599068902 16.075389725499655,86.67859953209924 C 14.990459182155183,85.60128870623909 13.726172211872075,84.64120430321465 12.734436674682003,83.46132035737325 C 1.4015722470400078,69.97793720281021 -3.9023372541615675,50.73404763010053 3.256680388415068,34.01462907315779 C 4.355678102499823,31.447956545169983 5.3327603368354435,28.793364200055382 6.891285628436182,26.4500080075696 C 10.786133527152543,20.593375922697675 15.350344300260806,15.703861826220322 21.19408147862081,11.720507978262997 C 35.76298130864249,1.791429964078599 51.19759827130589,3.235073361300328 67.83964738917706,4.118374457367386 C 77.00909818338607,4.6054502442497425 86.44465295743215,4.7426051589675255 95.58069422113299,3.5967168757484886 C 101.77318000742922,2.820091824461927 107.77693125295995,1.7363335453458117 113.89673665709807,0.5412101645357761 C 116.7136875978401,-0.009167890677865054 119.38410551003751,-0.8098243586457448 121.30310205185803,2.022952149179118 C 123.20099783756814,4.826422051295056 121.31189403357071,7.150435884012953 119.77564176230878,9.506686983010667 C 116.37314483950237,14.722090534971278 113.1857584025995,19.9562503145856 110.26740660610457,25.460030866722057 C 106.06190868687356,33.391570635785996 102.82821781295058,41.84418185435467 99.87411195749075,50.2979653371517 C 98.13505797472305,55.273054722299115 96.78226505519899,60.37826543679415 94.88671379794559,65.30001679955133 C 90.79609777309359,75.92424750115146 84.46000961882362,85.43834397849747 74.9717029545015,91.91686223651283 M 60.919771649185265,73.57913291232315 C 79.71878694723344,60.85537697773549 73.8979089213264,32.29960650707138 51.56100018209659,28.102900569553068 C 44.817550208472504,26.83568293869907 38.09695938730144,28.554222297470545 32.46188524158897,32.37287302134371 C 28.848380757678306,34.82231912649581 26.13869199383094,38.82267080576433 24.421324899287825,42.74975597076051 C 17.512585669465423,58.547774844214594 28.089339669817114,75.80643494620158 45.04907239357305,77.48863411389398 C 50.65718446203327,78.0454596223636 56.22837020730025,76.75421057482828 60.919771649185265,73.57913291232315","c":"#E4283A","r":"evenodd"}]},"N5_arc":{"w":104.30654317299074,"h":45.873916940543864,"paths":[{"d":"M 52.15357036151777,45.87391694054378 C 25.386913654018535,45.87391694054378 3.2919031968927595,25.872124290409374 0.0,2.842170943040401e-14 L 24.869435315207646,2.842170943040401e-14 C 27.875112040633397,12.276665670749935 38.95010457125783,21.38571855392891 52.15357036151777,21.38571855392891 C 65.3564386017329,21.38571855392891 76.43202868240215,12.276665670749935 79.4377054078279,2.842170943040401e-14 L 104.30654317299074,2.842170943040401e-14 C 101.014639976098,25.872124290409374 78.91962951897222,45.87391694054378 52.15357036151778,45.87391694054378","c":"#E4283A","r":"evenodd"}]}},"rel":[-0.04559306841948027,1.089877502240812]};</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const X=LD.cap;
+LD.sym={it:[{t:'s',id:'N5_drop',x:0,y:0,s:1},{t:'s',id:'N5_arc',x:LD.rel[0]*100,y:LD.rel[1]*100,s:1}]};
+const FORMS={rep:'대표 · 글자 위에 올리기',hor:'글자 안에 띄우기',wrap:'위아래로 감싸기',nob:'받침 없애기',sym:'심볼만'};
+const FUSE={rep:'정사각·세로 자리, 표지, 명함 앞면, 상자',hor:'가로로 긴 자리: 웹 머리글, 서류, 차량, 간판',wrap:'세로로 긴 자리, 깃발·배너, 기념품',nob:'받침이 뭉개질 만큼 작은 인쇄, 자수·각인'};
+const RED='#E4283A',INK='#16181D';
+const CV={
+ base:{n:'기본',bg:'#FFFFFF',w:INK,d:RED,t:INK,use:'흰 바탕, 밝은 사진'},
+ light:{n:'밝은 회색 바탕',bg:'#F1F1EF',w:INK,d:RED,t:INK,use:'회색 종이, 밝은 벽'},
+ dark:{n:'어두운 바탕',bg:'#12151B',w:'#FFFFFF',d:'#FF4253',t:'#C9CED6',use:'검정·짙은 남색 바탕 (화면)'},
+ red:{n:'레드 바탕',bg:RED,w:'#FFFFFF',d:'#FFFFFF',t:'#FFE3E6',use:'앱 아이콘, 테이프, 행사물'},
+ black:{n:'검정 한 색',bg:'#FFFFFF',w:'#111111',d:'#111111',t:'#111111',use:'팩스, 도장, 한 색 인쇄'},
+ white:{n:'흰색 한 색',bg:'#0B2545',w:'#FFFFFF',d:'#FFFFFF',t:'#FFFFFF',use:'짙은 바탕 위 한 색 인쇄·자수'},
+ kraft:{n:'골판지 한 색',bg:'#C9A57C',w:'#16181D',d:'#16181D',t:'#16181D',use:'택배 상자 (1도 인쇄)'}
+};
+const f2=v=>(+v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function role(i){return i.t==='g'?'w':i.t==='p'?'t':(i.id==='N5_drop'?'d':'b');}
+function item(i,c){
+ if(i.t==='g')return `<path transform="translate(${f2(i.x)},0)" d="${i.d}" fill="${c.w}"/>`;
+ if(i.t==='p')return `<path transform="translate(${f2(i.x)},${f2(i.y)}) scale(${i.s.toFixed(6)},${(-i.s).toFixed(6)})" d="${i.d}" fill="${c.t}"/>`;
+ const T=LD.S[i.id],fill=i.id==='N5_drop'?c.d:c.d;
+ return `<g transform="translate(${f2(i.x)},${f2(i.y)}) scale(${i.s.toFixed(6)})">${T.paths.map(p=>`<path d="${p.d}" fill="${fill}"${p.r?` fill-rule="${p.r}"`:''}/>`).join('')}</g>`;
+}
+// 부품별 묶음
+function parts(form,c,tag=true,anim=false){
+ const by={w:[],d:[],b:[],t:[]};
+ LD[form].it.forEach(i=>by[role(i)].push(i));
+ let n=0;
+ return ['w','d','b','t'].filter(r=>tag||r!=='t').map(r=>`<g class="pt ${r}">${by[r].map(i=>{
+   if(!anim)return item(i,c);
+   const k=r==='d'?'ai dr':r==='b'?'ai ba':'ai'; const d=r==='w'?n++:r==='d'?9:r==='b'?14:16+(n++%17)*.35;
+   return `<g class="${k}" style="--i:${d}">${item(i,c)}</g>`;}).join('')}</g>`).join('');
+}
+// 측정
+const M={};
+(function(){
+ const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('style','position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden');document.body.appendChild(h);
+ for(const f of ['rep','hor','wrap','nob','sym']){
+  h.innerHTML=parts(f,CV.base,true);const o={};
+  h.querySelectorAll('g.pt').forEach(g=>{const r=g.classList[1],b=g.getBBox();if(b.width)o[r]=[b.x,b.y,b.x+b.width,b.y+b.height];});
+  const U=a=>[Math.min(...a.map(b=>b[0])),Math.min(...a.map(b=>b[1])),Math.max(...a.map(b=>b[2])),Math.max(...a.map(b=>b[3]))];
+  const core=['w','d','b'].filter(r=>o[r]).map(r=>o[r]);
+  o.core=U(core);o.all=o.t?U(core.concat([o.t])):o.core;M[f]=o;
+ }
+ h.remove();
+})();
+const bw=b=>b[2]-b[0],bh=b=>b[3]-b[1];
+function hasTag(f){return !!M[f].t;}
+function box(f,tag){return tag&&hasTag(f)?M[f].all:M[f].core;}
+function logoSVG(f,c,{tag=true,pad=0,anim=false,cls='',extra=''}={}){
+ const b=box(f,tag),p=Math.max(bw(b),bh(b))*pad;
+ return `<svg class="${cls}" viewBox="${f2(b[0]-p)} ${f2(b[1]-p)} ${f2(bw(b)+2*p)} ${f2(bh(b)+2*p)}" role="img" aria-label="LOGISON 로고">${parts(f,c,tag,anim)}${extra}</svg>`;
+}
+// 최소 크기 규칙
+const TH={mm:{tag:1.2,cap:2.5,sym:6},px:{tag:7,cap:12,sym:16}};
+function minW(f,u,tag){ // 로고 폭 최소값
+ if(f==='sym')return Math.ceil(TH[u].sym*bw(M.sym.core)/bh(M.sym.core));
+ const b=box(f,tag); const k=tag&&hasTag(f)?TH[u].tag/bh(M[f].t):TH[u].cap/X; return Math.ceil(bw(b)*k*(u==='mm'?2:0.1))/(u==='mm'?2:0.1);
+}
+// 관찰자
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
+function watch(root=document){root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+
+// ── 처음
+function hero(){$('heroStage').innerHTML=logoSVG('rep',CV.base,{anim:true});}
+hero();$('replay').addEventListener('click',hero);
+$('fMin').textContent=minW('rep','mm',true)+'mm';
+
+// ── 구성
+(function(){
+ const f='rep',o=M.rep,b=o.all,p=bw(b)*.08,W=bw(b)+p*2+bw(b)*.62;
+ const L=[['d','① 물방울 g',-34],['b','② 스마일 받침',-12],['w','③ 이름 글자',14],['t','④ 태그라인',40]];
+ const x2=b[2]+bw(b)*.1, fs=bw(b)*.05;
+ const lbl=L.map(([r,t,dy])=>{const q=o[r];const y=(q[1]+q[3])/2+dy;return `<g class="lbl"><path d="M${f2(q[2]+6)} ${f2(y)}H${f2(x2)}" stroke="#9AA0AA" stroke-width="1.2"/><circle cx="${f2(q[2]+6)}" cy="${f2(y)}" r="2.6" fill="${RED}"/><text x="${f2(x2+6)}" y="${f2(y+fs*.35)}" font-size="${f2(fs)}" font-weight="700" fill="#16181D">${t}</text></g>`;}).join('');
+ $('exPane').innerHTML=`<svg viewBox="${f2(b[0]-p)} ${f2(b[1]-p-40)} ${f2(W)} ${f2(bh(b)+2*p+90)}">${parts(f,CV.base,true)}${lbl}</svg>`;
+ $('exBtn').addEventListener('click',()=>$('exPane').classList.toggle('open'));
+})();
+
+// ── 4가지 형태
+$('formCards').innerHTML=['rep','hor','wrap','nob'].map((f,i)=>`<div class="card rv" style="transition-delay:${i*90}ms">${f==='rep'?'<span style="background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px">대표</span>':'<span class="lab">&nbsp;</span>'}<div class="pane" style="aspect-ratio:1.3/1;display:grid;place-items:center;padding:12%;margin:8px 0">${logoSVG(f,CV.base)}</div><h3>${FORMS[f].replace('대표 · ','')}</h3><p class="lab">${FUSE[f]}</p><p class="lab" style="margin:0">가로:세로 = ${(bw(M[f].all)/bh(M[f].all)).toFixed(2)} : 1</p></div>`).join('');
+
+// ── 비례
+let gf='rep';
+function grid(){
+ const o=M[gf],b=o.all,p=X*1.4,vb=[b[0]-p,b[1]-p,bw(b)+2*p,bh(b)+2*p];
+ let gl='',k=0;
+ const x0=Math.floor((b[0]-p)/X)*X,y0=b[1]-p;
+ for(let x=b[0]-X;x<=b[2]+X+0.1;x+=X)gl+=`<path class="gl" style="--i:${k++}" pathLength="1" d="M${f2(x)} ${f2(b[1]-X)}V${f2(b[3]+X)}" stroke="#E4283A" stroke-opacity=".28" stroke-width="1"/>`;
+ for(let y=b[1]-X;y<=b[3]+X+0.1;y+=X)gl+=`<path class="gl" style="--i:${k++}" pathLength="1" d="M${f2(b[0]-X)} ${f2(y)}H${f2(b[2]+X)}" stroke="#E4283A" stroke-opacity=".28" stroke-width="1"/>`;
+ // X 표시: L 글자 높이
+ const w=o.w, xx=w[0]-X*.55;
+ const fs=X*.42;
+ const xm=`<path class="dl" pathLength="1" d="M${f2(xx)} ${f2(w[3]-X)}V${f2(w[3])}" stroke="#16181D" stroke-width="2"/><text class="dt" x="${f2(xx-fs*.3)}" y="${f2(w[3]-X/2+fs*.35)}" text-anchor="end" font-size="${f2(fs)}" font-weight="900" fill="#16181D">X</text>`;
+ const wd=`<path class="dl" pathLength="1" d="M${f2(b[0])} ${f2(b[3]+X*.7)}H${f2(b[2])}" stroke="#16181D" stroke-width="2"/><text class="dt" x="${f2((b[0]+b[2])/2)}" y="${f2(b[3]+X*1.25)}" text-anchor="middle" font-size="${f2(fs)}" font-weight="700" fill="#16181D">${(bw(b)/X).toFixed(2)}X</text>`;
+ $('gridPane').innerHTML=`<svg viewBox="${vb.map(f2).join(' ')}">${gl}${parts(gf,CV.base,true)}${xm}${wd}</svg>`;
+ const rows=[['로고 전체 폭',bw(b)],['로고 전체 높이',bh(b)],['물방울 폭',bw(o.d)],['물방울 높이',bh(o.d)]];
+ if(o.b)rows.push(['받침 폭',bw(o.b)]);
+ rows.push(['이름 글자 폭',bw(o.w)],['이름 글자 높이 (=X)',X]);
+ if(o.t)rows.push(['태그라인 폭',bw(o.t)],['태그라인 높이',bh(o.t)]);
+ if(gf==='rep'||gf==='nob')rows.push(['물방울↔글자 간격',o.w[1]-(o.b&&gf==='rep'?o.b[3]:o.d[3])]);
+ if(gf==='wrap')rows.push(['글자↔받침 간격',o.b[1]-o.w[3]]);
+ $('gridRows').innerHTML=rows.map(([n,v],i)=>`<div class="row"><span>${n}</span><div class="bar"><i class="${i<2?'':'r'}" style="--v:${Math.max(1,v/bw(b)*100).toFixed(1)}%"></i></div><b>${(v/X).toFixed(2)}X</b></div>`).join('');
+ ['gridPane','gridRows'].forEach(i=>{const e=$(i);e.classList.remove('in');void e.offsetWidth;});watch();
+}
+$('gridTabs').innerHTML=['rep','hor','wrap','nob','sym'].map(f=>`<button data-gf="${f}" class="${f===gf?'on':''}">${FORMS[f]}</button>`).join('');
+$('gridTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(!b)return;gf=b.dataset.gf;document.querySelectorAll('[data-gf]').forEach(x=>x.classList.toggle('on',x===b));
+ if(gf==='sym'){ // 심볼은 X가 없으므로 물방울 높이 기준
+  const o=M.sym,b2=o.core,p=bw(b2)*.25;
+  $('gridPane').innerHTML=`<svg viewBox="${f2(b2[0]-p)} ${f2(b2[1]-p)} ${f2(bw(b2)+2*p)} ${f2(bh(b2)+2*p)}">${parts('sym',CV.base)}<path class="dl" pathLength="1" d="M${f2(b2[0])} ${f2(b2[3]+p*.45)}H${f2(b2[2])}" stroke="#16181D" stroke-width="2"/><text class="dt" x="${f2((b2[0]+b2[2])/2)}" y="${f2(b2[3]+p*.85)}" text-anchor="middle" font-size="${f2(p*.3)}" font-weight="700">폭 : 높이 = ${(bw(b2)/bh(b2)).toFixed(2)} : 1</text></svg>`;
+  $('gridRows').innerHTML=`<div class="row"><span>심볼 폭</span><div class="bar"><i style="--v:100%"></i></div><b>${(bw(b2)/bh(o.d)).toFixed(2)}D</b></div><div class="row"><span>물방울 높이 (=D)</span><div class="bar"><i class="r" style="--v:${(bh(o.d)/bw(b2)*100).toFixed(1)}%"></i></div><b>1.00D</b></div><div class="row"><span>받침 폭</span><div class="bar"><i class="r" style="--v:${(bw(o.b)/bw(b2)*100).toFixed(1)}%"></i></div><b>${(bw(o.b)/bh(o.d)).toFixed(2)}D</b></div><p class="note">심볼만 쓸 때는 글자가 없으므로 물방울 높이(D)로 잽니다. 여백은 0.25D 이상.</p>`;
+  ['gridPane','gridRows'].forEach(i=>$(i).classList.remove('in'));watch();return;}
+ grid();});
+grid();
+
+// ── 여백
+(function(){
+ const o=M.rep,b=o.all,p=X*1.6;
+ const z=[[b[0]-X,b[1]-X,bw(b)+2*X,X],[b[0]-X,b[3],bw(b)+2*X,X],[b[0]-X,b[1],X,bh(b)],[b[2],b[1],X,bh(b)]];
+ const fs=X*.42;
+ const sq=[[b[0]-X,b[1]-X],[b[2],b[1]-X],[b[0]-X,b[3]],[b[2],b[3]]].map(([x,y])=>`<rect x="${f2(x)}" y="${f2(y)}" width="${f2(X)}" height="${f2(X)}" fill="none" stroke="#E4283A" stroke-width="1.4"/><text x="${f2(x+X/2)}" y="${f2(y+X/2+fs*.36)}" text-anchor="middle" font-size="${f2(fs)}" font-weight="900" fill="#E4283A">X</text>`).join('');
+ $('spacePane').innerHTML=`<svg viewBox="${f2(b[0]-p)} ${f2(b[1]-p)} ${f2(bw(b)+2*p)} ${f2(bh(b)+2*p)}">${z.map((r,i)=>`<rect class="z" style="--i:${i}" x="${f2(r[0])}" y="${f2(r[1])}" width="${f2(r[2])}" height="${f2(r[3])}" fill="#E4283A" fill-opacity=".12"/>`).join('')}<rect x="${f2(b[0]-X)}" y="${f2(b[1]-X)}" width="${f2(bw(b)+2*X)}" height="${f2(bh(b)+2*X)}" fill="none" stroke="#E4283A" stroke-dasharray="6 5" stroke-width="1.4"/>${parts('rep',CV.base)}${sq}</svg>`;
+ $('spaceEx').textContent=(38*X/bw(b)).toFixed(1);
+})();
+
+// ── 최소 크기
+(function(){
+ const R=[['대표 + 태그라인','rep',true],['대표 (태그라인 뺌)','rep',false],['가로형 + 태그라인','hor',true],['가로형 (태그라인 뺌)','hor',false],['심볼만','sym',false]];
+ for(const [id,u] of [['minPrint','mm'],['minScreen','px']]){
+  const v=R.map(r=>minW(r[1],u,r[2])),mx=Math.max(...v);
+  $(id).innerHTML=R.map((r,i)=>`<div class="row"><span>${r[0]}</span><div class="bar"><i class="${r[2]?'':'r'}" style="--v:${(v[i]/mx*100).toFixed(1)}%"></i></div><b>${v[i]}${u}</b></div>`).join('');
+ }
+ const sl=$('minSl');
+ function upd(){
+  const w=+sl.value; let f='rep',tag=true,msg='대표 + 태그라인';
+  if(w<minW('rep','px',true)){tag=false;msg='태그라인을 뺌';}
+  if(w<minW('rep','px',false)){f='sym';tag=false;msg='심볼만 사용';}
+  const b=box(f,tag),h=w*bh(b)/bw(b);
+  $('minLogo').innerHTML=logoSVG(f,CV.base,{tag}).replace('<svg ',`<svg width="${w}" height="${h.toFixed(1)}" `);
+  $('minVal').textContent=w+'px';$('minTag').textContent=msg;
+ }
+ sl.addEventListener('input',upd);upd();
+})();
+
+// ── 색
+(function(){
+ const R=[['흰 바탕',62,'#FFFFFF','#16181D'],['잉크 (글자)',28,INK,'#fff'],['레드',10,RED,'#fff']];
+ $('ratio').innerHTML=R.map(r=>`<span style="--v:${r[1]}%;background:${r[2]};color:${r[3]}">${r[0]} ${r[1]}%</span>`).join('');
+ const S=[
+  ['로지슨 레드',RED,'#fff',[['화면',RED],['RGB','228 · 40 · 58'],['인쇄 CMYK','0 · 90 · 75 · 0'],['별색','PANTONE 185 C 계열'],['쓰는 곳','물방울·받침, 강조 한 군데']]],
+  ['로지슨 잉크',INK,'#fff',[['화면',INK],['RGB','22 · 24 · 29'],['인쇄 CMYK','60 · 40 · 40 · 100'],['별색','PANTONE Black 6 C 계열'],['쓰는 곳','이름 글자·태그라인·본문']]],
+  ['보조 회색','#6B7280','#fff',[['화면','#6B7280'],['RGB','107 · 114 · 128'],['인쇄 CMYK','0 · 0 · 0 · 65'],['밝은 회색','#F1F1EF (바탕용)'],['쓰는 곳','설명 글, 선, 넓은 바탕']]]
+ ];
+ $('swatches').innerHTML=S.map((s,i)=>`<div class="sw rv" style="transition-delay:${i*100}ms"><div class="c" style="background:${s[1]};color:${s[2]}">${s[0]}</div><dl>${s[3].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('');
+ const vs=['base','dark','red','black','white','kraft'];
+ $('versions').innerHTML=vs.map(k=>{const c=CV[k],cr=contrast(c.w,c.bg);return `<div class="ver" style="background:${c.bg};${k==='base'?'border:1px solid var(--line)':''}">${logoSVG('rep',c)}<small style="color:${c.w}">${c.n} · ${c.use}</small><em style="color:${c.w}">${cr.toFixed(1)} : 1</em></div>`;}).join('');
+})();
+function lum(h){const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];}
+function contrast(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+
+// ── 서체
+{const w=M.nob.w,p=X*.2;$('typeLogo').innerHTML=`<svg viewBox="${f2(w[0]-p)} ${f2(w[1]-p)} ${f2(bw(w)+2*p)} ${f2(bh(w)+2*p)}">${parts('nob',CV.base,false).replace(/<g class="pt d">[\s\S]*?<\/g><\/g>/,'')}</svg>`;}
+$('typeScale').innerHTML=[['큰 제목','900',32,'로지슨 브랜드 풀필먼트','32pt / 40px'],['제목','700',22,'입고부터 배송까지 한 번에','22pt / 28px'],['소제목','700',16,'오늘 출고 마감 오후 3시','16pt / 20px'],['본문','400',14,'고객사의 상품을 보관하고 주문이 들어오면 포장해 보냅니다.','10pt / 16px'],['작은 글','400',12,'LOGISON BRAND FULFILLMENT','8pt / 12px']].map(r=>`<div><span>${r[0]}</span><b style="font-weight:${r[1]};font-size:${r[2]}px;line-height:1.25">${r[3]}</b><em>${r[4]}</em></div>`).join('');
+
+// ── 하지 말 것
+(function(){
+ const D=[
+  ['가로·세로 비율 바꾸기','늘리거나 눌러 찌그러뜨림',s=>`<g transform="scale(1.45,1)">${s}</g>`],
+  ['기울이거나 돌리기','비스듬히 놓기',s=>`<g transform="rotate(-14 180 -110)">${s}</g>`],
+  ['정하지 않은 색','물방울을 다른 색으로',null,{...CV.base,d:'#1F6FEB'}],
+  ['받침 떼어 내기','받침 위치·간격 바꾸기','split'],
+  ['그림자·테두리 넣기','효과를 덧붙임','fx'],
+  ['복잡한 바탕 위','글자가 묻혀 안 보임','busy'],
+  ['글자를 다시 치기','다른 서체로 바꿔 씀','font'],
+  ['물방울 크기 바꾸기','부품 비례를 임의로','big']
+ ];
+ const o=M.rep,b=o.all;
+ $('donts').innerHTML=D.map(([t,s,fn,col])=>{
+  let inner,vb=b,bg='';
+  const c=col||CV.base;
+  if(typeof fn==='function'){inner=fn(parts('rep',c));if(t.startsWith('가로'))vb=[b[0],b[1],b[0]+bw(b)*1.45,b[3]];}
+  else if(fn==='split'){inner=parts('rep',c).replace('class="pt b"','class="pt b" transform="translate(70,26)"');}
+  else if(fn==='fx'){inner=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="6" dy="10" stdDeviation="5" flood-opacity=".45"/></filter></defs><g filter="url(#sh)" stroke="#1F6FEB" stroke-width="4">${parts('rep',c)}</g>`;}
+  else if(fn==='busy'){bg=`<defs><pattern id="bz" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#C4374A"/><circle cx="7" cy="7" r="7" fill="#F2B544"/><rect x="14" y="14" width="12" height="12" fill="#3A6FD8"/></pattern></defs><rect x="${b[0]-60}" y="${b[1]-60}" width="${bw(b)+120}" height="${bh(b)+120}" fill="url(#bz)"/>`;inner=parts('rep',c);}
+  else if(fn==='font'){inner=parts('rep',c).replace(/<g class="pt w">[\s\S]*?<\/g>(?=<g class="pt d">)/,`<text x="${(o.w[0]+o.w[2])/2}" y="${o.w[3]}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="${X*1.35}" fill="#16181D">Logison</text>`);}
+  else if(fn==='big'){const cx=(o.d[0]+o.d[2])/2,cy=o.d[3];inner=parts('rep',c).replace('class="pt d"',`class="pt d" transform="translate(${cx} ${cy}) scale(1.45) translate(${-cx} ${-cy})"`);vb=[b[0],b[1]-bh(o.d)*.5,b[2],b[3]];}
+  else inner=parts('rep',c);
+  return `<div><div class="dont"><svg class="l" viewBox="${f2(vb[0])} ${f2(vb[1])} ${f2(bw(vb))} ${f2(bh(vb))}">${bg}${inner}</svg><svg class="x" viewBox="0 0 36 36"><circle pathLength="1" cx="18" cy="18" r="15" fill="#fff" stroke="${RED}" stroke-width="3"/><path pathLength="1" d="M12 12l12 12M24 12L12 24" stroke="${RED}" stroke-width="3.2" stroke-linecap="round"/></svg></div><div class="cap">${t}<span>${s}</span></div></div>`;}).join('');
+})();
+
+// ── 프리셋 (온라인·오프라인 공용, 자동 양식과 같은 계산)
+const P=[
+ {id:'web',g:'on',n:'웹사이트 머리글',W:1440,H:80,u:'px',f:'hor',a:'l',r:.12,hm:.56,tag:'off',bg:'base',k:'browser',file:'SVG + PNG 2배(바탕 투명)'},
+ {id:'fav',g:'on',n:'파비콘 (주소창 아이콘)',W:48,H:48,u:'px',f:'sym',a:'c',r:.8,hm:.8,bg:'red',k:'icon',file:'PNG 48·96px, ICO'},
+ {id:'app',g:'on',n:'앱 아이콘',W:1024,H:1024,u:'px',f:'sym',a:'c',r:.5,hm:.52,bg:'red',k:'icon',file:'PNG 1024px, 바탕 꽉 채움(모서리는 기기가 둥글림)'},
+ {id:'sns',g:'on',n:'SNS 프로필 사진',W:640,H:640,u:'px',f:'sym',a:'c',r:.5,hm:.5,bg:'red',k:'circle',file:'PNG 640px 이상 (원으로 잘림)'},
+ {id:'post',g:'on',n:'SNS 게시물 (정사각)',W:1080,H:1080,u:'px',f:'rep',a:'c',r:.46,hm:.5,bg:'base',k:'post',file:'PNG·JPG 1080px'},
+ {id:'yt',g:'on',n:'유튜브 채널 배너',W:2560,H:1440,u:'px',f:'hor',a:'c',r:.4,hm:.24,bg:'dark',k:'banner',file:'PNG·JPG 2560×1440, 6MB 이하'},
+ {id:'og',g:'on',n:'링크 미리보기 이미지',W:1200,H:630,u:'px',f:'hor',a:'c',r:.52,hm:.4,bg:'light',k:'og',file:'PNG 1200×630'},
+ {id:'mail',g:'on',n:'이메일 서명',W:600,H:140,u:'px',f:'hor',a:'l',r:.34,hm:.5,bg:'base',k:'email',file:'PNG 2배(1200px 폭) 붙여 넣기'},
+ {id:'slide',g:'on',n:'발표 자료 표지',W:1920,H:1080,u:'px',f:'rep',a:'c',r:.3,hm:.42,bg:'base',k:'slide',file:'SVG (발표 프로그램에 그대로 삽입)'},
+ {id:'card',g:'off',n:'명함',W:90,H:50,u:'mm',f:'rep',a:'c',r:.42,hm:.62,bg:'base',k:'card',file:'SVG → AI·PDF, 색 번호 함께 전달'},
+ {id:'a4',g:'off',n:'A4 서류 머리',W:210,H:297,u:'mm',f:'hor',a:'tl',r:.24,hm:.1,bg:'base',k:'letter',file:'SVG (워드·한글 문서에는 PNG 300dpi)'},
+ {id:'env',g:'off',n:'편지 봉투',W:220,H:105,u:'mm',f:'hor',a:'tl',r:.26,hm:.3,bg:'base',k:'envelope',file:'SVG → AI·PDF'},
+ {id:'box',g:'off',n:'택배 상자 옆면',W:400,H:300,u:'mm',f:'rep',a:'c',r:.4,hm:.55,bg:'kraft',k:'box',file:'SVG → AI·PDF, 1도(한 색) 인쇄'},
+ {id:'tape',g:'off',n:'박스 테이프 (폭 48mm)',W:300,H:48,u:'mm',f:'hor',a:'rep',r:.3,hm:.56,tag:'off',bg:'red',k:'tape',file:'SVG, 반복 간격 함께 전달'},
+ {id:'label',g:'off',n:'송장·스티커 (100×150mm)',W:100,H:150,u:'mm',f:'hor',a:'tl',r:.5,hm:.2,bg:'base',k:'label',file:'SVG 또는 PNG 300dpi (라벨 프린터)'},
+ {id:'truck',g:'off',n:'배송 차량 적재함 옆면',W:3000,H:1400,u:'mm',f:'hor',a:'c',r:.58,hm:.45,bg:'base',k:'truck',file:'SVG → AI (시트 출력 업체)'},
+ {id:'chest',g:'off',n:'유니폼 가슴',W:110,H:70,u:'mm',f:'hor',a:'c',r:.82,hm:.7,tag:'off',bg:'base',k:'shirt',file:'SVG (자수는 받침 없애기 형태 권장)'},
+ {id:'back',g:'off',n:'작업 조끼 등판',W:350,H:250,u:'mm',f:'rep',a:'c',r:.62,hm:.72,bg:'dark',k:'vest',file:'SVG → AI, 흰색 한 색 실크 인쇄'},
+ {id:'sign',g:'off',n:'건물 간판',W:4000,H:900,u:'mm',f:'hor',a:'c',r:.62,hm:.66,bg:'dark',k:'sign',file:'SVG → AI (간판 업체)'},
+ {id:'wall',g:'off',n:'물류센터 외벽',W:12000,H:5000,u:'mm',f:'hor',a:'tc',r:.5,hm:.24,bg:'light',k:'wall',file:'SVG → AI (도장·시트 업체)'}
+];
+// 배치 계산
+function plan(q){
+ const u=q.u,W=q.W,H=q.H,mn=Math.min(W,H);
+ let f=q.f;
+ if(!f||f==='auto'){const ar=W/H; f=(u==='px'?mn<=64:mn<=12)?'sym':ar>=2.2?'hor':'rep';}
+ const r=(q.r||(f==='hor'?.55:f==='sym'?.6:.45))*(q.s||100)/100, hm=(q.hm||(f==='sym'?.6:.55))*(q.s||100)/100;
+ const fit=tag=>{const b=box(f,tag);let lw=W*r,lh=lw*bh(b)/bw(b);if(lh>H*hm){lh=H*hm;lw=lh*bw(b)/bh(b);}return {b,lw,lh,k:lw/bw(b)};};
+ let tag=f!=='sym'&&hasTag(f)&&q.tag!=='off', z=fit(tag), warn=[];
+ if(tag&&q.tag!=='on'){const th=bh(M[f].t)*z.k; if(th<TH[u].tag){tag=false;z=fit(false);warn.push(`작은 크기라 태그라인을 뺐습니다 (태그라인 글자 높이 ${th.toFixed(u==='mm'?2:1)}${u} < 기준 ${TH[u].tag}${u}).`);}}
+ const Xv=f==='sym'?bh(M.sym.d)*.25*z.k:X*z.k;
+ const pad=Math.max(Xv*(f==='sym'?1:1.5),mn*.08);
+ let x,y; const a=q.a||'c';
+ if(a==='l'||a==='rep'){x=pad;y=(H-z.lh)/2;}
+ else if(a==='tl'){x=pad;y=pad;}
+ else if(a==='tc'){x=(W-z.lw)/2;y=H*.14;}
+ else {x=(W-z.lw)/2;y=(H-z.lh)/2;}
+ const mw=minW(f,u,tag);
+ if(z.lw<mw)warn.push(`로고가 최소 크기(${mw}${u})보다 작습니다. 더 단순한 형태나 더 큰 자리를 쓰세요.`);
+ if(x<Xv-1e-6||y<Xv-1e-6||W-x-z.lw<Xv-1e-6||H-y-z.lh<Xv-1e-6)warn.push('둘레 여백이 1X보다 좁습니다. 로고를 조금 줄이세요.');
+ return {f,tag,lw:z.lw,lh:z.lh,k:z.k,b:z.b,x,y,Xv,warn,mw};
+}
+const fmt=(v,u)=>u==='mm'?(Math.round(v*10)/10).toLocaleString('ko-KR'):Math.round(v).toLocaleString('ko-KR');
+function placed(q,pl,c){return `<g transform="translate(${f2(pl.x)},${f2(pl.y)}) scale(${pl.k.toFixed(6)}) translate(${f2(-pl.b[0])},${f2(-pl.b[1])})">${parts(pl.f,c,pl.tag)}</g>`;}
+// 장면(맥락 그림)
+function scene(q,pl,{dims=true,big=false}={}){
+ const W=q.W,H=q.H,u=q.u,c=CV[q.bg]||CV.base,m=Math.max(W,H)*(q.k==='card'?2.1:1),fs=m*(big?.032:.042),sw=m*.004;
+ let pre='',post='',ext=[0,0,W,H],canvas=`<rect width="${W}" height="${H}" fill="${c.bg}"/>`,clip=false;
+ const G='#D9D8D3',G2='#BDBCB6';
+ const lines=(x,y,w,n,gap,h=fs*.42,col=G)=>Array.from({length:n},(_,i)=>`<rect x="${f2(x)}" y="${f2(y+i*gap)}" width="${f2(w*(i===n-1?.6:1))}" height="${f2(h)}" rx="${f2(h/2)}" fill="${col}"/>`).join('');
+ switch(q.k){
+  case 'browser':{const bh_=H*.6;pre=`<rect x="0" y="${-bh_}" width="${W}" height="${bh_}" fill="#E6E5E1"/>${[0,1,2].map(i=>`<circle cx="${H*.3+i*H*.3}" cy="${-bh_/2}" r="${H*.08}" fill="${G2}"/>`).join('')}<rect x="${W*.18}" y="${-bh_*.75}" width="${W*.5}" height="${bh_*.5}" rx="${bh_*.25}" fill="#fff"/>`;
+   post=`${[0,1,2,3].map(i=>`<rect x="${W*.62+i*W*.075}" y="${H*.44}" width="${W*.05}" height="${H*.12}" rx="${H*.06}" fill="${G2}"/>`).join('')}<rect x="0" y="${H}" width="${W}" height="${H*3}" fill="#F4F3F0"/><rect x="${W*.08}" y="${H*1.5}" width="${W*.4}" height="${H*.4}" rx="${H*.1}" fill="${G}"/><rect x="${W*.08}" y="${H*2.1}" width="${W*.28}" height="${H*.25}" rx="${H*.1}" fill="${G}"/><rect x="${W*.56}" y="${H*1.4}" width="${W*.36}" height="${H*1.4}" rx="${H*.15}" fill="${G}"/>`;ext=[0,-bh_,W,H*4];break;}
+  case 'icon':canvas=`<rect width="${W}" height="${H}" rx="${W*.22}" fill="${c.bg}"/>`;break;
+  case 'circle':post=`<path d="M0 0H${W}V${H}H0Z M${W/2} 0a${W/2} ${H/2} 0 1 0 .01 0Z" fill="#fff" fill-opacity=".78" fill-rule="evenodd"/><circle cx="${W/2}" cy="${H/2}" r="${W/2}" fill="none" stroke="#16181D" stroke-width="${sw}" stroke-dasharray="${sw*4} ${sw*3}"/>`;break;
+  case 'post':post=`<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
+  case 'banner':{const sw_=1546,sh=423;post=`<rect x="${(W-sw_)/2}" y="${(H-sh)/2}" width="${sw_}" height="${sh}" fill="none" stroke="#C9CED6" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}"/><text x="${(W-sw_)/2+sw*6}" y="${(H-sh)/2-fs*.5}" font-size="${fs*.8}" fill="#C9CED6" font-weight="700">모든 기기에서 보이는 영역 1546×423</text>`;break;}
+  case 'og':post=`<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
+  case 'email':{const x0=pl.x+pl.lw+pl.Xv*2.2;post=`<rect x="${x0-pl.Xv}" y="${H*.2}" width="${sw*.8}" height="${H*.6}" fill="${G2}"/><text x="${x0}" y="${H*.36}" font-size="${H*.13}" font-weight="700" fill="#16181D">홍길동  물류운영팀</text>${lines(x0,H*.5,W-x0-pl.Xv*2,3,H*.12,H*.05)}`;break;}
+  case 'slide':post=`<rect y="${H*.965}" width="${W}" height="${H*.035}" fill="${RED}"/><rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
+  case 'card':{const bx=W*1.1;post=`<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;const pq={W,H,u,f:'sym',r:.3,hm:.42},pp=plan(pq);pre=`<rect x="${bx}" width="${W}" height="${H}" fill="${RED}"/><g transform="translate(${bx},0)">${placed(pq,pp,CV.red)}</g><text x="${bx+W/2}" y="${H+fs*1.6}" text-anchor="middle" font-size="${fs*.85}" fill="#5E6470">뒷면</text>`;ext=[0,0,bx+W,H];break;}
+  case 'letter':post=`${lines(W*.1,H*.2,W*.8,9,H*.04)}${lines(W*.1,H*.62,W*.8,6,H*.04)}<rect x="${W*.1}" y="${H*.93}" width="${W*.8}" height="${sw*.6}" fill="${G}"/><rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
+  case 'envelope':post=`<rect x="${W*.82}" y="${H*.1}" width="${W*.1}" height="${H*.24}" fill="none" stroke="${G2}" stroke-width="${sw}"/>${lines(W*.45,H*.58,W*.4,3,H*.1,H*.04)}<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
+  case 'box':post=`<rect width="${W}" height="${H*.06}" fill="#B58F64"/><rect x="${W*.06}" y="${H*.14}" width="${W*.1}" height="${H*.06}" rx="${H*.03}" fill="#8C6A44"/><rect x="${W*.84}" y="${H*.14}" width="${W*.1}" height="${H*.06}" rx="${H*.03}" fill="#8C6A44"/><rect width="${W}" height="${H}" fill="none" stroke="#8C6A44" stroke-width="${sw}"/>`;break;
+  case 'tape':{clip=true;const step=pl.lw+pl.Xv*4;let r='';for(let x=pl.x+step;x<W;x+=step)r+=placed(q,{...pl,x},c);post=r;break;}
+  case 'label':{let bars='';for(let i=0;i<46;i++){const w=(i*7%5+1)*W*.0035;bars+=`<rect x="${f2(W*.1+i*W*.0175)}" y="${H*.78}" width="${f2(w)}" height="${H*.12}" fill="#16181D"/>`;}post=`<rect x="${W*.06}" y="${H*.2}" width="${W*.88}" height="${sw*.8}" fill="#16181D"/>${lines(W*.08,H*.27,W*.84,4,H*.06,H*.022,'#9AA0AA')}${lines(W*.08,H*.53,W*.6,3,H*.06,H*.022,'#9AA0AA')}${bars}<rect width="${W}" height="${H}" fill="none" stroke="${G2}" stroke-width="${sw}"/>`;break;}
+  case 'truck':{const cw=W*.27,ch=H*.78,r=H*.17;pre=`<rect x="${-W*.02}" y="${H}" width="${W+cw+W*.04}" height="${H*.08}" fill="#3A3F48"/>`;post=`<rect width="${W}" height="${H}" fill="none" stroke="${G2}" stroke-width="${sw}"/><path d="M${W+W*.015} ${H*1.0}V${H-ch}H${W+cw*.62}L${W+cw} ${H-ch*.55}V${H}Z" fill="#E6E5E1" stroke="${G2}" stroke-width="${sw}"/><path d="M${W+cw*.12} ${H-ch*.88}H${W+cw*.58}L${W+cw*.86} ${H-ch*.55}H${W+cw*.12}Z" fill="#AFC3DD"/>${[W*.16,W*.8,W+cw*.6].map(x=>`<circle cx="${x}" cy="${H*1.1}" r="${r}" fill="#22262D"/><circle cx="${x}" cy="${H*1.1}" r="${r*.45}" fill="#9AA0AA"/>`).join('')}`;ext=[-W*.02,0,W+cw+W*.02,H*1.1+r];break;}
+  case 'shirt':{const cx=-130,top=-150,bw_=280,hh=560;pre=`<path d="M${cx-bw_} ${top+40}L${cx-bw_-170} ${top+190}L${cx-bw_-100} ${top+260}L${cx-bw_} ${top+170}V${top+hh}H${cx+bw_}V${top+170}L${cx+bw_+100} ${top+260}L${cx+bw_+170} ${top+190}L${cx+bw_} ${top+40}L${cx+70} ${top}Q${cx} ${top+70} ${cx-70} ${top}Z" fill="#F4F3F0" stroke="${G2}" stroke-width="3"/>`;canvas=`<rect width="${W}" height="${H}" fill="#F4F3F0"/>`;post=`<rect width="${W}" height="${H}" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="7 5"/>`;ext=[cx-bw_-170,top,cx+bw_+170,top+hh];break;}
+  case 'vest':{const cx=W/2,top=-130,bw_=300,hh=720;pre=`<path d="M${cx-bw_} ${top+60}Q${cx-bw_-40} ${top+300} ${cx-bw_} ${top+hh}H${cx+bw_}Q${cx+bw_+40} ${top+300} ${cx+bw_} ${top+60}L${cx+120} ${top}Q${cx} ${top+50} ${cx-120} ${top}Z" fill="#12151B"/>`;post=`<rect width="${W}" height="${H}" fill="none" stroke="${RED}" stroke-width="3" stroke-dasharray="9 6"/>`;ext=[cx-bw_-40,top,cx+bw_+40,top+hh];break;}
+  case 'sign':pre=`<rect x="${-W*.06}" y="${-H*.3}" width="${W*1.12}" height="${H*4.2}" fill="#D6D4CE"/>${[0,1,2,3].map(i=>`<rect x="${W*.02+i*W*.25}" y="${H*1.5}" width="${W*.2}" height="${H*1.1}" fill="#AFC3DD"/>`).join('')}<rect x="${W*.4}" y="${H*2.9}" width="${W*.2}" height="${H*1}" fill="#5E6470"/>`;ext=[-W*.06,-H*.3,W*1.06,H*3.9];break;
+  case 'wall':post=`${[0,1,2,3].map(i=>`<rect x="${W*.08+i*W*.22}" y="${H*.52}" width="${W*.18}" height="${H*.48}" fill="#C9CBD0"/>${Array.from({length:9},(_,j)=>`<rect x="${W*.08+i*W*.22}" y="${H*.52+j*H*.053}" width="${W*.18}" height="${H*.008}" fill="#AEB1B8"/>`).join('')}`).join('')}<rect width="${W}" height="${H}" fill="none" stroke="${G2}" stroke-width="${sw}"/>`;break;
+ }
+ let d='';
+ if(dims){
+  const g=fs*1.5,lw=sw*1.1;
+  d+=`<path class="dl" pathLength="1" d="M0 ${-g-(q.k==='browser'?H*.6:0)}H${W}" stroke="#16181D" stroke-width="${lw}"/><text class="dt" x="${W/2}" y="${-g-fs*.45-(q.k==='browser'?H*.6:0)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#16181D">${fmt(W,u)} ${u}</text>`;
+  d+=`<path class="dl" pathLength="1" d="M${ext[0]-g} 0V${H}" stroke="#16181D" stroke-width="${lw}"/><text class="dt" x="${ext[0]-g-fs*.45}" y="${H/2}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#16181D" transform="rotate(-90 ${ext[0]-g-fs*.45} ${H/2})">${fmt(H,u)} ${u}</text>`;
+  const yy=pl.y+pl.lh+Math.min(pl.Xv*.6,fs*.9), hc=contrast(c.bg,'#FFFFFF')>3?'#FFFFFF':RED;
+  d+=`<path class="dl" pathLength="1" d="M${pl.x} ${yy}H${pl.x+pl.lw}" stroke="${hc}" stroke-width="${lw*1.3}"/><text class="dt" x="${pl.x+pl.lw/2}" y="${yy+fs*1.05}" text-anchor="middle" font-size="${fs*.82}" font-weight="900" fill="${hc}">로고 폭 ${fmt(pl.lw,u)}</text>`;
+ }
+ const P_=fs*2.6,vb=[ext[0]-P_,ext[1]-P_-(q.k==='browser'?0:0),ext[2]-ext[0]+P_*1.6,ext[3]-ext[1]+P_*1.8];
+ const cid='c'+Math.random().toString(36).slice(2,8);
+ const logo=placed(q,pl,c);
+ return `<svg viewBox="${vb.map(f2).join(' ')}" font-family="Noto Sans KR,sans-serif">${pre}${clip?`<defs><clipPath id="${cid}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cid})">`:''}${canvas}${logo}${post}${clip?'</g>':''}${d}</svg>`;
+}
+function bgName(k){return (CV[k]||CV.base).n;}
+// 샘플 카드
+function sample(q){const pl=plan(q);return `<div class="smp rv"><div class="sc">${scene(q,pl)}</div><div class="tx"><h3>${q.n}</h3><ul><li><span>크기</span>${fmt(q.W,q.u)} × ${fmt(q.H,q.u)} ${q.u}</li><li><span>형태</span>${FORMS[pl.f]}${pl.tag?' + 태그라인':''}</li><li><span>로고 폭</span>${fmt(pl.lw,q.u)} ${q.u} · 여백 X = ${fmt(pl.Xv,q.u)} ${q.u}</li><li><span>색</span>${bgName(q.bg)}</li><li><span>파일</span>${q.file}</li></ul><button class="btn" data-open="${q.id}">자동 양식에서 열기</button></div></div>`;}
+$('onS').innerHTML=P.filter(q=>q.g==='on').map(sample).join('');
+$('offS').innerHTML=P.filter(q=>q.g==='off').map(sample).join('');
+
+// ── 형태 고르기 흐름
+$('flow').innerHTML=[
+ ['가로가 세로의 2.2배 이상','hor','웹 머리글, 서류, 차량, 간판'],
+ ['네모나거나 세로로 긴 자리','rep','표지, 명함, 상자, 게시물'],
+ ['로고 폭이 '+minW('rep','px',true)+'px · '+minW('rep','mm',true)+'mm보다 작음','rep','태그라인을 빼고 같은 형태 유지',false],
+ ['짧은 변이 64px · 12mm 이하','sym','파비콘, 앱 아이콘, 프로필 사진']
+].map(([t,f,s,tg],i)=>`<div style="transition-delay:${i*120}ms"><div class="pic">${logoSVG(f,f==='sym'?CV.red:CV.base,{tag:tg!==false,pad:f==='sym'?.12:0}).replace('<svg ',f==='sym'?'<svg style="background:#E4283A;border-radius:18%" ':'<svg ')}</div><b>${t}</b><span class="lab">→ ${FORMS[f]}<br>${s}</span></div>`).join('');
+
+// ── 자동 양식
+const sel=$('aUse');
+sel.innerHTML=`<optgroup label="온라인">${P.filter(q=>q.g==='on').map(q=>`<option value="${q.id}">${q.n}</option>`).join('')}</optgroup><optgroup label="오프라인">${P.filter(q=>q.g==='off').map(q=>`<option value="${q.id}">${q.n}</option>`).join('')}</optgroup><option value="custom">직접 입력</option>`;
+const BGS=['base','light','dark','red','black','white','kraft'];
+let A={bg:'base'};
+function aBg(){$('aBg').innerHTML=BGS.map(k=>`<button data-bg="${k}" class="${A.bg===k?'on':''}"><i style="background:${CV[k].bg}"></i>${CV[k].n}</button>`).join('');}
+function load(id){const q=P.find(p=>p.id===id);if(!q)return;sel.value=id;$('aW').value=q.W;$('aH').value=q.H;$('aU').value=q.u;$('aF').value=q.f;$('aT').value=q.tag||'auto';$('aS').value=100;A.bg=q.bg;aBg();run();}
+function cur(){const id=sel.value,b=P.find(p=>p.id===id)||{n:'직접 입력',k:'post',file:'',a:'c'};
+ return {...b,id,W:Math.max(1,+$('aW').value||1),H:Math.max(1,+$('aH').value||1),u:$('aU').value,f:$('aF').value,tag:$('aT').value,s:+$('aS').value,bg:A.bg,k:id==='custom'?'post':b.k,r:$('aF').value===b.f?b.r:undefined,hm:$('aF').value===b.f?b.hm:undefined,a:$('aF').value===b.f?b.a:'c'};}
+const cmyk={[RED]:'0 · 90 · 75 · 0',[INK]:'60 · 40 · 40 · 100','#FFFFFF':'0 · 0 · 0 · 0','#111111':'0 · 0 · 0 · 100','#F1F1EF':'0 · 0 · 2 · 5','#12151B':'75 · 65 · 55 · 85','#FF4253':'화면 전용','#C9CED6':'화면 전용','#FFE3E6':'0 · 12 · 6 · 0','#0B2545':'100 · 80 · 35 · 40','#C9A57C':'골판지 원색 (인쇄 안 함)'};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(' · ');
+let last=null;
+function fileRec(q){if(q.file)return q.file;return q.u==='px'?'SVG + PNG 1배·2배(바탕 투명)':'SVG → 인쇄소에는 AI·PDF로, PNG 300dpi는 미리보기';}
+function run(){
+ const q=cur(),pl=plan(q),c=CV[q.bg]||CV.base;last={q,pl,c};
+ $('aSv').textContent=q.s+'%';
+ const pv=$('aPv');pv.innerHTML=scene(q,pl,{big:true});pv.classList.remove('in');void pv.offsetWidth;pv.classList.add('in');
+ $('aMsg').innerHTML=pl.warn.length?pl.warn.map(w=>`<div class="warn">${esc(w)}</div>`).join(''):`<div class="ok">규칙에 맞습니다. 이대로 내려받아 쓰면 됩니다.</div>`;
+ const u=q.u,roles=[['이름 글자',c.w],['물방울·받침',c.d]].concat(pl.tag?[['태그라인',c.t]]:[]).concat([['바탕',c.bg]]);
+ const uniq=[];roles.forEach(r=>{if(!uniq.find(x=>x[1]===r[1]&&x[0]!==r[0]&&false))uniq.push(r);});
+ const R=[
+  ['용도',esc(q.n)+` <small>${q.g==='on'?'온라인 (화면)':q.g==='off'?'오프라인 (인쇄·제작)':(u==='px'?'화면':'인쇄·제작')}</small>`],
+  ['자리 크기',`${fmt(q.W,u)} × ${fmt(q.H,u)} ${u}`],
+  ['로고 형태',FORMS[pl.f]+(pl.tag?' + 태그라인':'')],
+  ['로고 크기',`${fmt(pl.lw,u)} × ${fmt(pl.lh,u)} ${u} <small>자리 폭의 ${(pl.lw/q.W*100).toFixed(1)}%</small>`],
+  ['기준 높이 X',`${fmt(pl.Xv,u)} ${u} <small>${pl.f==='sym'?'심볼: 물방울 높이의 1/4':'이름 글자 L의 높이'}</small>`],
+  ['최소 여백',`${fmt(pl.Xv,u)} ${u} (1X) · 권장 ${fmt(pl.Xv*2,u)} ${u} (2X)`],
+  ['로고 위치',`왼쪽에서 ${fmt(pl.x,u)} ${u}, 위에서 ${fmt(pl.y,u)} ${u}`],
+  ['최소 크기',`${pl.mw} ${u} <small>${pl.lw>=pl.mw?'통과':'미달'}</small>`],
+  ['색',roles.map(([n,h])=>`<span class="cdot" style="background:${h}"></span>${n} ${h} <small>RGB ${rgb(h)}${u==='mm'?' · CMYK '+(cmyk[h.toUpperCase()]||'인쇄소 확인'):''}</small>`).join('')],
+  ['파일 형식',esc(fileRec(q))],
+  ['저장 크기',u==='px'?`PNG ${Math.round(q.W)}×${Math.round(q.H)}px (2배: ${Math.round(q.W*2)}×${Math.round(q.H*2)}px)`:(()=>{const s=pngSize(q);return `PNG ${s.w}×${s.h}px <small>${s.dpi}dpi${s.dpi<300?' (미리보기용으로 줄임)':''}</small>`;})()]
+ ];
+ $('aSpec').innerHTML=R.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+}
+function pngSize(q){if(q.u==='px')return {w:Math.round(q.W),h:Math.round(q.H),dpi:72};let dpi=300;const m=Math.max(q.W,q.H)/25.4*dpi;if(m>4000)dpi=Math.max(1,Math.floor(4000/(Math.max(q.W,q.H)/25.4)));return {w:Math.round(q.W/25.4*dpi),h:Math.round(q.H/25.4*dpi),dpi};}
+sel.addEventListener('change',()=>{if(sel.value==='custom'){$('aF').value='auto';$('aT').value='auto';run();}else load(sel.value);});
+['aW','aH','aU','aF','aT','aS'].forEach(i=>$(i).addEventListener('input',run));
+$('aBg').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;A.bg=b.dataset.bg;aBg();run();});
+$('aReset').addEventListener('click',()=>{if(sel.value!=='custom')load(sel.value);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;load(b.dataset.open);location.hash='auto';$('auto').scrollIntoView({behavior:'smooth'});});
+// 파일 만들기
+function slug(){return 'LOGISON_'+(last.q.id||'custom')+'_'+fmt(last.q.W,last.q.u).replace(/,/g,'')+'x'+fmt(last.q.H,last.q.u).replace(/,/g,'')+last.q.u;}
+function logoFile(){const {pl,c,q}=last,b=pl.b;return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${+pl.lw.toFixed(2)}${q.u}" height="${+pl.lh.toFixed(2)}${q.u}" viewBox="${f2(b[0])} ${f2(b[1])} ${f2(bw(b))} ${f2(bh(b))}">${parts(pl.f,c,pl.tag)}</svg>`;}
+function artFile(){const {pl,c,q}=last;
+ const inner=`<rect width="${q.W}" height="${q.H}" fill="${c.bg}"/>${q.k==='tape'?(()=>{const step=pl.lw+pl.Xv*4;let r='';for(let x=pl.x;x<q.W;x+=step)r+=placed(q,{...pl,x},c);return r;})():placed(q,pl,c)}`;
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${q.W}${q.u}" height="${q.H}${q.u}" viewBox="0 0 ${q.W} ${q.H}">${inner}</svg>`;}
+function specObj(){const {q,pl,c}=last;return {용도:q.n,구분:q.g==='on'?'온라인':q.g==='off'?'오프라인':'직접 입력',단위:q.u,자리_가로:+q.W,자리_세로:+q.H,로고_형태:FORMS[pl.f],태그라인:pl.tag?'포함':'제외',로고_가로:+pl.lw.toFixed(2),로고_세로:+pl.lh.toFixed(2),기준높이_X:+pl.Xv.toFixed(2),최소여백_1X:+pl.Xv.toFixed(2),권장여백_2X:+(pl.Xv*2).toFixed(2),로고_왼쪽:+pl.x.toFixed(2),로고_위:+pl.y.toFixed(2),최소크기:pl.mw,색_이름글자:c.w,색_물방울받침:c.d,색_태그라인:pl.tag?c.t:'',색_바탕:c.bg,색조합:c.n,파일형식:fileRec(q),주의:pl.warn.join(' / ')};}
+function specTxt(){const o=specObj();return 'LOGISON 로고 규격서\n'+'='.repeat(24)+'\n'+Object.entries(o).map(([k,v])=>`${k.replace(/_/g,' ')}: ${v}${typeof v==='number'&&!/X$/.test(k)&&k!=='최소크기'?'':''}`).join('\n')+'\n\n원칙: 비율 고정 · 둘레 1X 이상 비우기 · 정해진 색만 · 로고 파일을 다시 그리지 않기';}
+function specCsv(){const o=specObj();const q=v=>`"${String(v).replace(/"/g,'""')}"`;return '\uFEFF'+Object.keys(o).map(q).join(',')+'\n'+Object.values(o).map(q).join(',');}
+function svgToPng(svg,w,h,transparent=true){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(new Blob([svg.replace(/width="[^"]+" height="[^"]+"/,`width="${w}" height="${h}"`)],{type:'image/svg+xml'}));img.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');};img.onerror=rej;img.src=url;});}
+function logoPx(){const {q,pl}=last;const s=pngSize(q),k=q.u==='px'?2:s.dpi/25.4;return {w:Math.max(1,Math.round(pl.lw*k)),h:Math.max(1,Math.round(pl.lh*k))};}
+let dl=null;
+if(window.claude&&claude.use)dl=claude.use('downloads').catch(()=>null);
+async function save(name,data){
+ const api=dl?await Promise.race([dl,new Promise(r=>setTimeout(()=>r(null),2500))]):null;
+ if(api){try{await api.save({filename:name,data});toast(name+' 저장');}catch(e){toast(e&&e.code==='declined'?'저장을 취소했습니다':'이 화면에서는 저장이 막혀 있습니다. [규격 복사]를 쓰세요.');}return;}
+ const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);toast(name+' 저장');
+}
+$('dLogo').addEventListener('click',()=>save(slug()+'_로고.svg',logoFile()));
+$('dArt').addEventListener('click',()=>save(slug()+'_완성시안.svg',artFile()));
+$('dTxt').addEventListener('click',()=>save(slug()+'_규격서.txt',specTxt()));
+$('dCsv').addEventListener('click',()=>save(slug()+'_규격.csv',specCsv()));
+$('dLogoPng').addEventListener('click',async()=>{const s=logoPx();save(slug()+'_로고.png',await svgToPng(logoFile(),s.w,s.h));});
+$('dArtPng').addEventListener('click',async()=>{const s=pngSize(last.q);save(slug()+'_완성시안.png',await svgToPng(artFile(),s.w,s.h));});
+$('dCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(specTxt());toast('규격을 복사했습니다');}catch(e){toast('복사가 막혀 있습니다');}});
+$('dZip').addEventListener('click',async()=>{
+ if(!window.JSZip){toast('묶음 기능을 불러오지 못했습니다. 파일을 하나씩 받아 주세요.');return;}
+ const z=new JSZip(),n=slug(),s=logoPx(),a=pngSize(last.q);
+ z.file(n+'_로고.svg',logoFile());z.file(n+'_완성시안.svg',artFile());z.file(n+'_규격서.txt',specTxt());z.file(n+'_규격.csv',specCsv());z.file(n+'_규격.json',JSON.stringify(specObj(),null,2));
+ z.file(n+'_로고.png',await svgToPng(logoFile(),s.w,s.h));z.file(n+'_완성시안.png',await svgToPng(artFile(),a.w,a.h));
+ save(n+'.zip',await z.generateAsync({type:'blob'}));
+});
+aBg();load('card');
+// 섹션 링크 표시
+const navs=[...document.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+if(location.hash==='#auto')setTimeout(()=>$('auto').scrollIntoView(),50);
+watch();
+addEventListener('claude:export',e=>e.detail.setRows('#offS',P.map(q=>{const pl=plan(q);return {용도:q.n,크기:`${q.W}×${q.H}${q.u}`,형태:FORMS[pl.f],로고폭:fmt(pl.lw,q.u)+q.u,여백X:fmt(pl.Xv,q.u)+q.u,파일:q.file};})));
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
