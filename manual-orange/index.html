@@ -240,7 +240,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:13.5px}
    <div class="rows rv" id="minPrint"></div>
    <h3 style="margin-top:26px">화면 (px, 로고 폭)</h3>
    <div class="rows rv" id="minScreen"></div>
-   <p class="note">기준: 인쇄는 태그라인 글자 높이 1.2mm·이름 글자 높이 2.5mm, 화면은 태그라인 7px·이름 글자 12px 이상이 되도록 계산했습니다.</p>
+   <p class="note">기준: 인쇄는 태그라인 대문자 높이 1.2mm·이름 글자 높이 2.5mm, 화면은 태그라인 7px·이름 글자 12px 이상이 되도록 계산했습니다.</p>
   </div>
   <div>
    <h3>직접 줄여 보기</h3>
@@ -414,6 +414,7 @@ const M={};
 })();
 const bw=b=>b[2]-b[0],bh=b=>b[3]-b[1];
 function hasTag(f){return !!M[f].t;}
+function tagCap(f){const it=LD[f]&&LD[f].it.find(i=>i.t==='p');return it?it.s*700:bh(M[f].t);} // 태그라인 대문자 높이
 function box(f,tag){return tag&&hasTag(f)?M[f].all:M[f].core;}
 function logoSVG(f,c,{tag=true,pad=0,anim=false,cls='',extra=''}={}){
  const b=box(f,tag),p=Math.max(bw(b),bh(b))*pad;
@@ -423,7 +424,7 @@ function logoSVG(f,c,{tag=true,pad=0,anim=false,cls='',extra=''}={}){
 const TH={mm:{tag:1.2,cap:2.5,sym:6},px:{tag:7,cap:12,sym:16}};
 function minW(f,u,tag){ // 로고 폭 최소값
  if(f==='sym')return Math.ceil(TH[u].sym*bw(M.sym.core)/bh(M.sym.core));
- const b=box(f,tag); const k=tag&&hasTag(f)?TH[u].tag/bh(M[f].t):TH[u].cap/X; return Math.ceil(bw(b)*k*(u==='mm'?2:0.1))/(u==='mm'?2:0.1);
+ const b=box(f,tag); const k=tag&&hasTag(f)?TH[u].tag/tagCap(f):TH[u].cap/X; return Math.ceil(bw(b)*k*(u==='mm'?2:0.1))/(u==='mm'?2:0.1);
 }
 // 관찰자
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
@@ -601,7 +602,7 @@ function plan(q){
  const r=(q.r||(f==='hor'?.55:f==='sym'?.6:.45))*(q.s||100)/100, hm=(q.hm||(f==='sym'?.6:.55))*(q.s||100)/100;
  const fit=tag=>{const b=box(f,tag);let lw=W*r,lh=lw*bh(b)/bw(b);if(lh>H*hm){lh=H*hm;lw=lh*bw(b)/bh(b);}return {b,lw,lh,k:lw/bw(b)};};
  let tag=f!=='sym'&&hasTag(f)&&q.tag!=='off', z=fit(tag), warn=[];
- if(tag&&q.tag!=='on'){const th=bh(M[f].t)*z.k; if(th<TH[u].tag){tag=false;z=fit(false);warn.push(`작은 크기라 태그라인을 뺐습니다 (태그라인 글자 높이 ${th.toFixed(u==='mm'?2:1)}${u} < 기준 ${TH[u].tag}${u}).`);}}
+ if(tag&&q.tag!=='on'){const th=tagCap(f)*z.k; if(th<TH[u].tag){tag=false;z=fit(false);warn.push(`작은 크기라 태그라인을 뺐습니다 (태그라인 글자 높이 ${th.toFixed(u==='mm'?2:1)}${u} < 기준 ${TH[u].tag}${u}).`);}}
  const FX=q.fx&&q.fx.f===f&&(q.fx.W==null||(+q.W===q.fx.W&&+q.H===q.fx.H))?q.fx:null;
  if(FX){const b=box(f,tag),lw=FX.lw*(q.s||100)/100;z={b,lw,lh:lw*bh(b)/bw(b),k:lw/bw(b)};}
  const Xv=f==='sym'?bh(M.sym.d)*.25*z.k:X*z.k;
