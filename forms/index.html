@@ -2921,7 +2921,7 @@ const cutName=s=>String(s||'').replace(/[\\/:*?"<>|\r\n]+/g,' ').trim().slice(0,
 const fname=(t,d)=>`LOGISON_${t.n.replace(/ /g,'')}_${cutName(t.file(d))}`;
 function side(){
  const t=T();$('tn').textContent=t.n;$('ts').textContent=t.size;$('gl').hidden=!!t.mail;
- $('out').innerHTML=t.mail?`<button class="go" data-o="copy">메일에 붙여넣기용 복사</button><div class="sub">${t.id==='mail'?'<button class="b" data-o="subj">제목 복사</button>':''}<button class="b" data-o="kit">이메일 꾸러미 (.zip)</button><button class="b" data-o="html">HTML</button><button class="b" data-o="logo">그림 파일</button><button class="b" data-o="ai">AI 그림</button></div><p id="msg" role="status"></p>`:`<button class="go" data-o="ai">AI 파일 받기</button><div class="sub"><button class="b" data-o="pdf">PDF</button><button class="b" data-o="svg">SVG</button><button class="b" data-o="png">PNG</button></div><p id="msg" role="status"></p><p class="warn" id="wn"></p>`;
+ $('out').innerHTML=t.mail?`<button class="go" data-o="copy">메일에 붙여넣기용 복사</button><div class="sub">${t.id==='mail'?'<button class="b" data-o="subj">제목 복사</button>':''}<button class="b" data-o="kit">이메일 꾸러미 (.zip)</button><button class="b" data-o="html">HTML</button><button class="b" data-o="logo">그림 파일</button><button class="b" data-o="ai">AI 그림</button></div><p id="msg" role="status"></p>`:`<button class="go" data-o="ai">AI 파일 받기</button><div class="sub"><button class="b" data-o="pdf">PDF</button><button class="b" data-o="svg">SVG</button><button class="b" data-o="png">PNG</button></div><p id="msg" role="status"></p>${t.id==='card'||t.id==='idcard'?'<p class="hint" style="margin:8px 0 0">앞면과 뒷면이 각각 AI 파일로 나뉘어 압축 파일 하나에 담깁니다.</p>':''}<p class="warn" id="wn"></p>`;
  $('form').innerHTML=t.fields.map(f=>field(f)).join('');
  $('dBatch').hidden=!t.batch;$('batch').value=st.batch;$('dOpt').hidden=!!t.mail;$('dImg').hidden=!t.mail;$('img').innerHTML=`<div class="seg">${['인터넷 주소','메일에 포함'].map(o=>`<button data-opt="img" data-v="${o}" aria-pressed="${st.opt.img===o}">${o}</button>`).join('')}</div><p class="hint" style="margin-top:8px">인터넷 주소는 Gmail 서명까지 그림이 보이는 방식입니다. 받는 분의 메일이 외부 그림을 막아 두었을 때만 ‘메일에 포함’을 써 보세요.</p>`;
  $('co').innerHTML=TPL.COF.map(field).join('');coHint();
@@ -2980,7 +2980,9 @@ async function give(name,data){
  if(window.claude?.use){dl??=await claude.use('downloads');if(!dl)throw Error('no-dl');await dl.save({filename:name,data});return;}
  const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
 }
-const aiBytes=(t,d,name)=>ENG.ai(t.draw(d,st.co),{live:st.opt.text!=='윤곽선',bleed:bleed(t),marks:!t.mail&&st.opt.marks,title:name});
+const aiBytes=(t,d,name,pages=t.draw(d,st.co))=>ENG.ai(pages,{live:st.opt.text!=='윤곽선',bleed:bleed(t),marks:!t.mail&&st.opt.marks,title:name});
+// 일러스트레이터는 여러 쪽 파일을 열 때 첫 쪽만 고르게 되어 있어, AI는 한 면에 한 파일로 나눈다
+async function aiFiles(t,d,name){const P=t.draw(d,st.co),o=[];for(const p of P){const n=P.length>1?`${name}_${p.name}`:name;o.push([n+'.ai',await aiBytes(t,d,n,[p])]);}return o;}
 async function many(t,name,ext,make){const P=t.draw(D(),st.co);if(P.length===1)return give(`${name}.${ext}`,await make(P[0]));const z=new JSZip();for(const p of P)z.file(`${name}_${p.name}.${ext}`,await make(p));return give(`${name}_${ext.toUpperCase()}.zip`,await z.generateAsync({type:'blob'}));}
 const toBlob=async u=>(await new Response(Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))).blob());
 function copyRich(h,plain){ // 서식 있는 복사. 막히면 예전 방식으로 한 번 더
@@ -2995,7 +2997,8 @@ async function output(o,btn){
   else if(o==='subj'){await navigator.clipboard.writeText(TPL.fill(d.subj,d));say('메일 제목을 복사했습니다.');}
   else{
    say('파일을 만들고 있습니다.');
-   if(o==='ai'||o==='pdf'){const b=await aiBytes(t,d,name);await give(`${name}.${o}`,new Blob([b],{type:'application/pdf'}));}
+   if(o==='pdf')await give(name+'.pdf',new Blob([await aiBytes(t,d,name)],{type:'application/pdf'}));
+   if(o==='ai'){const F=await aiFiles(t,d,name);if(F.length===1)await give(F[0][0],new Blob([F[0][1]],{type:'application/pdf'}));else{const z=new JSZip();for(const [n,b] of F)z.file(n,b);await give(name+'_AI.zip',await z.generateAsync({type:'blob'}));}}
    if(o==='svg')await many(t,name,'svg',async p=>ENG.svg(p,{file:true,bleed:bleed(t)}));
    if(o==='png')await many(t,name,'png',async p=>toBlob(await raster(ENG.svg(p,{file:true}),p.W/25.4*300,p.H/25.4*300)));
    if(o==='logo'){const u=used();if(u.length===1)await give('LOGISON_'+u[0],await toBlob(MAILART[u[0]]));else{const z=new JSZip();for(const n of u)z.file(n,MAILART[n].split(',')[1],{base64:true});await give('LOGISON_메일그림.zip',await z.generateAsync({type:'blob'}));}}
@@ -3010,7 +3013,7 @@ function fail(x){console.warn(x);say(x?.code==='declined'?'저장을 취소했�
 const people=s=>s.replace(/\r/g,'').split('\n').map(l=>l.split(l.includes('\t')?'\t':',').map(c=>c.trim())).filter(r=>r[0]&&r[0]!=='이름').map(([name,en='',dept='',title='',mobile='',email=''])=>({name,en,dept,title,mobile,email}));
 async function batch(btn){
  const L=people($('batch').value);if(!L.length){say('직원 목록을 먼저 붙여 넣어 주세요.');$('batch').focus();return;}
- btn.disabled=true;try{const z=new JSZip(),t=T(),seen={},long=[];for(let i=0;i<L.length;i++){btn.textContent=`${i+1} / ${L.length}명 만드는 중`;const d={...D(),tel:'',...L[i]};let n=fname(t,d);seen[n]=(seen[n]||0)+1;if(seen[n]>1)n+='_'+seen[n];if(t.draw(d,st.co).some(p=>p.warn.length))long.push(d.name);z.file(n+'.ai',await aiBytes(t,d,n));}await give(`LOGISON_명함_${L.length}명.zip`,await z.generateAsync({type:'blob'}));say(`${L.length}명 명함을 만들었습니다.`+(long.length?` 글자를 확인할 명함: ${long.join(', ')}`:''));}catch(x){fail(x);}
+ btn.disabled=true;try{const z=new JSZip(),t=T(),seen={},long=[];for(let i=0;i<L.length;i++){btn.textContent=`${i+1} / ${L.length}명 만드는 중`;const d={...D(),tel:'',...L[i]};let n=fname(t,d);seen[n]=(seen[n]||0)+1;if(seen[n]>1)n+='_'+seen[n];if(t.draw(d,st.co).some(p=>p.warn.length))long.push(d.name);for(const [f,b] of await aiFiles(t,d,n))z.file(f,b);}await give(`LOGISON_명함_${L.length}명.zip`,await z.generateAsync({type:'blob'}));say(`${L.length}명 명함을 만들었습니다.`+(long.length?` 글자를 확인할 명함: ${long.join(', ')}`:''));}catch(x){fail(x);}
  btn.textContent='명단대로 AI 파일 만들기';btn.disabled=false;
 }
 async function start(s){
