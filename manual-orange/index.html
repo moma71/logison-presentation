@@ -227,7 +227,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:13.5px}
   <p class="lead">로고 네 변 바깥으로 최소 <b>1X</b>는 글자·사진·선·종이 끝이 들어오지 않게 합니다. 여유가 있다면 2X 이상이 더 좋습니다.</p>
   <div class="big" style="margin-top:20px">1X <span style="font-size:.4em;color:var(--mut);font-weight:700">최소</span></div>
   <div class="big" style="color:var(--red)">2X <span style="font-size:.4em;color:var(--mut);font-weight:700">권장</span></div>
-  <p class="note">예: 명함에 로고 폭 38mm로 넣으면 X ≈ <span id="spaceEx">—</span>mm. 종이 끝에서 그만큼 떨어뜨립니다.</p>
+  <p class="note">예: 명함 앞면에 로고 폭 21mm(태그라인 뺌)로 넣으면 X ≈ <span id="spaceEx">—</span>mm. 종이 끝에서 그만큼 떨어뜨립니다.</p>
  </div>
 </div></section>
 
@@ -345,7 +345,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:13.5px}
     <button class="btn p" id="dZip">전부 한 번에 받기 (.zip)</button>
     <button class="btn" id="dLogo">로고만 SVG</button>
     <button class="btn" id="dLogoPng">로고만 PNG (투명)</button>
-    <button class="btn" id="dArt">완성 시안 SVG</button>
+    <button class="btn" id="dArt">완성 시안 SVG (명함은 앞·뒷면)</button>
     <button class="btn" id="dArtPng">완성 시안 PNG</button>
     <button class="btn" id="dTxt">규격서 (.txt)</button>
     <button class="btn" id="dCsv">규격 데이터 (.csv)</button>
@@ -487,7 +487,7 @@ grid();
  const fs=X*.42;
  const sq=[[b[0]-X,b[1]-X],[b[2],b[1]-X],[b[0]-X,b[3]],[b[2],b[3]]].map(([x,y])=>`<rect x="${f2(x)}" y="${f2(y)}" width="${f2(X)}" height="${f2(X)}" fill="none" stroke="#FF6B35" stroke-width="1.4"/><text x="${f2(x+X/2)}" y="${f2(y+X/2+fs*.36)}" text-anchor="middle" font-size="${f2(fs)}" font-weight="700" fill="#FF6B35">X</text>`).join('');
  $('spacePane').innerHTML=`<svg viewBox="${f2(b[0]-p)} ${f2(b[1]-p)} ${f2(bw(b)+2*p)} ${f2(bh(b)+2*p)}">${z.map((r,i)=>`<rect class="z" style="--i:${i}" x="${f2(r[0])}" y="${f2(r[1])}" width="${f2(r[2])}" height="${f2(r[3])}" fill="#FF6B35" fill-opacity=".12"/>`).join('')}<rect x="${f2(b[0]-X)}" y="${f2(b[1]-X)}" width="${f2(bw(b)+2*X)}" height="${f2(bh(b)+2*X)}" fill="none" stroke="#FF6B35" stroke-dasharray="6 5" stroke-width="1.4"/>${parts('rep',CV.base)}${sq}</svg>`;
- $('spaceEx').textContent=(38*X/bw(b)).toFixed(1);
+ $('spaceEx').textContent=(21*X/bw(M.rep.core)).toFixed(1);
 })();
 
 // ── 최소 크기
@@ -568,7 +568,7 @@ const P=[
  {id:'og',g:'on',n:'링크 미리보기 이미지',W:1200,H:630,u:'px',f:'best',a:'c',r:.52,hm:.4,bg:'light',k:'og',file:'PNG 1200×630'},
  {id:'mail',g:'on',n:'이메일 서명',W:600,H:140,u:'px',f:'best',a:'l',r:.34,hm:.5,bg:'base',k:'email',file:'PNG 2배(1200px 폭) 붙여 넣기'},
  {id:'slide',g:'on',n:'발표 자료 표지',W:1920,H:1080,u:'px',f:'best',a:'c',r:.3,hm:.42,bg:'base',k:'slide',file:'SVG (발표 프로그램에 그대로 삽입)'},
- {id:'card',g:'off',n:'명함',W:90,H:50,u:'mm',f:'best',a:'c',r:.42,hm:.62,bg:'base',k:'card',file:'SVG → AI·PDF, 색 번호 함께 전달'},
+ {id:'card',g:'off',n:'명함 (앞면·뒷면)',W:90,H:50,u:'mm',f:'rep',tag:'off',a:'br',r:.26,hm:.42,fx:{f:'rep',lw:21,xr:83,yb:43,W:90,H:50},bg:'base',k:'card',sides:'앞면: 이름·부서·연락처 + 로고(태그라인 뺌) 폭 21mm 오른쪽 아래 / 뒷면: 오렌지 바탕 + 로고(태그라인 포함) 폭 45mm 가운데',file:'앞면·뒷면 SVG 2장 → AI·PDF (인쇄소에 재단 여백 3mm 안내)'},
  {id:'a4',g:'off',n:'A4 서류 머리',W:210,H:297,u:'mm',f:'best',a:'tl',r:.24,hm:.1,bg:'base',k:'letter',file:'SVG (워드·한글 문서에는 PNG 300dpi)'},
  {id:'env',g:'off',n:'편지 봉투',W:220,H:105,u:'mm',f:'best',a:'tl',r:.26,hm:.3,bg:'base',k:'envelope',file:'SVG → AI·PDF'},
  {id:'box',g:'off',n:'택배 상자 옆면',W:400,H:300,u:'mm',f:'best',a:'c',r:.4,hm:.55,bg:'kraft',k:'box',file:'SVG → AI·PDF, 1도(한 색) 인쇄'},
@@ -601,13 +601,17 @@ function plan(q){
  const fit=tag=>{const b=box(f,tag);let lw=W*r,lh=lw*bh(b)/bw(b);if(lh>H*hm){lh=H*hm;lw=lh*bw(b)/bh(b);}return {b,lw,lh,k:lw/bw(b)};};
  let tag=f!=='sym'&&hasTag(f)&&q.tag!=='off', z=fit(tag), warn=[];
  if(tag&&q.tag!=='on'){const th=bh(M[f].t)*z.k; if(th<TH[u].tag){tag=false;z=fit(false);warn.push(`작은 크기라 태그라인을 뺐습니다 (태그라인 글자 높이 ${th.toFixed(u==='mm'?2:1)}${u} < 기준 ${TH[u].tag}${u}).`);}}
+ const FX=q.fx&&q.fx.f===f&&(q.fx.W==null||(+q.W===q.fx.W&&+q.H===q.fx.H))?q.fx:null;
+ if(FX){const b=box(f,tag),lw=FX.lw*(q.s||100)/100;z={b,lw,lh:lw*bh(b)/bw(b),k:lw/bw(b)};}
  const Xv=f==='sym'?bh(M.sym.d)*.25*z.k:X*z.k;
  const pad=Math.max(Xv*(f==='sym'?1:1.5),mn*.08);
  let x,y; const a=q.a||'c';
  if(a==='l'||a==='rep'){x=pad;y=(H-z.lh)/2;}
  else if(a==='tl'){x=pad;y=pad;}
  else if(a==='tc'){x=(W-z.lw)/2;y=H*.14;}
+ else if(a==='br'){x=W-pad-z.lw;y=H-pad-z.lh;}
  else {x=(W-z.lw)/2;y=(H-z.lh)/2;}
+ if(FX&&FX.xr!=null){x=FX.xr-z.lw;y=FX.yb-z.lh;}
  const mw=minW(f,u,tag);
  if(z.lw<mw)warn.push(`로고가 최소 크기(${mw}${u})보다 작습니다. 더 단순한 형태나 더 큰 자리를 쓰세요.`);
  if(x<Xv-1e-6||y<Xv-1e-6||W-x-z.lw<Xv-1e-6||H-y-z.lh<Xv-1e-6)warn.push('둘레 여백이 1X보다 좁습니다. 로고를 조금 줄이세요.');
@@ -635,7 +639,7 @@ function scene(q,pl,{dims=true,big=false}={}){
   case 'og':post=`<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
   case 'email':{const x0=pl.x+pl.lw+pl.Xv*2.2;post=`<rect x="${x0-pl.Xv}" y="${H*.2}" width="${sw*.8}" height="${H*.6}" fill="${G2}"/><text x="${x0}" y="${H*.36}" font-size="${H*.13}" font-weight="700" fill="#16181D">홍길동  물류운영팀</text>${lines(x0,H*.5,W-x0-pl.Xv*2,3,H*.12,H*.05)}`;break;}
   case 'slide':post=`<rect y="${H*.965}" width="${W}" height="${H*.035}" fill="${RED}"/><rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
-  case 'card':{const bx=W*1.1;post=`<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;const pq={W,H,u,f:'sym',r:.3,hm:.42},pp=plan(pq);pre=`<rect x="${bx}" width="${W}" height="${H}" fill="${RED}"/><g transform="translate(${bx},0)">${placed(pq,pp,CV.red)}</g><text x="${bx+W/2}" y="${H+fs*1.6}" text-anchor="middle" font-size="${fs*.85}" fill="#5E6470">뒷면</text>`;ext=[0,0,bx+W,H];break;}
+  case 'card':{const bx=W*1.1,{pq,pp}=cardBackPlan(q);post=`${isCard(q)?cardFront(W,H):''}<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/><text x="${W/2}" y="${H+fs*1.6}" text-anchor="middle" font-size="${fs*.85}" fill="#5E6470">앞면</text>`;pre=`<rect x="${bx}" width="${W}" height="${H}" fill="${RED}"/><g transform="translate(${bx},0)">${placed(pq,pp,CV.red)}</g><text x="${bx+W/2}" y="${H+fs*1.6}" text-anchor="middle" font-size="${fs*.85}" fill="#5E6470">뒷면</text>`;ext=[0,0,bx+W,H];break;}
   case 'letter':post=`${lines(W*.1,H*.2,W*.8,9,H*.04)}${lines(W*.1,H*.62,W*.8,6,H*.04)}<rect x="${W*.1}" y="${H*.93}" width="${W*.8}" height="${sw*.6}" fill="${G}"/><rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
   case 'envelope':post=`<rect x="${W*.82}" y="${H*.1}" width="${W*.1}" height="${H*.24}" fill="none" stroke="${G2}" stroke-width="${sw}"/>${lines(W*.45,H*.58,W*.4,3,H*.1,H*.04)}<rect width="${W}" height="${H}" fill="none" stroke="${G}" stroke-width="${sw}"/>`;break;
   case 'box':post=`<rect width="${W}" height="${H*.06}" fill="#B58F64"/><rect x="${W*.06}" y="${H*.14}" width="${W*.1}" height="${H*.06}" rx="${H*.03}" fill="#8C6A44"/><rect x="${W*.84}" y="${H*.14}" width="${W*.1}" height="${H*.06}" rx="${H*.03}" fill="#8C6A44"/><rect width="${W}" height="${H}" fill="none" stroke="#8C6A44" stroke-width="${sw}"/>`;break;
@@ -672,12 +676,20 @@ function scene(q,pl,{dims=true,big=false}={}){
  const logo=q.k==='pattern'?'':placed(q,pl,c);
  return `<svg viewBox="${vb.map(f2).join(' ')}" font-family="IBM Plex Sans KR,Pretendard,Noto Sans KR,sans-serif">${pre}${clip?`<defs><clipPath id="${cid}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cid})">`:''}${canvas}${logo}${post}${clip?'</g>':''}${d}</svg>`;
 }
+function cardFront(W,H){const pt=v=>v*25.4/72,T=(s,x,y,z,o='')=>`<text x="${x}" y="${y}" font-size="${pt(z).toFixed(3)}" ${o}>${s}</text>`;
+ const C=[['M','010-0000-0000'],['T','031-632-0125'],['E','logi@logison.ai'],['W','logison.lotis.ai.kr']],A=['경기도 성남시 분당구 황새울로200번길 28,','오너스타워 1202호'];
+ let y=43-A.length*3.2-C.length*3.5+1.4,s=`<g font-family="IBM Plex Sans KR,Pretendard,Noto Sans KR,sans-serif" fill="#16181D">`;
+ s+=T('김로지',7,12,15,'font-weight="700"')+T('Logi Kim',20.5,12,7,'fill="#5E6470"')+T('브랜드물류팀  매니저',7,17.3,7.5);
+ C.forEach(([k,v])=>{s+=T(k,7,y,6.5,'fill="#C0531F" font-family="IBM Plex Mono,monospace" font-weight="600"')+T(v,11,y,7,'font-family="IBM Plex Mono,monospace"');y+=3.5;});
+ A.forEach((l,i)=>s+=T(l,7,43-(A.length-1-i)*3.2,6.5,'fill="#5E6470"'));return s+'</g>';}
+function cardBackPlan(q){const pq={W:q.W,H:q.H,u:q.u,f:'rep',tag:'on',a:'c',fx:{f:'rep',lw:45}};return {pq,pp:plan(pq)};}
+function isCard(q){return q.k==='card'&&+q.W===90&&+q.H===50;}
 function bgName(k){return (CV[k]||CV.base).n;}
 // 샘플 카드
 function sample(q){const pl=plan(q),rk=rank(q),alts=rk.filter(a=>a.f!==pl.f).slice(0,3);
  const alt=alts.map(a=>{const p=a.p,ok=p.lw>=p.mw,pct=pl.f==='sym'?null:Math.round(p.Xv/pl.Xv*100);
   return `<div><div class="am">${scene({...q},p,{dims:false})}</div><b>${FORMS[a.f].replace('대표 · ','')}</b><span>${ok?(pct==null?`로고 폭 ${fmt(p.lw,q.u)} ${q.u}`:`이름 글자 크기 ${pct}%`):'<span class="no">최소 크기 미달</span>'} · ${HINT[a.f]}</span>${pct==null?'':`<div class="sz"><i style="--v:${Math.min(100,pct)}%"></i></div>`}</div>`;}).join('');
- return `<div class="smp rv"><div class="sc">${scene(q,pl)}</div><div class="alts"><div class="alth">다른 형태로 쓰려면 (추천 형태 대비 이름 글자 크기)</div>${alt}</div><div class="tx"><h3>${q.n}</h3><ul><li><span>크기</span>${fmt(q.W,q.u)} × ${fmt(q.H,q.u)} ${q.u}</li><li><span>추천 형태</span><em style="font-style:normal">${FORMS[pl.f]}${pl.tag?' + 태그라인':''}<i class="rec" style="font-style:normal">추천</i></em></li><li><span>로고 폭</span>${fmt(pl.lw,q.u)} ${q.u} · 여백 X = ${fmt(pl.Xv,q.u)} ${q.u}</li><li><span>색</span>${bgName(q.bg)}</li><li><span>파일</span>${q.file}</li></ul><button class="btn" data-open="${q.id}">자동 양식에서 열기</button></div></div>`;}
+ return `<div class="smp rv"><div class="sc">${scene(q,pl)}</div><div class="alts"><div class="alth">다른 형태로 쓰려면 (추천 형태 대비 이름 글자 크기)</div>${alt}</div><div class="tx"><h3>${q.n}</h3><ul><li><span>크기</span>${fmt(q.W,q.u)} × ${fmt(q.H,q.u)} ${q.u}</li><li><span>추천 형태</span><em style="font-style:normal">${FORMS[pl.f]}${pl.tag?' + 태그라인':''}<i class="rec" style="font-style:normal">추천</i></em></li><li><span>로고 폭</span>${fmt(pl.lw,q.u)} ${q.u} · 여백 X = ${fmt(pl.Xv,q.u)} ${q.u}</li>${q.sides?`<li><span>구성</span>${q.sides}</li>`:''}<li><span>색</span>${bgName(q.bg)}</li><li><span>파일</span>${q.file}</li></ul><button class="btn" data-open="${q.id}">자동 양식에서 열기</button></div></div>`;}
 $('onS').innerHTML=P.filter(q=>q.g==='on').map(sample).join('');
 $('offS').innerHTML=P.filter(q=>q.g==='off').map(sample).join('');
 $('goS').innerHTML=P.filter(q=>q.g==='goods').map(sample).join('');
@@ -724,6 +736,7 @@ function run(){
   ['로고 위치',`왼쪽에서 ${fmt(pl.x,u)} ${u}, 위에서 ${fmt(pl.y,u)} ${u}`],
   ['최소 크기',`${pl.mw} ${u} <small>${pl.lw>=pl.mw?'통과':'미달'}</small>`],
   ['색',roles.map(([n,h])=>`<span class="cdot" style="background:${h}"></span>${n} ${h} <small>RGB ${rgb(h)}${u==='mm'?' · CMYK '+(cmyk[h.toUpperCase()]||'인쇄소 확인'):''}</small>`).join('')],
+  ...(q.sides&&isCard(q)?[['구성',esc(q.sides)+' <small>앞면 글자는 견본입니다. 실제 이름·연락처는 \'로지슨 서식 만들기\'의 명함 양식과 같은 배치입니다.</small>']]:[]),
   ['파일 형식',esc(fileRec(q))],
   ['저장 크기',u==='px'?`PNG ${Math.round(q.W)}×${Math.round(q.H)}px (2배: ${Math.round(q.W*2)}×${Math.round(q.H*2)}px)`:(()=>{const s=pngSize(q);return `PNG ${s.w}×${s.h}px <small>${s.dpi}dpi${s.dpi<300?' (미리보기용으로 줄임)':''}</small>`;})()]
  ];
@@ -738,6 +751,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if
 // 파일 만들기
 function slug(){return 'LOGISON_'+(last.q.id||'custom')+'_'+fmt(last.q.W,last.q.u).replace(/,/g,'')+'x'+fmt(last.q.H,last.q.u).replace(/,/g,'')+last.q.u;}
 function logoFile(){const {pl,c,q}=last,b=pl.b;return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${+pl.lw.toFixed(2)}${q.u}" height="${+pl.lh.toFixed(2)}${q.u}" viewBox="${f2(b[0])} ${f2(b[1])} ${f2(bw(b))} ${f2(bh(b))}">${parts(pl.f,c,pl.tag)}</svg>`;}
+function artFiles(){const {q}=last;if(!isCard(q))return [['완성시안',artFile()]];const {pq,pp}=cardBackPlan(q),hd=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="50mm" viewBox="0 0 90 50">`;
+ return [['명함_앞면',artFile().replace('</svg>',cardFront(90,50)+'</svg>')],['명함_뒷면',`${hd}<rect width="90" height="50" fill="${RED}"/>${placed(pq,pp,CV.red)}</svg>`]];}
 function artFile(){const {pl,c,q}=last;
  const inner=`<rect width="${q.W}" height="${q.H}" fill="${c.bg}"/>${q.k==='pattern'?patt(q,pl,c):q.k==='tape'?(()=>{const step=pl.lw+pl.Xv*4;let r='';for(let x=pl.x;x<q.W;x+=step)r+=placed(q,{...pl,x},c);return r;})():placed(q,pl,c)}`;
  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${q.W}${q.u}" height="${q.H}${q.u}" viewBox="0 0 ${q.W} ${q.H}">${inner}</svg>`;}
@@ -754,17 +769,17 @@ async function save(name,data){
  const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);toast(name+' 저장');
 }
 $('dLogo').addEventListener('click',()=>save(slug()+'_로고.svg',logoFile()));
-$('dArt').addEventListener('click',()=>save(slug()+'_완성시안.svg',artFile()));
+$('dArt').addEventListener('click',async()=>{for(const [k,s] of artFiles())await save(slug()+'_'+k+'.svg',s);});
 $('dTxt').addEventListener('click',()=>save(slug()+'_규격서.txt',specTxt()));
 $('dCsv').addEventListener('click',()=>save(slug()+'_규격.csv',specCsv()));
 $('dLogoPng').addEventListener('click',async()=>{const s=logoPx();save(slug()+'_로고.png',await svgToPng(logoFile(),s.w,s.h));});
-$('dArtPng').addEventListener('click',async()=>{const s=pngSize(last.q);save(slug()+'_완성시안.png',await svgToPng(artFile(),s.w,s.h));});
+$('dArtPng').addEventListener('click',async()=>{const s=pngSize(last.q);for(const [k,v] of artFiles())await save(slug()+'_'+k+'.png',await svgToPng(v,s.w,s.h));});
 $('dCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(specTxt());toast('규격을 복사했습니다');}catch(e){toast('복사가 막혀 있습니다');}});
 $('dZip').addEventListener('click',async()=>{
  if(!window.JSZip){toast('묶음 기능을 불러오지 못했습니다. 파일을 하나씩 받아 주세요.');return;}
  const z=new JSZip(),n=slug(),s=logoPx(),a=pngSize(last.q);
- z.file(n+'_로고.svg',logoFile());z.file(n+'_완성시안.svg',artFile());z.file(n+'_규격서.txt',specTxt());z.file(n+'_규격.csv',specCsv());z.file(n+'_규격.json',JSON.stringify(specObj(),null,2));
- z.file(n+'_로고.png',await svgToPng(logoFile(),s.w,s.h));z.file(n+'_완성시안.png',await svgToPng(artFile(),a.w,a.h));
+ z.file(n+'_로고.svg',logoFile());for(const [k,v] of artFiles())z.file(n+'_'+k+'.svg',v);z.file(n+'_규격서.txt',specTxt());z.file(n+'_규격.csv',specCsv());z.file(n+'_규격.json',JSON.stringify(specObj(),null,2));
+ z.file(n+'_로고.png',await svgToPng(logoFile(),s.w,s.h));for(const [k,v] of artFiles())z.file(n+'_'+k+'.png',await svgToPng(v,a.w,a.h));
  save(n+'.zip',await z.generateAsync({type:'blob'}));
 });
 aBg();load('card');
