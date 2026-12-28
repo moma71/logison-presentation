@@ -588,7 +588,7 @@ const P=[
  {id:'keyring',g:'goods',n:'아크릴 키링',W:50,H:50,u:'mm',f:'sym',a:'c',r:.66,hm:.66,bg:'base',k:'keyring',file:'SVG + 외곽 칼선 + 고리 구멍'},
  {id:'tumbler',g:'goods',n:'텀블러',W:70,H:160,u:'mm',f:'best',a:'c',r:.72,hm:.5,bg:'dark',k:'tumbler',file:'SVG, 레이저 각인은 한 색'},
  {id:'badge',g:'goods',n:'핀 배지',W:25,H:25,u:'mm',f:'sym',a:'c',r:.62,hm:.62,bg:'red',k:'badge',file:'SVG, 에폭시 2색'},
- {id:'pen',g:'goods',n:'볼펜',W:70,H:9,u:'mm',f:'best',a:'c',r:.9,hm:.75,tag:'off',emb:1,bg:'base',k:'pen',file:'SVG, 패드 인쇄 한 색'},
+ {id:'pen',g:'goods',n:'볼펜',W:70,H:10,u:'mm',f:'best',a:'c',r:.9,hm:.75,tag:'off',emb:1,bg:'base',k:'pen',file:'SVG, 패드 인쇄 한 색'},
  {id:'note',g:'goods',n:'노트 표지 (A5)',W:148,H:210,u:'mm',f:'best',a:'c',r:.56,hm:.5,bg:'red',k:'note',file:'SVG → AI·PDF'},
  {id:'flag',g:'goods',n:'세로 배너·깃발',W:600,H:1800,u:'mm',f:'best',a:'tc',r:.74,hm:.32,bg:'red',k:'flag',file:'SVG → 현수막 업체'},
  {id:'pattern',g:'goods',n:'물방울 무늬 (포장지·양말·손수건)',W:300,H:200,u:'mm',f:'sym',a:'c',r:.09,hm:.12,bg:'light',k:'pattern',file:'SVG 반복 무늬 한 칸 + 간격'},
@@ -600,7 +600,8 @@ function plan(q){
  let f=q.f;
  if(!f||f==='auto'||f==='best'){f=(f!=='best'&&(u==='px'?mn<=64:mn<=12))?'sym':bestForm(q);}
  const r=(q.r||(f==='hor'?.55:f==='sym'?.6:.45))*(q.s||100)/100, hm=(q.hm||(f==='sym'?.6:.55))*(q.s||100)/100;
- const fit=tag=>{const b=box(f,tag);let lw=W*r,lh=lw*bh(b)/bw(b);if(lh>H*hm){lh=H*hm;lw=lh*bw(b)/bh(b);}return {b,lw,lh,k:lw/bw(b)};};
+ const cX=f==='sym'?bh(M.sym.d)*.25:X, keep=(q.s||100)<=100; // 기본 크기는 둘레 여백 1X를 지키도록 자동으로 줄임
+ const fit=tag=>{const b=box(f,tag);let lw=W*r,lh=lw*bh(b)/bw(b);if(lh>H*hm){lh=H*hm;lw=lh*bw(b)/bh(b);}let k=lw/bw(b);if(keep){const km=Math.min(W/(bw(b)+2*cX),H/(bh(b)+2*cX))*.999;if(k>km){k=km;lw=bw(b)*k;lh=bh(b)*k;}}return {b,lw,lh,k};};
  let tag=f!=='sym'&&hasTag(f)&&q.tag!=='off', z=fit(tag), warn=[];
  if(tag&&q.tag!=='on'){const th=tagCap(f)*z.k; if(th<TH[u].tag){tag=false;z=fit(false);warn.push(`작은 크기라 태그라인을 뺐습니다 (태그라인 글자 높이 ${th.toFixed(u==='mm'?2:1)}${u} < 기준 ${TH[u].tag}${u}).`);}}
  const FX=q.fx&&q.fx.f===f&&(q.fx.W==null||(+q.W===q.fx.W&&+q.H===q.fx.H))?q.fx:null;
@@ -610,7 +611,7 @@ function plan(q){
  let x,y; const a=q.a||'c';
  if(a==='l'||a==='rep'){x=pad;y=(H-z.lh)/2;}
  else if(a==='tl'){x=pad;y=pad;}
- else if(a==='tc'){x=(W-z.lw)/2;y=H*.14;}
+ else if(a==='tc'){x=(W-z.lw)/2;y=Math.max(H*.14,Xv);}
  else if(a==='br'){x=W-pad-z.lw;y=H-pad-z.lh;}
  else {x=(W-z.lw)/2;y=(H-z.lh)/2;}
  if(FX&&FX.xr!=null){x=FX.xr-z.lw;y=FX.yb-z.lh;}
