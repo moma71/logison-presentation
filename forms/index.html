@@ -2893,7 +2893,10 @@ const get=k=>k.startsWith('co.')?st.co[k.slice(3)]:k.split('.').reduce((o,p)=>o?
 function put(k,v){if(k.startsWith('co.')){st.co[k.slice(3)]=v;return;}const a=k.split('.'),l=a.pop();a.reduce((o,p)=>o[p],D())[l]=v;}
 function push(){const n=Date.now();if(n-lastPush>700){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift();}lastPush=n;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch{}}
-function load(s){if(!s?.d)return;const b=fresh();st={...b,...s,co:{...b.co,...s.co},opt:{...b.opt,...s.opt},d:Object.fromEntries(TPL.list.map(t=>[t.id,{...b.d[t.id],...s.d[t.id]}]))};if(!TPL.list.some(t=>t.id===st.cur))st.cur='card';}
+function load(s){if(!s?.d)return;const b=fresh();st={...b,...s,co:{...b.co,...s.co},opt:{...b.opt,...s.opt},d:Object.fromEntries(TPL.list.map(t=>[t.id,{...b.d[t.id],...s.d[t.id]}]))};if(!TPL.list.some(t=>t.id===st.cur))st.cur='card';upgrade(s.d.mail);}
+// 예전 판이 저장해 둔 기본 제목만 새 문구로 바꾸고, 직접 고친 내용은 그대로 둔다
+const OLD={'첫 인사':'브랜드 물류, 이렇게 맡아 드립니다','견적 보내기':'요청하신 견적서를 보내 드립니다','출고 안내':'오늘 요청하신 출고가 끝났습니다','미팅 요청':'30분만 시간을 내주시겠어요?','휴무 안내':'휴무 기간 출고 일정을 확인해 주세요'};
+function upgrade(o){const m=st.d.mail;if(!o||!TPL.PRE[m.preset])return;if(m.head===OLD[m.preset]){m.head=TPL.PRE[m.preset][1];if(JSON.stringify(m.facts)===JSON.stringify(TPL.facts('첫 인사')))m.facts=TPL.facts(m.preset);}else if(!o.facts)m.facts=TPL.facts(m.preset);}
 const HOST='https://moma71.github.io/logison-presentation/forms/mail/';
 const labels={n:'품목',s:'규격',q:'수량',p:'단가',m:'비고'};
 const label=k=>{if(k.startsWith('co.'))return '회사 정보 · '+TPL.COF.find(f=>f.k===k).l+' (모든 서식에 적용)';if(k.startsWith('facts.')){const [,i,p]=k.split('.');return `정보 ${+i+1}번째 칸 ${p==='l'?'이름':'내용'}`;}if(k.startsWith('items.')){const [,i,p]=k.split('.');return `${+i+1}번째 줄 ${labels[p]}`;}return T().fields.find(f=>f.k===k)?.l||k;};
