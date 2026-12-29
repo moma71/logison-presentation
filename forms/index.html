@@ -60,6 +60,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--or)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .sty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sty button{padding:6px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:space-between}.sty svg{display:block;width:100%;border-radius:6px;pointer-events:none}.sty button[aria-pressed=true]{border-color:var(--or);background:var(--stage)}
+.lr,.f>.l{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;margin-bottom:4px}.lr label{font-size:14px;font-weight:600}
+.sz{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}.sz button{border:0;background:none;min-width:40px;min-height:34px;padding:0 8px;font-size:13px;font-weight:600}.sz .pc{min-width:48px;font-variant-numeric:tabular-nums;border-inline:1px solid var(--line);font-weight:400}.sz button:hover{background:var(--stage)}
+#zall{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--stage);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}#pop .r{align-items:center;gap:8px}#pop .zl{font-size:13px;color:var(--mut)}#pop .sz{margin-right:auto}
+.xt{grid-template-columns:72px minmax(0,1fr) 44px!important}.xt button{border:1px solid var(--line);border-radius:10px;background:none}
 .fx{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin-bottom:6px}
 .it{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .it input:not([type=checkbox]):not([type=file]){padding:8px 10px;font-size:16px}
@@ -73,7 +77,7 @@ details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:700;
 </style>
 </head>
 <body>
-<header><div class="w"><h1>로지슨 서식 만들기</h1><p>그림 위 글자를 눌러 고치고, 완성된 파일을 바로 받으세요.</p></div></header>
+<header><div class="w"><h1>로지슨 서식 만들기</h1><p>그림 위 글자를 눌러 내용과 크기를 고치고, 완성된 파일을 바로 받으세요.</p></div></header>
 <div id="tabs" class="w" role="tablist" aria-label="서식 고르기"></div>
 <p id="load">서체와 로고를 불러오고 있습니다.</p>
 <main id="app" hidden>
@@ -85,7 +89,7 @@ details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:700;
  </section>
  <aside id="side">
   <div id="out"></div>
-  <h2>내용</h2><p class="hint">이름·받는 곳·금액은 예시입니다. 실제 내용으로 바꿔 쓰세요.</p><div id="form"></div>
+  <h2>내용</h2><p class="hint">이름·받는 곳·금액은 예시입니다. 실제 내용으로 바꿔 쓰세요.</p><div id="zall"></div><div id="form"></div>
   <div class="sub" style="margin-bottom:18px"><button class="b" id="undo">되돌리기</button><button class="b" id="reset">이 서식 처음 값으로</button></div>
   <details id="dBatch"><summary>여러 명 명함 한꺼번에 만들기</summary><p class="hint">엑셀에서 이름, 영문 이름, 부서, 직함, 휴대폰, 이메일 순서로 복사해 붙여 넣으세요. 한 줄이 한 명입니다.</p><div class="f"><label for="batch">직원 목록</label><textarea id="batch" rows="5" placeholder="김로지&#9;Logi Kim&#9;브랜드물류팀&#9;매니저&#9;010-0000-0000&#9;logi@logison.ai"></textarea></div><button class="b" id="batchGo" style="width:100%">명단대로 AI 파일 만들기</button></details>
   <details id="dCo"><summary>회사 정보 (모든 서식에 함께 적용)</summary><p class="hint" id="coHint"></p><div id="co"></div></details>
@@ -2492,7 +2496,7 @@ function logoParts(form){
 const logoH=(form,w,tag)=>{const L=logoParts(form),b=tag?L.all:L.core;return w*(b[3]-b[1])/(b[2]-b[0]);};
 
 class Page{
- constructor(name,W,H,unit='mm'){Object.assign(this,{name,W,H,unit,it:[],hot:{},warn:[]});this.pt=unit==='mm'?25.4/72:1;}
+ constructor(name,W,H,unit='mm'){Object.assign(this,{name,W,H,unit,it:[],hot:{},warn:[],full:new Set(),bx:[]});this.pt=unit==='mm'?25.4/72:1;}
  rect(x,y,w,h,c,L='배경'){this.it.push({t:'path',L,c,p:[['M',x,y],['L',x+w,y],['L',x+w,y+h],['L',x,y+h],['Z']]});return this;}
  bleedRect(x,y,w,h,c){const B=5,x2=x+w>=this.W-.01?x+w+B:x+w,y2=y+h>=this.H-.01?y+h+B:y+h,x1=x<=.01?-B:x,y1=y<=.01?-B:y;return this.rect(x1,y1,x2-x1,y2-y1,c);}
  round(x,y,w,h,r,c,L='배경'){const k=r*.4477;this.it.push({t:'path',L,c,p:[['M',x+r,y],['L',x+w-r,y],['C',x+w-k,y,x+w,y+k,x+w,y+r],['L',x+w,y+h-r],['C',x+w,y+h-k,x+w-k,y+h,x+w-r,y+h],['L',x+r,y+h],['C',x+k,y+h,x,y+h-k,x,y+h-r],['L',x,y+r],['C',x,y+k,x+k,y,x+r,y],['Z']]});return this;}
@@ -2501,14 +2505,14 @@ class Page{
  logo(form,x,y,w,sch='base',tag=true){
   const L=logoParts(form),b=tag?L.all:L.core,s=w/(b[2]-b[0]),C=SCH[sch];
   for(const q of L.ps){if(q.r==='t'&&!tag)continue;this.it.push({t:'path',L:'로고',c:C[q.r],eo:q.eo,p:q.p.map(c=>[c[0],...c.slice(1).map((v,i)=>i%2?y+(v-b[1])*s:x+(v-b[0])*s)])});}
-  return (b[3]-b[1])*s;
+  this.bx.push(['로고',x,y,w,(b[3]-b[1])*s]);return (b[3]-b[1])*s;
  }
  // size: 인쇄물은 pt, 화면물은 px
  text(s,x,y,size,o={}){
   s=String(s??'').replace(/[\r\n\t]+/g,' ');let k=o.k||'r',tr=o.tr||0,z=size*this.pt;const f=o.f;
   if(!s){if(f)this.mark(f,o.al==='r'?x-18*z/2:x,y-z,o.al?z*9:z*9,z*1.35);return 0;}
   let w=width(s,z,k,tr);
-  if(o.max&&w>o.max){const r=Math.max(.62,o.max/w);z*=r;w*=r;if(w>o.max+.01)this.warn.push(`‘${s.slice(0,14)}…’ 글자가 자리보다 깁니다. 조금 줄여 주세요.`);}
+  if(o.max&&w>o.max){if(f)this.full.add(f);const r=Math.max(.62,o.max/w);z*=r;w*=r;if(w>o.max+.01)this.warn.push(`‘${s.slice(0,14)}…’ 글자가 자리보다 깁니다. 조금 줄여 주세요.`);}
   const X=o.al==='r'?x-w:o.al==='c'?x-w/2:x;
   if([...s].some(c=>glyph(k,c).miss))this.warn.push(`‘${s.slice(0,14)}’에 이 서체에 없는 글자(이모지·한자 등)가 있어 빈칸으로 나옵니다.`);
   this.it.push({t:'text',L:'글자',c:o.c||'ink',s,x:X,y,z,k,tr});if(f)this.mark(f,X,y-z*.95,w,z*1.3);return w;
@@ -2518,7 +2522,12 @@ class Page{
  poly(a,c,L='배경'){this.it.push({t:'path',L,c,p:[...a.map((q,i)=>[i?'L':'M',...q]),['Z']]});return this;}
  group(s,x,y,w,h){const mv=c=>[c[0],...c.slice(1).map((v,i)=>i%2?v+y:v+x)];for(const i of s.it)this.it.push({...i,...(i.p?{p:i.p.map(mv)}:{x:i.x+x,y:i.y+y}),clip:i.clip&&[i.clip[0]+x,i.clip[1]+y,i.clip[2],i.clip[3]],box:[x,y,w,h]});return this;}
  clipLast(n,x,y,w,h){for(const i of this.it.slice(n))i.clip=[x,y,w,h];return this;} // 움직이는 그림을 만들 때만 쓰는 가림
- qr(s,x,y,w,c='ink'){if(!s)return;const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(s)));q.make();const n=q.getModuleCount(),m=w/n,p=[];for(let r=0;r<n;r++)for(let a=0;a<n;a++)if(q.isDark(r,a)){let e=a;while(e<n&&q.isDark(r,e))e++;p.push(['M',x+a*m,y+r*m],['L',x+e*m,y+r*m],['L',x+e*m,y+(r+1)*m],['L',x+a*m,y+(r+1)*m],['Z']);a=e;}this.it.push({t:'path',L:'QR',c,p});}
+ qr(s,x,y,w,c='ink'){if(!s)return;const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(s)));q.make();const n=q.getModuleCount(),m=w/n,p=[];for(let r=0;r<n;r++)for(let a=0;a<n;a++)if(q.isDark(r,a)){let e=a;while(e<n&&q.isDark(r,e))e++;p.push(['M',x+a*m,y+r*m],['L',x+e*m,y+r*m],['L',x+e*m,y+(r+1)*m],['L',x+a*m,y+(r+1)*m],['Z']);a=e;}this.bx.push(['QR',x,y,w,w]);this.it.push({t:'path',L:'QR',c,p});}
+ // 글씨를 키웠을 때 서로 닿거나 종이 밖으로 나가는 곳을 찾는다
+ check(){const m=this.W<100?1.8:4,n=s=>`‘${s.trim().slice(0,12)}’`,B=[...this.bx.map(b=>[...b,1]),...this.it.filter(i=>i.t==='text'&&i.s.trim()).map(i=>[n(i.s),i.x,i.y-i.z*.74,width(i.s,i.z,i.k,i.tr),i.z*.84])],hit=[];
+  B.forEach((a,i)=>{if(!a[5]&&(a[1]<m-.01||a[2]<m-.01||a[1]+a[3]>this.W-m+.01||a[2]+a[4]>this.H-m+.01))hit.push(`${a[0]} 글자가 종이 가장자리에 너무 가깝습니다. 글씨를 조금 줄여 주세요.`);
+   for(let j=i+1;j<B.length;j++){const b=B[j];if(a[5]&&b[5])continue;if(Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])>.15&&Math.min(a[2]+a[4],b[2]+b[4])-Math.max(a[2],b[2])>.15)hit.push(`${a[0]}${a[5]?"·":" 글자와 "}${b[0]}${b[5]?" 자리가":" 글자가"} 겹칩니다. 글씨를 조금 줄여 주세요.`);}});
+  this.warn.push(...hit.slice(0,2));return this;}
 }
 function wrap(s,w,z,k='r'){const out=[];for(const ln of String(s??'').split('\n')){let cur='';for(let wd of ln.split(/(?<= )/)){if(width((cur+wd).trimEnd(),z,k)<=w){cur+=wd;continue;}if(cur){out.push(cur.trimEnd());cur='';}while(width(wd.trimEnd(),z,k)>w){let i=1;const a=[...wd];while(i<a.length&&width(a.slice(0,i+1).join(''),z,k)<=w)i++;out.push(a.slice(0,i).join(''));wd=a.slice(i).join('');}cur=wd;}out.push(cur.trimEnd());}return out;}
 const outline=t=>{const o=[];let x=t.x;for(const c of [...t.s]){const g=glyph(t.k,c);if(!g.miss)o.push(...glyphPath(g,x,t.y,t.z));x+=(g.adv+t.tr)*t.z;}return o;};
@@ -2652,31 +2661,43 @@ const won=n=>Math.round(n).toLocaleString('ko-KR');
 const CO={name:'주식회사 튜브',brand:'로지슨',ceo:'',reg:'',addr:'경기도 성남시 분당구 황새울로200번길 28, 오너스타워 1202호',zip:'',tel:'031-632-0125',mail:'sales@logison.ai',web:'logison.lotis.ai.kr',bank:''};
 const COF=[['name','회사 이름'],['brand','브랜드 이름'],['ceo','대표자'],['reg','사업자등록번호'],['addr','주소'],['zip','우편번호'],['tel','대표 전화'],['mail','대표 이메일'],['web','홈페이지'],['bank','입금 계좌']].map(([k,l])=>({k:'co.'+k,l}));
 const addrLines=(co,w,z)=>{const s=(co.zip?`(${co.zip}) `:'')+co.addr,m=z*25.4/72,h=s.split(/,\s+/);if(width(s,m)>w&&h.length===2&&h.every(q=>width(q+',',m)<=w))return [h[0]+',',h[1]];return wrap(s,w,m);}; // 쉼표에서 먼저 줄을 나눈다
-const foot=(p,co)=>{ // 서류 아래쪽 회사 정보
+// 글씨 크기: d.z={all:서식 전체, 칸이름:그 칸만}. 한 줄에 같이 찍히는 칸은 크기도 함께 바뀐다
+const MM=25.4/72,ZK={card:{dept:'title'},sign:{dept:'title'},idcard:{title:'dept'},mail:{mobile:'email'}};
+const zkey=(k,id)=>k.startsWith('items.')?'items':k.startsWith('facts.')?'facts':k.startsWith('extra.')?'extra':k==='co.mail'||(k==='co.web'&&!/card|sign|envA4/.test(id))?'co.tel':ZK[id]?.[k]||k;
+const K=(d,id)=>k=>(d.z?.all||1)*(k&&d.z?.[zkey(k,id)]||1);
+const rise=(pt,s)=>pt*MM*.74*(s-1); // 커진 글자가 위로 더 차지하는 높이
+const foot=(p,co,s)=>{ // 서류 아래쪽 회사 정보
  p.rect(20,279,170,.3,'line');p.rect(20,279,14,.6,'or');
- p.text((co.zip?`(${co.zip}) `:'')+co.addr,20,284.6,7.5,{c:'mut',f:'co.addr',max:110});
- p.text([co.tel,co.mail,co.web].filter(Boolean).join('   '),190,284.6,7.5,{c:'mut',al:'r',k:'m',max:80,f:'co.tel'});
+ const A=(co.zip?`(${co.zip}) `:'')+co.addr,C=[co.tel,co.mail,co.web].filter(Boolean).join('   '),za=7.5*s('co.addr'),zt=7.5*s('co.tel'),two=width(A,za*MM)+width(C,zt*MM,'m')+5>170,y=284.6+Math.max(0,za-7.5)*MM*.7;
+ p.text(A,20,y,za,{c:'mut',f:'co.addr',max:170});p.text(C,two?20:190,two?y+zt*MM*1.5:y,zt,{c:'mut',al:two?'l':'r',k:'m',max:170,f:'co.tel'});
 };
 const contacts=d=>[['M','mobile'],['T','tel'],['E','email'],['W','web']].filter(([,k])=>d[k]);
 
 function card(d,co){
- const V=d.layout==='세로',W=V?50:90,H=V?90:50,a=new Page('앞면',W,H),b=new Page('뒷면',W,H),me={...d,tel:d.tel||co.tel,web:co.web};
- const list=(x,y,max,al)=>{for(const [t,k] of contacts(me)){a.text(t,x,y,6.5,{k:'m',c:'dor'});a.text(me[k],x+4,y,7,{k:'m',max:max-4,f:k==='web'?'co.web':k});y+=3.5;}return y;};
- const adr=(x,y,w)=>{const L=addrLines(co,w,6.5);L.forEach((l,i)=>a.text(l,x,y+i*3.2,6.5,{c:'mut',f:'co.addr'}));return L.length;};
- const role=[d.dept,d.title].filter(Boolean).join('  ');
+ const V=d.layout==='세로',W=V?50:90,H=V?90:50,a=new Page('앞면',W,H),b=new Page('뒷면',W,H),me={...d,tel:d.tel||co.tel,web:co.web},s=K(d,'card');
+ const rows=[...contacts(me).map(([t,k])=>[t,k==='web'?'co.web':k,me[k]]),...(d.extra||[]).map((x,i)=>[x.l,`extra.${i}.v`,x.v]).filter(r=>r[0]||r[2])];
+ const col=Math.max(4,...rows.map(r=>width(r[0]||'',6.5*MM*s(r[1]),'m')+1.4));
+ // 주소와 연락처는 아래에서 위로 쌓는다. 자리가 모자라면 아래 여백을 2.5mm까지 쓰고, 그다음 줄 간격을 좁힌다. 맨 윗줄 위치를 돌려준다
+ const block=(x,bottom,w,wl,top)=>{const za=s('co.addr'),L=addrLines(co,w,6.5*za),hs=rows.map(r=>3.5*s(r[1])),need=hs.slice(1).reduce((q,h)=>q+h,0),gap=rows.length?1.8+3.5*za:0,all=need+gap+(L.length-1)*3.2*za,room=bottom-top-2.5*s(rows[0]?.[1]);
+  const q=Math.min(1,Math.max(.78,(room+2.5)/all)),yb=bottom+Math.min(2.5,Math.max(0,all*q-room)),y0=yb-(L.length-1)*3.2*za*q;L.forEach((l,i)=>a.text(l,x,y0+i*3.2*za*q,6.5*za,{c:'mut',f:'co.addr'}));
+  if(!rows.length)return y0;let y=y0-(gap+need)*q;const y1=y;rows.forEach(([t,f,v],i)=>{if(i)y+=hs[i]*q;a.text(t,x,y,6.5*s(f),{k:'m',c:'dor'});a.text(v,x+col,y,7*s(f),{k:'m',max:wl-col,f});});return y1;};
+ const role=[d.dept,d.title].filter(Boolean).join('  '),zn=s('name'),zc=s('company'),zt=s('title'),ze=s('en');
  if(V){
   a.logo('rep',7,8,19,'base',false);
-  a.text(d.name,7,41,16,{k:'b',max:36,f:'name',tr:.02});a.text(d.en,7,45.8,7,{c:'mut',max:36,f:'en'});a.text(role,7,51.4,7.5,{max:36,f:'title'});
-  const n=addrLines(co,36,6.5).length,c=contacts(me).length;list(7,84-n*3.2-c*3.5+1.6,36);adr(7,84-(n-1)*3.2,36);
+  let y=(rows.length>4||s()>1.05?36:41)+rise(16,zn)*.4;a.text(d.name,7,y,16*zn,{k:'b',max:36,f:'name',tr:.02});if(d.en||!d.company)y+=4.8*ze;a.text(d.en,7,y,7*ze,{c:'mut',max:36,f:'en'});y+=5.6*zt;a.text(role,7,y,7.5*zt,{max:36,f:'title'});if(d.company){y+=4.6*zc;a.text(d.company,7,y,8.5*zc,{k:'b',max:36,f:'company'});}
+  block(7,84,36,36,y+1.6);
   if(d.qr)a.qr(d.qr,32,8,11);
  }else if(d.layout==='이름 크게'){
   a.logo('hor',7,7.5,27,'base',false);
-  a.text(d.name,7,34.5,24,{k:'b',max:38,f:'name',tr:.01});a.text(d.en,7,39.3,7,{c:'mut',max:38,f:'en'});a.text(role,7,44.2,7.5,{max:38,f:'title'});
-  const n=addrLines(co,36,6.5).length,c=contacts(me).length;list(48,44.2-n*3.2-c*3.5+1.4,36);adr(48,44.2-(n-1)*3.2,36);
+  a.text(d.name,7,44.2-4.9*zt-4.8*ze,24*zn,{k:'b',max:38,f:'name',tr:.01});a.text(d.en,7,44.2-4.9*zt,7*ze,{c:'mut',max:38,f:'en'});a.text(role,7,44.2,7.5*zt,{max:38,f:'title'});
+  const y=block(48,44.2,36,36,d.qr?(d.company?19+4*zc:19):(d.company?7+4.6*zc:7));if(d.company)a.text(d.company,48,y-4.9*s(rows[0]?.[1]),8.5*zc,{k:'b',max:36,f:'company'});
   if(d.qr)a.qr(d.qr,72,7,11);
  }else{
-  a.text(d.name,7,12,15,{k:'b',max:44,f:'name',tr:.02});const nw=Math.min(44,width(d.name||'',15*25.4/72,'b',.02));a.text(d.en,7+nw+2.2,12,7,{c:'mut',max:28,f:'en'});a.text(role,7,17.3,7.5,{max:50,f:'title'});
-  const n=addrLines(co,46,6.5).length,c=contacts(me).length;list(7,43-n*3.2-c*3.5+1.4,50);adr(7,43-(n-1)*3.2,50);
+  const y=12+rise(15,zn),cw=d.company?Math.min(d.qr?30:36,width(d.company,9*zc*MM,'b')):0,R=d.qr?69.5:83,room=R-cw-(cw?3:0)-7;
+  a.text(d.name,7,y,15*zn,{k:'b',max:Math.min(44,room),f:'name',tr:.02});const nw=Math.min(44,room,width(d.name||'',15*zn*MM,'b',.02));if(d.en||!d.company)a.text(d.en,7+nw+2.2,y,7*ze,{c:'mut',max:Math.max(6,room-nw-2.2),f:'en'});
+  const yr=y+5.3*zt;a.text(role,7,yr,7.5*zt,{max:d.qr?62:76,f:'title'});
+  if(d.company)a.text(d.company,R,y,9*zc,{k:'b',al:'r',max:d.qr?30:36,f:'company'});
+  block(7,43,53,53,yr+1.2);
   const lw=21,h=logoH('rep',lw,false);a.logo('rep',83-lw,43-h,lw,'base',false);if(d.qr)a.qr(d.qr,72,7,11);
  }
  const S={'오렌지':['or','red'],'흰색':['white','base'],'잉크':['rich','dark']}[d.back]||['or','red'];
@@ -2686,90 +2707,93 @@ function card(d,co){
  return [a,b];
 }
 function idcard(d,co){
- const a=new Page('앞면',54,86),b=new Page('뒷면',54,86),h=logoH('rep',19,false);
+ const a=new Page('앞면',54,86),b=new Page('뒷면',54,86),s=K(d,'idcard'),zn=s('name'),zd=s('dept'),zl=s('lost');
  a.logo('rep',17.5,8,19,'base',false);
  if(d.photo)a.img(d.photo,14.5,27.5,25,32,'photo');else{a.rect(14.5,27.5,25,32,'soft');const c=27,r=5,k=r*.5523;a.it.push({t:'path',L:'배경',c:'line',p:[['M',c,34],['C',c+k,34,c+r,39-k,c+r,39],['C',c+r,39+k,c+k,44,c,44],['C',c-k,44,c-r,39+k,c-r,39],['C',c-r,39-k,c-k,34,c,34],['Z']]});a.it.push({t:'path',L:'배경',c:'line',p:[['M',17.5,59.5],['C',17.5,50,22,47,27,47],['C',32,47,36.5,50,36.5,59.5],['Z']]});a.mark('photo',14.5,27.5,25,32);}
- a.text(d.name,27,68,15,{k:'b',al:'c',max:44,f:'name',tr:.03});a.text([d.dept,d.title].filter(Boolean).join('  '),27,73.4,8,{al:'c',c:'mut',max:44,f:'dept'});
- a.bleedRect(0,78.5,54,7.5,'or');a.text(d.no,27,83.4,8,{k:'m',al:'c',max:44,f:'no'});
- b.bleedRect(0,0,54,86,'or');const w=34,H=logoH('rep',w,false);b.logo('rep',10,18,w,'red',false);
- const e=b.para(d.lost,7,59,7,{w:40,lh:1.65,f:'lost'});b.text(co.name,7,73.5,8,{k:'b',max:40,f:'co.name'});b.text(co.tel,7,78,8,{k:'m',f:'co.tel'});
+ a.bx.push(['사진',14.5,27.5,25,32],['아래 띠',0,78.5,54,.1]);
+ const y=68+rise(15,zn)*.55-(zd-1);a.text(d.name,27,y,15*zn,{k:'b',al:'c',max:44,f:'name',tr:.03});a.text([d.dept,d.title].filter(Boolean).join('  '),27,y+5.4*zd,8*zd,{al:'c',c:'mut',max:44,f:'dept'});
+ a.bleedRect(0,78.5,54,7.5,'or');a.text(d.no,27,82.3+8*s('no')*MM*.37,8*s('no'),{k:'m',al:'c',max:44,f:'no'});
+ b.bleedRect(0,0,54,86,'or');const w=34;b.logo('rep',10,18,w,'red',false);
+ const y2=78-4.5*s('co.tel'),n=wrap(d.lost,40,7*zl*MM).length,lh=7*zl*MM*1.65;b.para(d.lost,7,Math.min(59,y2-5.5*s('co.name')-(n-1)*lh),7*zl,{w:40,lh:1.65,f:'lost'});b.text(co.name,7,y2,8*s('co.name'),{k:'b',max:40,f:'co.name'});b.text(co.tel,7,78,8*s('co.tel'),{k:'m',max:40,f:'co.tel'});
  return [a,b];
 }
 function letter(d,co){
- const pages=[];let p,y;const open=()=>{p=new Page((pages.length+1)+'쪽',210,297);pages.push(p);p.logo('hor',20,16,48,'base',true);foot(p,co);y=46;};
+ const pages=[],s=K(d,'letter');let p,y;const open=()=>{p=new Page((pages.length+1)+'쪽',210,297);pages.push(p);p.logo('hor',20,16,48,'base',true);foot(p,co,s);y=46;};
  open();
  if(d.blank==='회사 양식지만')return pages;
- p.text(co.name,190,20.5,9,{k:'b',al:'r',f:'co.name'});p.text(d.dept,190,25.5,8,{al:'r',c:'mut',f:'dept'});
- for(const [l,k] of [['문서번호','no'],['시행일자','date'],['수신','to'],['참조','cc']]){if(!d[k])continue;p.text(l,20,y,9,{c:'mut'});p.text(d[k],42,y,10,{f:k,max:148,k:k==='no'?'m':'r'});y+=6.6;}
- y+=5;const T=wrap(d.subject,170,15*25.4/72,'b');T.forEach((l,i)=>p.text(l,20,y+i*7.6,15,{k:'b',f:'subject'}));if(!d.subject)p.mark('subject',20,y-6,170,8);y+=T.length*7.6-2;
- p.rect(20,y,170,.4,'ink');y+=10;
- const L=wrap(d.body,170,10.5*25.4/72);if(!d.body)p.mark('body',20,y-5,170,40);
- for(const l of L){if(y>268){open();y=46;}p.text(l,20,y,10.5,{f:'body'});y+=6.7;}
- if(d.attach){y+=4;const A=wrap(d.attach,154,9.5*25.4/72);if(y+A.length*5.6>268)open();p.text('붙임',20,y,9.5,{k:'b'});A.forEach(l=>{p.text(l,36,y,9.5,{f:'attach'});y+=5.6;});}
- if(y>240)open();const sy=Math.max(y+16,238);
- const s=co.name+(co.ceo?`  대표이사  ${co.ceo}`:''),w=p.text(s,105,Math.min(sy,262),16,{k:'b',al:'c',max:140,f:'co.ceo'});
- if(d.seal)p.text(d.seal,105+w/2+4,Math.min(sy,262),9,{c:'mut',f:'seal'});
- if(pages.length>1)pages.forEach((q,i)=>q.text(`${i+1} / ${pages.length}`,105,291,7.5,{k:'m',al:'c',c:'mut'}));
+ p.text(co.name,190,20.5,9*s('co.name'),{k:'b',al:'r',max:90,f:'co.name'});p.text(d.dept,190,20.5+5*s('dept'),8*s('dept'),{al:'r',c:'mut',max:90,f:'dept'});
+ const lx=20+Math.max(22,width('시행일자',9*s()*MM)+6);
+ for(const [l,k] of [['문서번호','no'],['시행일자','date'],['수신','to'],['참조','cc']]){if(!d[k])continue;const z=Math.max(s(),s(k));y+=6.6*(z-1);p.text(l,20,y,9*s(),{c:'mut'});p.text(d[k],lx,y,10*s(k),{f:k,max:190-lx,k:k==='no'?'m':'r'});y+=6.6;}
+ const zs=s('subject');y+=5+rise(15,zs);const T=wrap(d.subject,170,15*zs*MM,'b');T.forEach((l,i)=>p.text(l,20,y+i*7.6*zs,15*zs,{k:'b',f:'subject'}));if(!d.subject)p.mark('subject',20,y-6,170,8);y+=(T.length-1)*7.6*zs+5.6;
+ const zb=s('body'),bl=6.7*zb;p.rect(20,y,170,.4,'ink');y+=10+rise(10.5,zb);
+ const L=wrap(d.body,170,10.5*zb*MM);if(!d.body)p.mark('body',20,y-5,170,40);
+ for(const l of L){if(y>268){open();y=46;}p.text(l,20,y,10.5*zb,{f:'body'});y+=bl;}
+ if(d.attach){const za=s('attach'),al=5.6*za;y+=4;const ax=20+Math.max(16,width('붙임',9.5*za*MM,'b')+6),A=wrap(d.attach,190-ax,9.5*za*MM);if(y+A.length*al>268)open();p.text('붙임',20,y,9.5*za,{k:'b'});A.forEach(l=>{p.text(l,ax,y,9.5*za,{f:'attach'});y+=al;});}
+ // 발신 명의: 비우면 회사 이름과 대표자
+ const zf=s('sender'),need=16+rise(24,zf);if(y>256-need)open();const sy=Math.min(Math.max(y+need,240),264),z=24*zf;
+ const w=p.text(d.sender||co.name+(co.ceo?`  대표이사  ${co.ceo}`:''),105,sy,z,{k:'b',al:'c',max:136,f:'sender'});
+ if(d.seal)p.text(d.seal,105+Math.min(w,136)/2+4,sy,10*s('seal'),{c:'mut',max:20,f:'seal'});
+ if(pages.length>1)pages.forEach((q,i)=>q.text(`${i+1} / ${pages.length}`,190,12,7.5*s(),{k:'m',al:'r',c:'mut'}));
  return pages;
 }
 function sums(d){const s=d.items.reduce((a,i)=>a+num(i.q)*num(i.p),0);if(d.vat==='포함된 금액')return{sup:Math.round(s/1.1),vat:s-Math.round(s/1.1),tot:s};if(d.vat==='없음(면세)')return{sup:s,vat:0,tot:s};return{sup:s,vat:Math.round(s*.1),tot:s+Math.round(s*.1)};}
-const COLS=[['번호',20,'c',9],['품목',31,'l',57],['규격',90,'l',22],['수량',126,'r',14],['단가',150,'r',22],['금액',175,'r',23],['비고',178,'l',12]];
+const COLS=[['번호',20,'c',9],['품목',31,'l',57],['규격',90,'l',20],['수량',126,'r',14],['단가',150,'r',22],['금액',175,'r',23],['비고',178,'l',12]];
 function bill(kind){return (d,co)=>{
- const Q=kind==='견적서',pages=[],S=sums(d);let p,y;
- const head=()=>{p.rect(20,y,170,8,'ink');COLS.forEach(([t,x,al])=>p.text(t,al==='c'?x+4:x,y+5.3,8.5,{k:'b',c:'white',al}));y+=8;};
- const open=()=>{p=new Page((pages.length+1)+'쪽',210,297);pages.push(p);p.logo('hor',20,16,48,'base',true);foot(p,co);y=40;};
+ const Q=kind==='견적서',pages=[],S=sums(d),s=K(d,'bill'),g=s(),zi=s('items');let p,y;
+ const head=()=>{p.rect(20,y,170,8*zi,'ink');COLS.forEach(([t,x,al,m])=>p.text(t,al==='c'?x+4:x,y+5.3*zi,8.5*zi,{k:'b',c:'white',al,max:al==='c'?8:m}));y+=8*zi;};
+ const open=()=>{p=new Page((pages.length+1)+'쪽',210,297);pages.push(p);p.logo('hor',20,16,48,'base',true);foot(p,co,s);y=40;};
  open();
- p.text(kind,190,26,24,{k:'b',al:'r',tr:.04});
- y=46;const yy=y;
- p.text(Q?'받는 분':'공급받는 자',20,y,8.5,{c:'mut'});p.text(d.to,20,y+8,15,{k:'b',max:76,f:'to'});p.text(d.person,20,y+14.5,9.5,{max:76,f:'person'});
- [[Q?'견적 번호':'명세서 번호','no'],[Q?'견적일':'거래일','date'],...(Q?[['유효기간','valid']]:[])].forEach(([l,k],i)=>{p.text(l,20,y+24+i*5.6,8.5,{c:'mut'});p.text(d[k],42,y+24+i*5.6,9,{f:k,max:54,k:k==='no'?'m':'r'});});
- p.text('공급자',106,y,8.5,{c:'mut'});
- [['등록번호','co.reg',co.reg],['상호','co.name',co.name+(co.brand?` (${co.brand})`:'')],['대표자','co.ceo',co.ceo],['주소','co.addr',co.addr],['전화','co.tel',co.tel],['담당','rep',d.rep]].reduce((q,[l,f,v])=>{p.text(l,106,q,8.5,{c:'mut'});if(f==='co.addr'){const A=wrap(v,62,8.5*25.4/72);A.forEach((t,i)=>p.text(t,128,q+i*4.4,8.5,{f}));return q+(A.length-1)*4.4+5.4;}p.text(v,128,q,9,{f,max:62,k:/reg|tel/.test(f)?'m':'r'});return q+5.4;},yy+6.6);
- y=90;p.rect(20,y,170,16,'pale');p.text('합계 금액',26,y+10,10,{k:'b'});p.text(d.vat==='없음(면세)'?'면세':'부가세 포함',46,y+10,8.5,{c:'mut'});p.text(won(S.tot)+'원',184,y+11.2,20,{k:'b',al:'r',max:110});y+=22;
+ p.text(kind,190,26,24*g,{k:'b',al:'r',tr:.04,max:100});
+ y=46;const yy=y,lx=20+Math.max(22,width('명세서 번호',8.5*g*MM)+4),zt=s('to'),zp=s('person');
+ p.text(Q?'받는 분':'공급받는 자',20,y,8.5*g,{c:'mut'});let ly=y+8+rise(15,zt);p.text(d.to,20,ly,15*zt,{k:'b',max:76,f:'to'});ly+=6.5*zp;p.text(d.person,20,ly,9.5*zp,{max:76,f:'person'});ly+=9.5;
+ [[Q?'견적 번호':'명세서 번호','no'],[Q?'견적일':'거래일','date'],...(Q?[['유효기간','valid']]:[])].forEach(([l,k],i)=>{const z=Math.max(g,s(k));ly+=i?5.6*z:rise(9,z);p.text(l,20,ly,8.5*g,{c:'mut'});p.text(d[k],lx,ly,9*s(k),{f:k,max:98-lx,k:k==='no'?'m':'r'});});
+ p.text('공급자',106,y,8.5*g,{c:'mut'});const rx=106+Math.max(22,width('등록번호',8.5*g*MM)+4);let ry=yy+6.6;
+ [['등록번호','co.reg',co.reg],['상호','co.name',co.name+(co.brand?` (${co.brand})`:'')],['대표자','co.ceo',co.ceo],['주소','co.addr',co.addr],['전화','co.tel',co.tel],['담당','rep',d.rep]].forEach(([l,f,v],i)=>{const z=s(f),m=Math.max(g,z);if(i)ry+=5.4*m;p.text(l,106,ry,8.5*g,{c:'mut'});if(f==='co.addr'){const A=wrap(v,190-rx,8.5*z*MM);A.forEach((t,j)=>p.text(t,rx,ry+j*4.4*z,8.5*z,{f}));ry+=(A.length-1)*4.4*z;}else p.text(v,rx,ry,9*z,{f,max:190-rx,k:/reg|tel/.test(f)?'m':'r'});});
+ y=Math.max(90,ly+7,ry+6);p.rect(20,y,170,16*Math.min(g,1.4),'pale');{const h=16*Math.min(g,1.4),w=p.text('합계 금액',26,y+h*.625,10*g,{k:'b'});p.text(d.vat==='없음(면세)'?'면세':'부가세 포함',26+Math.max(20,w+4),y+h*.625,8.5*g,{c:'mut'});p.text(won(S.tot)+'원',184,y+h*.7,20*g,{k:'b',al:'r',max:90});y+=h+6;}
  head();
  const rows=d.items.length?d.items:[{}];
  rows.forEach((it,i)=>{
-  const nm=wrap(it.n||'',56,9*25.4/72),h=8+(nm.length-1)*4.4;if(y+h>262){open();y=40;head();}
-  const f=k=>`items.${i}.${k}`,b=y+5.3,amt=num(it.q)*num(it.p);
-  p.text(String(i+1),24,b,8.5,{k:'m',al:'c',c:'mut'});nm.forEach((t,j)=>p.text(t,31,b+j*4.4,9,{f:f('n')}));p.text(it.s,90,b,8.5,{max:23,f:f('s')});
-  p.text(it.q===''||it.q==null?'':num(it.q).toLocaleString('ko-KR'),126,b,8.5,{k:'m',al:'r',max:13,f:f('q')});p.text(it.p===''||it.p==null?'':won(num(it.p)),150,b,8.5,{k:'m',al:'r',max:22,f:f('p')});if(amt)p.text(won(amt),175,b,8.5,{k:'m',al:'r',max:23});p.text(it.m,178,b,8,{c:'mut',max:12,f:f('m')});
+  const nm=wrap(it.n||'',56,9*zi*MM),h=(8+(nm.length-1)*4.4)*zi;if(y+h>262){open();y=40;head();}
+  const f=k=>`items.${i}.${k}`,b=y+5.3*zi,amt=num(it.q)*num(it.p),e=8.5*zi;
+  p.text(String(i+1),24,b,e,{k:'m',al:'c',c:'mut',max:8});nm.forEach((t,j)=>p.text(t,31,b+j*4.4*zi,9*zi,{f:f('n')}));p.text(it.s,90,b,e,{max:21,f:f('s')});
+  p.text(it.q===''||it.q==null?'':num(it.q).toLocaleString('ko-KR'),126,b,e,{k:'m',al:'r',max:13,f:f('q')});p.text(it.p===''||it.p==null?'':won(num(it.p)),150,b,e,{k:'m',al:'r',max:22,f:f('p')});if(amt)p.text(won(amt),175,b,e,{k:'m',al:'r',max:23});p.text(it.m,178,b,8*zi,{c:'mut',max:12,f:f('m')});
   y+=h;p.rect(20,y-.1,170,.2,'line');
  });
- const N=wrap(d.note,Q?92:92,9*25.4/72),need=Math.max(24,N.length*5.2+8);if(y+need+(Q?4:22)>272)open(),y=40;
- y+=8;let ny=y;p.text(Q?'견적 조건':'전달 사항',20,ny,8.5,{c:'mut'});ny+=6;N.forEach(l=>{p.text(l,20,ny,9,{f:'note'});ny+=5.2;});if(co.bank){p.text('입금 계좌',20,ny+2,8.5,{c:'mut'});p.text(co.bank,38,ny+2,9,{f:'co.bank',max:76});ny+=7;}
- [['공급가액',S.sup],['부가세',S.vat]].forEach(([l,v],i)=>{p.text(l,130,y+i*6.4,9.5,{c:'mut'});p.text(won(v),190,y+i*6.4,9.5,{k:'m',al:'r'});});
- p.rect(130,y+9.6,60,.5,'ink');p.text('합계',130,y+16.4,11,{k:'b'});p.text(won(S.tot)+'원',190,y+16.4,13,{k:'b',al:'r',max:46});
- if(!Q){const z=Math.max(ny,y+18)+8;p.text('위 물품을 정확히 받았습니다.',20,z+3,9);p.text('인수자',130,z+3,9,{c:'mut'});p.rect(143,z+4.4,36,.2,'ink');p.text('(서명)',190,z+3,8.5,{al:'r',c:'mut'});}
- if(pages.length>1)pages.forEach((q,i)=>q.text(`${i+1} / ${pages.length}`,105,291,7.5,{k:'m',al:'c',c:'mut'}));
+ const zo=s('note'),zk=s('co.bank'),N=wrap(d.note,92,9*zo*MM),need=Math.max(24*g,N.length*5.2*zo+8*zo+(co.bank?7*zk:0));if(y+need+(Q?4:22*g)>272)open(),y=40;
+ y+=8;let ny=y;p.text(Q?'견적 조건':'전달 사항',20,ny,8.5*g,{c:'mut'});ny+=.8+5.2*zo;N.forEach(l=>{p.text(l,20,ny,9*zo,{f:'note'});ny+=5.2*zo;});if(co.bank){ny+=2*zk;const w=p.text('입금 계좌',20,ny,8.5*g,{c:'mut'}),x=20+Math.max(18,w+4);p.text(co.bank,x,ny,9*zk,{f:'co.bank',max:114-x});ny+=5*zk;}
+ const tx=130-Math.max(0,g-1)*12;[['공급가액',S.sup],['부가세',S.vat]].forEach(([l,v],i)=>{p.text(l,tx,y+i*6.4*g,9.5*g,{c:'mut'});p.text(won(v),190,y+i*6.4*g,9.5*g,{k:'m',al:'r',max:40});});
+ p.rect(tx,y+9.6*g,190-tx,.5,'ink');p.text('합계',tx,y+16.4*g,11*g,{k:'b'});p.text(won(S.tot)+'원',190,y+16.4*g,13*g,{k:'b',al:'r',max:46});
+ if(!Q){const z=Math.max(ny,y+18*g)+8;p.text('위 물품을 정확히 받았습니다.',20,z+3,9*g,{max:90});p.text('인수자',143-width('인수자',9*g*MM)-3,z+3,9*g,{c:'mut'});p.rect(143,z+4.4,32,.2,'ink');p.text('(서명)',190,z+3,8.5*g,{al:'r',c:'mut',max:14});}
+ if(pages.length>1)pages.forEach((q,i)=>q.text(`${i+1} / ${pages.length}`,190,12,7.5*g,{k:'m',al:'r',c:'mut'}));
  return pages;
 };}
 function env(d,co){
- const p=new Page('앞면',220,105);const h=p.logo('hor',14,13,50,'base',true);
- const A=addrLines(co,82,8);p.text(co.name,14,13+h+8,8.5,{k:'b',f:'co.name'});A.forEach((l,i)=>p.text(l,14,13+h+12.6+i*4.2,8,{c:'mut',f:'co.addr'}));p.text([co.tel,co.web].filter(Boolean).join('   '),14,13+h+12.6+A.length*4.2,8,{k:'m',c:'mut',f:'co.tel'});
- rcv(p,d,118,58,86,11);p.bleedRect(0,101,220,4,'or');return [p];
+ const p=new Page('앞면',220,105),s=K(d,'env'),h=p.logo('hor',14,13,50,'base',true),zn=s('co.name'),za=s('co.addr'),zt=s('co.tel');
+ const A=addrLines(co,82,8*za);let y=13+h+8+rise(8.5,zn);p.text(co.name,14,y,8.5*zn,{k:'b',max:90,f:'co.name'});y+=.4;A.forEach(l=>{y+=4.2*za;p.text(l,14,y,8*za,{c:'mut',f:'co.addr'});});y+=4.2*zt;p.text([co.tel,co.web].filter(Boolean).join('   '),14,y,8*zt,{k:'m',c:'mut',max:98,f:'co.tel'});
+ p.bx.push(['아래 띠',0,101,220,.1]);rcv(p,d,118,58,86,11,s);p.bleedRect(0,101,220,4,'or');return [p];
 }
-function rcv(p,d,x,y,w,z){const m=25.4/72;if(d.blank==='받는 분 비움')return;const A=wrap(d.addr,w,z*m);A.forEach((l,i)=>p.text(l,x,y+i*z*m*1.5,z,{f:'addr'}));if(!d.addr)p.mark('addr',x,y-5,w,6);y+=A.length*z*m*1.5+z*m*.9;p.text(d.to,x,y,z+4,{k:'b',max:w,f:'to'});if(d.zip)p.text(d.zip,x+w,y+z*m*2.1,z+3,{k:'m',al:'r',tr:.25,f:'zip'});}
+function rcv(p,d,x,y,w,z,s){if(d.blank==='받는 분 비움')return;const a=z*s('addr'),t=(z+4)*s('to'),c=(z+3)*s('zip'),A=wrap(d.addr,w,a*MM);A.forEach((l,i)=>p.text(l,x,y+i*a*MM*1.5,a,{f:'addr'}));if(!d.addr)p.mark('addr',x,y-5,w,6);y+=(A.length-1)*a*MM*1.5+z*MM*.95+t*MM*1.06;p.text(d.to,x,y,t,{k:'b',max:w,f:'to'});if(d.zip)p.text(d.zip,x+w,y+z*MM*.75+c*MM*1.06,c,{k:'m',al:'r',tr:.25,f:'zip'});}
 function envA4(d,co){
- const p=new Page('앞면',245,330);p.logo('rep',20,22,62,'base',true);
- if(d.stamp)p.text(d.stamp,225,34,13,{k:'b',c:'dor',al:'r',f:'stamp',max:90});
- rcv(p,d,115,190,110,15);
- p.bleedRect(0,294,245,36,'or');p.text(co.name+(co.brand?`  ${co.brand}`:''),20,309,13,{k:'b',f:'co.name'});p.text((co.zip?`(${co.zip}) `:'')+co.addr,20,316.6,9.5,{max:130,f:'co.addr'});p.text([co.tel,co.mail].filter(Boolean).join('   '),225,309,9.5,{k:'m',al:'r',f:'co.tel'});p.text(co.web,225,316.6,9.5,{k:'m',al:'r',f:'co.web'});return [p];
+ const p=new Page('앞면',245,330),s=K(d,'envA4');p.logo('rep',20,22,62,'base',true);
+ if(d.stamp)p.text(d.stamp,225,34,13*s('stamp'),{k:'b',c:'dor',al:'r',f:'stamp',max:90});
+ rcv(p,d,115,190,110,15,s);
+ p.bleedRect(0,294,245,36,'or');const y=309,q=k=>Math.max(s(k),1);p.text(co.name+(co.brand?`  ${co.brand}`:''),20,y,13*s('co.name'),{k:'b',max:100,f:'co.name'});p.text((co.zip?`(${co.zip}) `:'')+co.addr,20,y+7.6*q('co.addr'),9.5*s('co.addr'),{max:130,f:'co.addr'});p.text([co.tel,co.mail].filter(Boolean).join('   '),225,y,9.5*s('co.tel'),{k:'m',al:'r',max:95,f:'co.tel'});p.text(co.web,225,y+7.6*q('co.web'),9.5*s('co.web'),{k:'m',al:'r',max:68,f:'co.web'});return [p];
 }
 // ── 이메일: 화면(.ai용 그림)과 HTML을 같은 값으로 만든다
 const SK={'첫 인사':'hello','견적 보내기':'quote','출고 안내':'ship','미팅 요청':'meet','휴무 안내':'holiday'};
 function signNew(d,co){ // 움직이는 로고 · 오렌지 · 블랙
- const Z=d.style==='움직이는 로고',N=d.style==='블랙',W=600,rows=[['M','mobile',d.mobile],['T','tel',d.tel||co.tel],['E','email',d.email],['W','co.web',co.web]].filter(r=>r[2]),A=wrap(co.addr,Z?410:360,12),H=Math.max(200,Z?122+Math.ceil(rows.length/2)*22+A.length*18:128+rows.length*20+A.length*18),p=new Page('서명',W,H,'px');
- const L=N?'white':'ink',M=N?'dim':'mut',K=N?'or':'dor',x=Z?178:206;p.rect(0,0,W,H,Z?'white':N?'night':'pale');
+ const s=K(d,'sign'),Z=d.style==='움직이는 로고',N=d.style==='블랙',W=600,rows=[['M','mobile',d.mobile],['T','tel',d.tel||co.tel],['E','email',d.email],['W','co.web',co.web]].filter(r=>r[2]),rz=Math.max(...['mobile','tel','email','co.web'].map(s)),za=s('co.addr'),A=wrap(co.addr,Z?410:360,12*za),y1=36*s('name'),y2=y1+22*s('title'),y3=y2+20*s('co.name'),y4=y3+(Z?26:28)*rz,H=Math.max(200,Math.ceil(y4+14-(Z?4:0)+(Z?Math.ceil(rows.length/2)*22:rows.length*20)*rz+A.length*18*za-8)),p=new Page('서명',W,H,'px');
+ const L=N?'white':'ink',M=N?'dim':'mut',O=N?'or':'dor',x=Z?178:206;p.rect(0,0,W,H,Z?'white':N?'night':'pale');
  if(Z){p.rect(0,0,W,5,'or');const a=new Page('s',132,Math.ceil(logoH('rep',128,false))+4,'px');ART.signArt(a,'logo');p.group(a,8,(H-a.H)/2,132,a.H);}else{const a=new Page('s',180,H,'px');ART.signArt(a,N?'night':'or');p.group(a,0,0,180,H);}
- p.text(d.name,x,Z?46:50,28,{k:'b',c:L,f:'name',max:W-x-20});p.text([d.dept,d.title].filter(Boolean).join('  '),x,Z?70:74,14,{c:L,f:'title',max:W-x-20});p.text(co.brand?`${co.brand} · ${co.name}`:co.name,x,Z?90:94,13,{c:M,f:'co.name'});
- let y=Z?120:122;rows.forEach(([t,k,v],i)=>{const X=Z&&i%2?x+196:x,Y=Z?y+(i>>1)*22:y+i*20;p.text(t,X,Y,12,{k:'b',c:K});p.text(v,X+20,Y,13,{c:L,f:k,max:Z?172:350});});y+=Z?Math.ceil(rows.length/2)*22:rows.length*20;A.forEach(l=>{p.text(l,x,y+2,12,{c:M,f:'co.addr'});y+=18;});return [p];
+ const o=Z?8:14;p.text(d.name,x,o+y1,28*s('name'),{k:'b',c:L,f:'name',max:W-x-20});p.text([d.dept,d.title].filter(Boolean).join('  '),x,o+y2+2,14*s('title'),{c:L,f:'title',max:W-x-20});p.text(co.brand?`${co.brand} · ${co.name}`:co.name,x,o+y3+2,13*s('co.name'),{c:M,f:'co.name',max:W-x-20});
+ let y=o+y4;rows.forEach(([t,k,v],i)=>{const X=Z&&i%2?x+196:x,Y=y+(Z?(i>>1)*22:i*20)*rz;p.text(t,X,Y,12*s(k),{k:'b',c:O});p.text(v,X+8+12*s(k),Y,13*s(k),{c:L,f:k,max:Z?172:350});});y+=(Z?Math.ceil(rows.length/2)*22:rows.length*20)*rz;A.forEach(l=>{p.text(l,x,y+2,12*za,{c:M,f:'co.addr'});y+=18*za;});return [p];
 }
 function sign(d,co){
  if(d.style!=='기본')return signNew(d,co);
- const W=560,rows=[['M','mobile',d.mobile],['T','tel',d.tel||co.tel],['E','email',d.email],['W','co.web',co.web]].filter(r=>r[2]),A=wrap(co.addr,380,12),H=Math.max(118,58+rows.length*19+A.length*18+6),p=new Page('서명',W,H,'px');
+ const s=K(d,'sign'),W=560,rows=[['M','mobile',d.mobile],['T','tel',d.tel||co.tel],['E','email',d.email],['W','co.web',co.web]].filter(r=>r[2]),zn=s('name'),za=s('co.addr'),A=wrap(co.addr,380,12*za),y0=24+18*(zn-1),y1=y0+20*s('co.name'),H=Math.max(118,Math.ceil(y1+14+rows.reduce((a,r)=>a+19*s(r[1]),0)+A.length*18*za+6)),p=new Page('서명',W,H,'px');
  p.rect(0,0,W,H,'white');p.logo('rep',4,8,112,'base',false);p.rect(136,6,2,H-12,'or');
- const w=p.text(d.name,156,24,18,{k:'b',f:'name',max:200});p.text([d.dept,d.title].filter(Boolean).join('  '),156+w+10,24,13,{c:'mut',f:'title',max:180});p.text(co.brand?`${co.brand} · ${co.name}`:co.name,156,44,13,{f:'co.name'});
- let y=68;rows.forEach(([t,k,v])=>{p.text(t,156,y,12,{k:'m',c:'dor'});p.text(v,176,y,13,{f:k,max:370});y+=19;});A.forEach(l=>{p.text(l,156,y,12,{c:'mut',f:'co.addr'});y+=18;});return [p];
+ const w=p.text(d.name,156,y0,18*zn,{k:'b',f:'name',max:200});p.text([d.dept,d.title].filter(Boolean).join('  '),156+Math.min(w,200)+10,y0,13*s('title'),{c:'mut',f:'title',max:180});p.text(co.brand?`${co.brand} · ${co.name}`:co.name,156,y1,13*s('co.name'),{f:'co.name',max:390});
+ let y=y1+5;rows.forEach(([t,k,v])=>{y+=19*s(k);p.text(t,156,y,12*s(k),{k:'m',c:'dor'});p.text(v,164+12*s(k),y,13*s(k),{f:k,max:370});});y+=19;A.forEach((l,i)=>{if(i)y+=18*za;p.text(l,156,y,12*za,{c:'mut',f:'co.addr'});});return [p];
 }
 const PRE={
  '첫 인사':['로지슨 담당자 인사드립니다','물류는 로지슨이.\n브랜드는 당신이.','안녕하세요, {받는분}님.\n로지슨에서 브랜드 풀필먼트를 담당하는 {보내는사람}입니다.\n\n로지슨은 이천 두 센터에서 보관, 포장, 유통가공, 출고까지 한 번에 운영합니다.\n지금 쓰시는 물류 방식과 월 출고량을 알려 주시면, 맞는 운영안을 정리해 보내 드리겠습니다.','서비스 살펴보기'],
@@ -2781,40 +2805,41 @@ const FACT={'첫 인사':[['운영 센터','2곳'],['자동화 라인','9개'],[
 const facts=p=>FACT[p].map(([l,v])=>({l,v}));
 const fill=(s,d)=>String(s||'').replaceAll('{받는분}',d.to||'담당자').replaceAll('{보내는사람}',d.from||'');
 function mailNew(d,co){ // 그림 크게 · 블랙
- const N=d.style==='블랙',W=640,T=wrap(fill(d.head,d),552,38,'b'),B=wrap(fill(d.body,d),552,16),FX=d.facts.filter(f=>f.l||f.v),fh=FX.length?122:0,bh=d.btn?88:0,sh=d.from?78:0,H=320+44+T.length*48+14+B.length*28+22+fh+bh+sh+116,p=new Page('메일 본문',W,H,'px'),L=N?'white':'ink',M=N?'dim':'mut';
- p.rect(0,0,W,H,N?'night':'white');ART.scene(p,TPL.PRE[d.preset]?d.preset:'첫 인사',N?'night':'or');let y=320+44;T.forEach((l,i)=>p.text(l,44,y+36+i*48,38,{k:'b',c:L,f:'head'}));y+=T.length*48+14;B.forEach((l,i)=>p.text(l,44,y+19+i*28,16,{c:L,f:'body'}));y+=B.length*28+22;
- if(FX.length){const cw=552/FX.length;p.rect(44,y,552,3,N?'or':'ink');FX.forEach((f,i)=>{const j=d.facts.indexOf(f);p.text(f.l,44+i*cw,y+31,13,{c:M,f:`facts.${j}.l`,max:cw-12});p.text(f.v,44+i*cw,y+64,26,{k:'b',c:N?'or':'ink',f:`facts.${j}.v`,max:cw-12});});p.rect(44,y+86,552,1,N?'night3':'line');y+=fh;}
- if(d.btn){const w=width(d.btn,16,'b')+60;p.round(44,y,w,54,8,'or');p.text(d.btn,74,y+33,16,{k:'b',f:'btn'});y+=bh;}
- if(d.from){p.logo('sym',44,y,34,N?'dark':'base',false);p.text(d.from,94,y+17,16,{k:'b',c:L,f:'from'});p.text([d.mobile,d.email].filter(Boolean).join('   '),94,y+38,13,{c:M,f:'email'});}
- const fy=H-116;p.rect(0,fy,W,116,N?'night2':'ink');p.text(co.brand?`${co.brand} · ${co.name}`:co.name,44,fy+38,13,{k:'b',c:'white',f:'co.name'});p.text(co.addr,44,fy+60,12,{c:'dim',f:'co.addr',max:552});p.text([co.tel,co.mail,co.web].filter(Boolean).join('   '),44,fy+80,12,{c:'dim',f:'co.tel',max:552});return [p];
+ const s=K(d,'mail'),zh=s('head'),zb=s('body'),zf=s('facts'),zt=s('btn'),z1=s('from'),z2=s('email'),z3=s('co.name'),z4=s('co.addr'),z5=s('co.tel'),N=d.style==='블랙',W=640,T=wrap(fill(d.head,d),552,38*zh,'b'),B=wrap(fill(d.body,d),552,16*zb),FX=d.facts.filter(f=>f.l||f.v),fh=FX.length?36+86*zf:0,bh=d.btn?64+24*zt:0,sh=d.from?33+24*z1+21*z2:0,ft=54+20*(z3+z4+z5)+2,H=Math.ceil(320+44+T.length*48*zh+14+B.length*28*zb+22+fh+bh+sh+ft),p=new Page('메일 본문',W,H,'px'),L=N?'white':'ink',M=N?'dim':'mut';
+ p.rect(0,0,W,H,N?'night':'white');ART.scene(p,TPL.PRE[d.preset]?d.preset:'첫 인사',N?'night':'or');let y=320+44;T.forEach((l,i)=>p.text(l,44,y+(36+i*48)*zh,38*zh,{k:'b',c:L,f:'head'}));y+=T.length*48*zh+14;B.forEach((l,i)=>p.text(l,44,y+(19+i*28)*zb,16*zb,{c:L,f:'body'}));y+=B.length*28*zb+22;
+ if(FX.length){const cw=552/FX.length;p.rect(44,y,552,3,N?'or':'ink');FX.forEach((f,i)=>{const j=d.facts.indexOf(f);p.text(f.l,44+i*cw,y+14+17*zf,13*zf,{c:M,f:`facts.${j}.l`,max:cw-12});p.text(f.v,44+i*cw,y+14+50*zf,26*zf,{k:'b',c:N?'or':'ink',f:`facts.${j}.v`,max:cw-12});});p.rect(44,y+86*zf,552,1,N?'night3':'line');y+=fh;}
+ if(d.btn){const w=Math.min(552,width(d.btn,16*zt,'b')+60);p.round(44,y,w,30+24*zt,8,'or');p.text(d.btn,74,y+15+18*zt,16*zt,{k:'b',f:'btn',max:492});y+=bh;}
+ if(d.from){p.logo('sym',44,y,34,N?'dark':'base',false);p.text(d.from,94,y+17*z1,16*z1,{k:'b',c:L,f:'from',max:500});p.text([d.mobile,d.email].filter(Boolean).join('   '),94,y+24*z1+14*z2,13*z2,{c:M,f:'email',max:500});}
+ const fy=H-ft;p.rect(0,fy,W,ft,N?'night2':'ink');p.text(co.brand?`${co.brand} · ${co.name}`:co.name,44,fy+26+13*z3,13*z3,{k:'b',c:'white',f:'co.name',max:552});p.text(co.addr,44,fy+26+20*z3+14*z4,12*z4,{c:'dim',f:'co.addr',max:552});p.text([co.tel,co.mail,co.web].filter(Boolean).join('   '),44,fy+26+20*(z3+z4)+14*z5,12*z5,{c:'dim',f:'co.tel',max:552});return [p];
 }
 function mail(d,co){
  if(d.style!=='기본')return mailNew(d,co);
- const W=640,z=15,B=wrap(fill(d.body,d),560,z),T=wrap(fill(d.head,d),560,28,'b'),btn=d.btn?72:0,sigH=d.from?64:0,H=84+48+T.length*38+16+36+B.length*26+btn+sigH+20+92,p=new Page('메일 본문',W,H,'px');
- p.rect(0,0,W,H,'white');p.logo('hor',40,24,170,'base',false);let y=84;const oh=48+T.length*38+16;p.rect(0,y,W,oh,'or');T.forEach((l,i)=>p.text(l,40,y+58+i*38,28,{k:'b',f:'head'}));y+=oh+44;
- B.forEach(l=>{p.text(l,40,y,z,{f:'body'});y+=26;});
- if(d.btn){const w=width(d.btn,15,'b')+48;p.round(40,y,w,46,6,'ink');p.text(d.btn,64,y+28.5,15,{k:'b',c:'white',f:'btn'});y+=btn;}
- if(d.from){y+=14;p.text(d.from,40,y,15,{k:'b',f:'from'});p.text([d.mobile,d.email].filter(Boolean).join('   '),40,y+22,13,{c:'mut',f:'email'});}
- const fy=H-92;p.rect(0,fy,W,92,'soft');p.text(co.brand?`${co.brand} · ${co.name}`:co.name,40,fy+32,12,{k:'b',f:'co.name'});p.text(co.addr,40,fy+51,12,{c:'mut',f:'co.addr',max:560});p.text([co.tel,co.mail,co.web].filter(Boolean).join('   '),40,fy+70,12,{c:'mut',f:'co.tel',max:560});return [p];
+ const s=K(d,'mail'),zh=s('head'),zb=s('body'),zt=s('btn'),z1=s('from'),z2=s('email'),z3=s('co.name'),z4=s('co.addr'),z5=s('co.tel'),W=640,z=15*zb,B=wrap(fill(d.body,d),560,z),T=wrap(fill(d.head,d),560,28*zh,'b'),btn=d.btn?46+26*zt:0,sigH=d.from?20+22*(z1+z2):0,ft=35+19*(z3+z4+z5),H=Math.ceil(84+64+T.length*38*zh+36+B.length*26*zb+btn+sigH+20+ft),p=new Page('메일 본문',W,H,'px');
+ p.rect(0,0,W,H,'white');p.logo('hor',40,24,170,'base',false);let y=84;const oh=64+T.length*38*zh;p.rect(0,y,W,oh,'or');T.forEach((l,i)=>p.text(l,40,y+32+(26+i*38)*zh,28*zh,{k:'b',f:'head'}));y+=oh+28+16*zb;
+ B.forEach(l=>{p.text(l,40,y,z,{f:'body'});y+=26*zb;});
+ if(d.btn){const w=Math.min(560,width(d.btn,15*zt,'b')+48);p.round(40,y,w,20+26*zt,6,'ink');p.text(d.btn,64,y+10+18.5*zt,15*zt,{k:'b',c:'white',f:'btn',max:512});y+=btn;}
+ if(d.from){y+=14*z1;p.text(d.from,40,y,15*z1,{k:'b',f:'from',max:560});p.text([d.mobile,d.email].filter(Boolean).join('   '),40,y+22*z2,13*z2,{c:'mut',f:'email',max:560});}
+ const fy=H-ft;p.rect(0,fy,W,ft,'soft');p.text(co.brand?`${co.brand} · ${co.name}`:co.name,40,fy+18+14*z3,12*z3,{k:'b',f:'co.name',max:560});p.text(co.addr,40,fy+18+19*z3+14*z4,12*z4,{c:'mut',f:'co.addr',max:560});p.text([co.tel,co.mail,co.web].filter(Boolean).join('   '),40,fy+18+19*(z3+z4)+14*z5,12*z5,{c:'mut',f:'co.tel',max:560});return [p];
 }
 const t=(k,l,o={})=>({k,l,...o}),ta=(k,l,rows=4)=>({k,l,type:'area',rows}),sel=(k,l,opts)=>({k,l,type:'seg',opts});
 const who={name:'김로지',en:'Logi Kim',dept:'브랜드물류팀',title:'매니저',mobile:'010-0000-0000',tel:'',email:'logi@logison.ai'};
 const items=()=>[{n:'입고 검수',s:'박스',q:'120',p:'700',m:''},{n:'상온 보관',s:'파렛트/월',q:'15',p:'30000',m:''},{n:'피킹·포장·출고',s:'건',q:'1800',p:'1200',m:''},{n:'유통가공 (라벨 부착)',s:'개',q:'2400',p:'80',m:''}];
 const itemF={k:'items',l:'품목',type:'items'},vat=sel('vat','부가세',['별도(10% 더함)','포함된 금액','없음(면세)']);
-return {today,CO,COF,PRE,SK,facts,fill,num,wrap,list:[
- {id:'card',n:'명함',size:'90 × 50 mm',g:'명함·출입증',bleed:1,draw:card,file:d=>d.name,batch:true,
-  fields:[sel('layout','배치',['기본','이름 크게','세로']),sel('back','뒷면 색',['오렌지','흰색','잉크']),t('name','이름'),t('en','영문 이름'),t('dept','부서'),t('title','직함'),t('mobile','휴대폰'),t('tel','직통 전화',{ph:'비우면 대표 전화'}),t('email','이메일'),t('qr','QR 주소',{ph:'넣으면 QR이 생깁니다'})],def:{layout:'기본',back:'오렌지',...who,qr:''}},
- {id:'idcard',n:'사원증',size:'54 × 86 mm',g:'명함·출입증',bleed:1,draw:idcard,file:d=>d.name,
+const safe=f=>(d,co)=>f(d,co).map(p=>p.check());
+return {today,CO,COF,PRE,SK,facts,fill,num,wrap,K,zkey,list:[
+ {id:'card',n:'명함',size:'90 × 50 mm',g:'명함·출입증',bleed:1,draw:safe(card),file:d=>d.name,batch:true,
+  fields:[sel('layout','배치',['기본','이름 크게','세로']),sel('back','뒷면 색',['오렌지','흰색','잉크']),t('company','회사 이름',{ph:'비우면 명함에서 빠집니다'}),t('name','이름'),t('en','영문 이름'),t('dept','부서'),t('title','직함'),t('mobile','휴대폰'),t('tel','직통 전화',{ph:'비우면 대표 전화'}),t('email','이메일'),{k:'extra',l:'더 넣을 칸',type:'extra'},t('qr','QR 주소',{ph:'넣으면 QR이 생깁니다'})],def:{layout:'기본',back:'오렌지',company:CO.name,...who,extra:[],qr:''}},
+ {id:'idcard',n:'사원증',size:'54 × 86 mm',g:'명함·출입증',bleed:1,draw:safe(idcard),file:d=>d.name,
   fields:[{k:'photo',l:'얼굴 사진',type:'photo'},t('name','이름'),t('dept','부서'),t('title','직함'),t('no','사번'),ta('lost','뒷면 안내',3)],def:{photo:'',name:'김로지',dept:'브랜드물류팀',title:'매니저',no:'LG-0001',lost:'이 카드를 주우신 분은 아래 연락처로 알려 주세요. 다른 사람에게 빌려줄 수 없습니다.'}},
- {id:'letter',n:'공문',size:'A4',g:'서류',bleed:0,draw:letter,file:d=>d.blank==='회사 양식지만'?'양식지':d.subject,
-  fields:[sel('blank','종류',['내용 채우기','회사 양식지만']),t('no','문서번호'),t('date','시행일자'),t('to','수신'),t('cc','참조'),t('dept','보내는 부서'),t('subject','제목'),ta('body','본문',10),ta('attach','붙임',2),t('seal','직인 자리')],def:{blank:'내용 채우기',no:'로지슨-'+ym+'-01',date:today,to:'주식회사 샘플브랜드 대표이사',cc:'물류 담당자',dept:'브랜드물류팀',subject:'풀필먼트 서비스 운영 안내의 건',body:'1. 귀사의 무궁한 발전을 기원합니다.\n\n2. 귀사에서 의뢰하신 풀필먼트 서비스의 운영 일정을 아래와 같이 안내해 드리오니 업무에 참고해 주시기 바랍니다.\n\n   가. 첫 입고일: 협의 후 확정\n   나. 운영 센터: 이천 CDC\n   다. 담당 부서: 브랜드물류팀\n\n3. 문의 사항은 담당 부서로 연락해 주시면 바로 답변드리겠습니다.',attach:'1. 운영 일정표 1부.  끝.',seal:'(직인)'}},
- {id:'quote',n:'견적서',size:'A4',g:'서류',bleed:0,draw:bill('견적서'),file:d=>d.to,
+ {id:'letter',n:'공문',size:'A4',g:'서류',bleed:0,draw:safe(letter),file:d=>d.blank==='회사 양식지만'?'양식지':d.subject,
+  fields:[sel('blank','종류',['내용 채우기','회사 양식지만']),t('no','문서번호'),t('date','시행일자'),t('to','수신'),t('cc','참조'),t('dept','보내는 부서'),t('subject','제목'),ta('body','본문',10),ta('attach','붙임',2),t('sender','발신 명의 (맨 아래 큰 글씨)',{ph:'비우면 회사 이름과 대표자'}),t('seal','직인 자리')],def:{blank:'내용 채우기',no:'로지슨-'+ym+'-01',date:today,to:'주식회사 샘플브랜드 대표이사',cc:'물류 담당자',dept:'브랜드물류팀',subject:'풀필먼트 서비스 운영 안내의 건',body:'1. 귀사의 무궁한 발전을 기원합니다.\n\n2. 귀사에서 의뢰하신 풀필먼트 서비스의 운영 일정을 아래와 같이 안내해 드리오니 업무에 참고해 주시기 바랍니다.\n\n   가. 첫 입고일: 협의 후 확정\n   나. 운영 센터: 이천 CDC\n   다. 담당 부서: 브랜드물류팀\n\n3. 문의 사항은 담당 부서로 연락해 주시면 바로 답변드리겠습니다.',attach:'1. 운영 일정표 1부.  끝.',sender:'',seal:'(직인)'}},
+ {id:'quote',n:'견적서',size:'A4',g:'서류',bleed:0,draw:safe(bill('견적서')),file:d=>d.to,
   fields:[t('to','받는 회사'),t('person','받는 분'),t('no','견적 번호'),t('date','견적일'),t('valid','유효기간'),t('rep','우리 담당자'),itemF,vat,ta('note','견적 조건',4)],def:{to:'주식회사 샘플브랜드',person:'물류 담당자 귀하',no:'Q-'+ym+'-01',date:today,valid:'견적일부터 30일',rep:'김로지 매니저',items:items(),vat:'별도(10% 더함)',note:'월 출고 1,800건 기준입니다.\n택배 운임은 별도입니다.\n물량이 달라지면 단가를 다시 협의합니다.'}},
- {id:'invoice',n:'거래명세서',size:'A4',g:'서류',bleed:0,draw:bill('거래명세서'),file:d=>d.to,
+ {id:'invoice',n:'거래명세서',size:'A4',g:'서류',bleed:0,draw:safe(bill('거래명세서')),file:d=>d.to,
   fields:[t('to','받는 회사'),t('person','받는 분'),t('no','명세서 번호'),t('date','거래일'),t('rep','우리 담당자'),itemF,vat,ta('note','전달 사항',3)],def:{to:'주식회사 샘플브랜드',person:'물류 담당자 귀하',no:'T-'+ym+'-01',date:today,rep:'김로지 매니저',items:items(),vat:'별도(10% 더함)',note:'수량이 다르면 받으신 날 알려 주세요.'}},
- {id:'env',n:'편지 봉투',size:'220 × 105 mm',g:'봉투',bleed:3,draw:env,file:d=>d.blank==='받는 분 비움'?'공용':d.to,
+ {id:'env',n:'편지 봉투',size:'220 × 105 mm',g:'봉투',bleed:3,draw:safe(env),file:d=>d.blank==='받는 분 비움'?'공용':d.to,
   fields:[sel('blank','받는 분',['받는 분 넣기','받는 분 비움']),ta('addr','받는 주소',2),t('to','받는 이름'),t('zip','우편번호')],def:{blank:'받는 분 넣기',addr:'서울특별시 ○○구 ○○로 00, 0층',to:'주식회사 샘플브랜드 귀중',zip:'00000'}},
- {id:'envA4',n:'서류 봉투',size:'245 × 330 mm',g:'봉투',bleed:3,draw:envA4,file:d=>d.blank==='받는 분 비움'?'공용':d.to,
+ {id:'envA4',n:'서류 봉투',size:'245 × 330 mm',g:'봉투',bleed:3,draw:safe(envA4),file:d=>d.blank==='받는 분 비움'?'공용':d.to,
   fields:[sel('blank','받는 분',['받는 분 넣기','받는 분 비움']),ta('addr','받는 주소',2),t('to','받는 이름'),t('zip','우편번호'),t('stamp','오른쪽 위 문구',{ph:'예: 계약서 재중'})],def:{blank:'받는 분 넣기',addr:'서울특별시 ○○구 ○○로 00, 0층',to:'주식회사 샘플브랜드 귀중',zip:'00000',stamp:'계약서 재중'}},
  {id:'mail',n:'이메일 본문',size:'폭 640 px',g:'이메일',mail:true,bleed:0,draw:mail,file:d=>d.preset,
   fields:[{k:'style',l:'디자인',type:'style',opts:['그림 크게','블랙','기본']},{k:'preset',l:'상황',type:'preset'},{k:'facts',l:'한눈에 보는 정보 3칸',type:'facts'},t('subj','메일 제목'),t('to','받는 분 이름'),ta('head','큰 제목',2),ta('body','본문',9),t('btn','버튼 글자',{ph:'비우면 버튼이 없어집니다'}),t('url','버튼 주소'),t('from','보내는 사람'),t('mobile','휴대폰'),t('email','이메일')],def:{style:'그림 크게',preset:'첫 인사',facts:facts('첫 인사'),subj:PRE['첫 인사'][0],to:'홍길동',head:PRE['첫 인사'][1],body:PRE['첫 인사'][2],btn:PRE['첫 인사'][3],url:'https://logison.lotis.ai.kr',from:'김로지',mobile:'010-0000-0000',email:'logi@logison.ai'}},
@@ -2830,6 +2855,15 @@ const url=u=>/^https?:\/\//i.test(u||'')?u:u?'https://'+u:'',a=(h,t,st='color:#1
 const T=(w,x,st='')=>`<table role="presentation" cellpadding="0" cellspacing="0" border="0"${w?` width="${w}"`:''} style="border-collapse:collapse;${st}">${x}</table>`;
 const br=s=>e(s).replace(/\n/g,'<br>');
 const im=(s,w,h,alt='LOGISON')=>`<img src="${e(s)}" width="${w}"${h?` height="${h}"`:''} alt="${alt}" style="display:block;border:0;width:${w}px;${h?`height:${h}px`:'height:auto'};max-width:100%">`;
+// 완성된 HTML의 글씨 크기와 줄 높이를 칸(data-f)마다 정한 배율로 바꾼다
+function size(h,s){
+ const o=document.createElement('template');o.innerHTML=h;const all=[...o.content.querySelectorAll('[style]')],keyed=[...o.content.querySelectorAll('[data-f]')],key=x=>x.closest('[data-f]')?.dataset.f;
+ if(s()===1&&keyed.every(x=>s(x.dataset.f)===1))return h;
+ const px=/(font-size|line-height):\s*([\d.]+)px/g,base=new Map(all.map(x=>[x,x.getAttribute('style')]));
+ for(const x of all){const z=s(key(x)||'');x.setAttribute('style',base.get(x).replace(px,(m,p,v)=>+v?`${p}:${Math.round(v*z*10)/10}px`:m));}
+ for(const x of keyed){if(/font-size/.test(base.get(x)||''))continue;let u=x.parentElement;while(u&&!/font-size:\s*[1-9]/.test(base.get(u)||''))u=u.parentElement;if(!u)continue;const z=s(x.dataset.f),st=[...base.get(u).matchAll(px)].map(([,p,v])=>`${p}:${Math.round(v*z*10)/10}px`).join(';');if(st)x.setAttribute('style',st+';'+(x.getAttribute('style')||''));}
+ return o.innerHTML;
+}
 function signNew(d,co,src){
  const Z=d.style==='움직이는 로고',N=d.style==='블랙',L=N?'#FFFFFF':'#16181D',M=N?'#C9CED6':'#5E6470',K=N?'#FF6B35':'#C0531F',bg=Z?'#FFFFFF':N?'#101318':'#FFF1EA';
  const rows=[['M','mobile',d.mobile,'tel:'],['T','tel',d.tel||co.tel,'tel:'],['E','email',d.email,'mailto:'],['W','co.web',co.web,'https://']].filter(r=>r[2]);
@@ -2880,7 +2914,7 @@ const G={
   ['Outlook 클래식',['‘이메일 꾸러미’를 받아 압축을 풉니다.','안에 든 ‘메일열기.eml’을 두 번 누르면 제목·본문·로고가 채워진 새 메일이 열립니다.','받는 사람을 적고 보냅니다.','새 메일이 아니라 받은 메일처럼 열리면 새 Outlook입니다. 그때는 ‘새 Outlook’ 방법을 쓰세요.'],'https://learn.microsoft.com/en-us/answers/questions/4635248/header-x-unsent-for-eml-files-is-not-recognized-in'],
   ['네이버 메일',['‘메일에 붙여넣기용 복사’를 누릅니다.','‘메일 쓰기’를 열고 본문 칸에 Ctrl+V로 붙여 넣습니다.','‘제목 복사’로 제목을 옮기고, 나에게 먼저 한 통 보내 확인합니다.'],'']]};
 const guideDoc=id=>`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>이메일 템플릿 사용법</title></head><body style="max-width:680px;margin:40px auto;padding:0 20px;font:16px/1.7 'IBM Plex Sans KR','Malgun Gothic',sans-serif;color:#16181D"><h1>이메일 템플릿 사용법</h1><p>본문.html을 브라우저로 열고 전체 선택(Ctrl+A) → 복사(Ctrl+C)해도 같은 내용을 붙여 넣을 수 있습니다.</p>${G[id].map(([n,s])=>`<h2>${n}</h2><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol>`).join('')}</body></html>`;
-return {sign,mail:body,clean,doc,eml,plain,G,guideDoc};
+return {size,sign,mail:body,clean,doc,eml,plain,G,guideDoc};
 })();
 </script>
 <script>{
@@ -2898,10 +2932,17 @@ function load(s){if(!s?.d)return;const b=fresh();st={...b,...s,co:{...b.co,...s.
 const OLD={'첫 인사':'브랜드 물류, 이렇게 맡아 드립니다','견적 보내기':'요청하신 견적서를 보내 드립니다','출고 안내':'오늘 요청하신 출고가 끝났습니다','미팅 요청':'30분만 시간을 내주시겠어요?','휴무 안내':'휴무 기간 출고 일정을 확인해 주세요'};
 function upgrade(o){const m=st.d.mail;if(!o||!TPL.PRE[m.preset])return;if(m.head===OLD[m.preset]){m.head=TPL.PRE[m.preset][1];if(JSON.stringify(m.facts)===JSON.stringify(TPL.facts('첫 인사')))m.facts=TPL.facts(m.preset);}else if(!o.facts)m.facts=TPL.facts(m.preset);}
 const HOST='https://moma71.github.io/logison-presentation/forms/mail/';
+const host=()=>{const h=(st.opt.host||'').trim();return /^https:\/\/\S+$/.test(h)?h.replace(/\/?$/,'/'):HOST;};
+// ── 글씨 크기: 칸마다 따로, 또는 서식 전체
+const ZMIN=.6,ZMAX=2.5,zk=k=>k==='all'?k:TPL.zkey(k,st.cur),zv=k=>D().z?.[zk(k)]||1,pc=k=>Math.round(zv(k)*100)+'%',NOZ=new Set(['qr','url','subj']);
+const canZ=k=>!NOZ.has(k)&&!(st.cur==='mail'&&k==='to');
+const sz=(k,l)=>`<span class="sz" role="group" aria-label="${e(l)} 글씨 크기"><button data-zf="${e(k)}" data-zd="-1" aria-label="${e(l)} 글씨 작게">가−</button><button class="pc" data-zf="${e(k)}" data-zd="0" data-zo="${e(k)}" title="누르면 원래 크기로" aria-label="${e(l)} 글씨 원래 크기로, 지금 ${pc(k)}">${pc(k)}</button><button data-zf="${e(k)}" data-zd="1" aria-label="${e(l)} 글씨 크게">가+</button></span>`;
+function resize(k,dir){const q=zk(k),v=dir?Math.max(ZMIN,Math.min(ZMAX,Math.round((zv(k)+dir*.1)*10)/10)):1;if(v===zv(k))return;push();lastPush=0;const z={...(D().z||{})};if(v===1)delete z[q];else z[q]=v;D().z=z;szSync();changed();}
+function szSync(){document.querySelectorAll('[data-zo]').forEach(x=>{x.textContent=pc(x.dataset.zo);x.setAttribute('aria-label',x.getAttribute('aria-label').replace(/\d+%/,pc(x.dataset.zo)));});}
 const labels={n:'품목',s:'규격',q:'수량',p:'단가',m:'비고'};
-const label=k=>{if(k.startsWith('co.'))return '회사 정보 · '+TPL.COF.find(f=>f.k===k).l+' (모든 서식에 적용)';if(k.startsWith('facts.')){const [,i,p]=k.split('.');return `정보 ${+i+1}번째 칸 ${p==='l'?'이름':'내용'}`;}if(k.startsWith('items.')){const [,i,p]=k.split('.');return `${+i+1}번째 줄 ${labels[p]}`;}return T().fields.find(f=>f.k===k)?.l||k;};
+const label=k=>{if(k.startsWith('co.'))return '회사 정보 · '+TPL.COF.find(f=>f.k===k).l+' (모든 서식에 적용)';if(k.startsWith('extra.')){const [,i,p]=k.split('.');return `추가 칸 ${+i+1} ${p==='l'?'이름':'내용'}`;}if(k.startsWith('facts.')){const [,i,p]=k.split('.');return `정보 ${+i+1}번째 칸 ${p==='l'?'이름':'내용'}`;}if(k.startsWith('items.')){const [,i,p]=k.split('.');return `${+i+1}번째 줄 ${labels[p]}`;}return T().fields.find(f=>f.k===k)?.l||k;};
 async function raster(svg,w,h,type='image/png'){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL(type,.92);}finally{URL.revokeObjectURL(u);}}
-const local=n=>MAILART[n],hosted=n=>st.opt.img==='인터넷 주소'?HOST+n:MAILART[n],mailHtml=src=>MAIL[st.cur](D(),st.co,src);
+const local=n=>MAILART[n],hosted=n=>st.opt.img==='인터넷 주소'?host()+n:MAILART[n],mailHtml=src=>MAIL.size(MAIL[st.cur](D(),st.co,src),TPL.K(D(),st.cur));
 const used=()=>{const s=new Set();mailHtml(n=>(s.add(n),n));return [...s];};
 // ── 그리기
 $('tabs').innerHTML=TPL.list.map(t=>`<button role="tab" id="tab-${t.id}" data-t="${t.id}"><span class="th"></span>${t.n}</button>`).join('');
@@ -2915,15 +2956,16 @@ function view(){
    const hot=Object.entries(p.hot).map(([k,[x,y,w,h]])=>`<rect class="hot" data-f="${e(k)}" x="${x-.6}" y="${y-.3}" width="${Math.max(w,2)+1.2}" height="${h+.6}" rx=".6"/>`).join('');
    const gd=g?`<g fill="none" stroke-width="1.2" pointer-events="none"><rect x="0" y="0" width="${p.W}" height="${p.H}" stroke="#D0021B" vector-effect="non-scaling-stroke"/><rect x="${m}" y="${m}" width="${p.W-2*m}" height="${p.H-2*m}" stroke="#0A7BD6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></g>`:'';
    return `<div class="pg" style="${p.W===90?'flex:1 1 380px;max-width:520px':`width:${w}px`}"><small>${p.name}</small>${ENG.svg(p,{bleed:g?B:0,extra:gd+hot})}</div>`;}).join('');}
- warn=[...new Set(pages.flatMap(p=>p.warn))];const wb=$('wn');if(wb)wb.textContent=t.mail?'':warn.join(' ');
+ warn=[...new Set([...pages.flatMap(p=>p.warn),...pages.flatMap(p=>[...p.full]).filter(k=>zv(k)*zv('all')>1).map(k=>`‘${label(k).replace(/^회사 정보 · | \(.*/g,'')}’ 글씨는 자리 폭이 꽉 차서 더 커지지 않습니다.`)])];const wb=$('wn');if(wb)wb.textContent=t.mail?'':warn.join(' ');
 }
 const cutName=s=>String(s||'').replace(/[\\/:*?"<>|\r\n]+/g,' ').trim().slice(0,40)||'서식';
 const fname=(t,d)=>`LOGISON_${t.n.replace(/ /g,'')}_${cutName(t.file(d))}`;
 function side(){
  const t=T();$('tn').textContent=t.n;$('ts').textContent=t.size;$('gl').hidden=!!t.mail;
  $('out').innerHTML=t.mail?`<button class="go" data-o="copy">메일에 붙여넣기용 복사</button><div class="sub">${t.id==='mail'?'<button class="b" data-o="subj">제목 복사</button>':''}<button class="b" data-o="kit">이메일 꾸러미 (.zip)</button><button class="b" data-o="html">HTML</button><button class="b" data-o="logo">그림 파일</button><button class="b" data-o="ai">AI 그림</button></div><p id="msg" role="status"></p>`:`<button class="go" data-o="ai">AI 파일 받기</button><div class="sub"><button class="b" data-o="pdf">PDF</button><button class="b" data-o="svg">SVG</button><button class="b" data-o="png">PNG</button></div><p id="msg" role="status"></p>${t.id==='card'||t.id==='idcard'?'<p class="hint" style="margin:8px 0 0">앞면과 뒷면이 각각 AI 파일로 나뉘어 압축 파일 하나에 담깁니다.</p>':''}<p class="warn" id="wn"></p>`;
+ hotNow=new Set(t.draw(D(),st.co).flatMap(p=>Object.keys(p.hot)));$('zall').innerHTML=`<b>글씨 크기 (이 서식 전체)</b>${sz('all','이 서식 전체')}`;
  $('form').innerHTML=t.fields.map(f=>field(f)).join('');
- $('dBatch').hidden=!t.batch;$('batch').value=st.batch;$('dOpt').hidden=!!t.mail;$('dImg').hidden=!t.mail;$('img').innerHTML=`<div class="seg">${['인터넷 주소','메일에 포함'].map(o=>`<button data-opt="img" data-v="${o}" aria-pressed="${st.opt.img===o}">${o}</button>`).join('')}</div><p class="hint" style="margin-top:8px">인터넷 주소는 Gmail 서명까지 그림이 보이는 방식입니다. 받는 분의 메일이 외부 그림을 막아 두었을 때만 ‘메일에 포함’을 써 보세요.</p>`;
+ $('dBatch').hidden=!t.batch;$('batch').value=st.batch;$('dOpt').hidden=!!t.mail;$('dImg').hidden=!t.mail;$('img').innerHTML=`<div class="seg">${['인터넷 주소','메일에 포함'].map(o=>`<button data-opt="img" data-v="${o}" aria-pressed="${st.opt.img===o}">${o}</button>`).join('')}</div><p class="hint" style="margin-top:8px">인터넷 주소는 Gmail 서명까지 그림이 보이는 방식입니다. 받는 분의 메일이 외부 그림을 막아 두었을 때만 ‘메일에 포함’을 써 보세요.</p>${st.opt.img==='인터넷 주소'?`<div class="f"><label for="host">그림이 올라간 주소</label><input id="host" value="${e(st.opt.host||'')}" placeholder="${HOST}" autocomplete="off"></div><p class="hint">비워 두면 지금 주소를 씁니다. 회사 서버로 그림을 옮겼을 때만 그 폴더 주소(https://로 시작)를 넣으세요.</p>`:''}`;
  $('co').innerHTML=TPL.COF.map(field).join('');coHint();
  const B=bleed(t);$('opt').innerHTML=`<div class="f"><span class="l">글자 처리</span><div class="seg">${['윤곽선','고칠 수 있는 글자'].map(o=>`<button data-opt="text" data-v="${o}" aria-pressed="${st.opt.text===o}">${o}</button>`).join('')}</div></div><p class="hint">${st.opt.text==='윤곽선'?'서체가 없는 컴퓨터나 인쇄소에서도 똑같이 보입니다. 글자는 도형이라 내용은 이 화면에서 고치세요.':'일러스트레이터에서 글자를 고칠 수 있습니다. <a href="https://github.com/IBM/plex/releases">IBM Plex Sans KR·IBM Plex Mono</a>를 먼저 설치해야 모양이 바뀌지 않습니다.'}</p><div class="f"><span class="l">재단 여분 (사방)</span><div class="seg">${[0,1,2,3].map(o=>`<button data-opt="bleed" data-v="${o}" aria-pressed="${B===o}">${o}mm</button>`).join('')}</div></div><p class="hint">인쇄소마다 다르니 주문서의 작업 크기에 맞추세요.</p><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="marks" ${st.opt.marks?'checked':''}> 재단선도 파일에 넣기</label>`;
  $('guide').hidden=!t.mail;if(t.mail)guide();
@@ -2934,13 +2976,15 @@ function field(f){
  const id='f-'+(f.k.startsWith('co.')?f.k:st.cur+'.'+f.k).replace(/\./g,'-'),v=get(f.k)??'';
  if(f.type==='seg')return `<div class="f"><span class="l">${f.l}</span><div class="seg">${f.opts.map(o=>`<button data-k="${f.k}" data-v="${e(o)}" aria-pressed="${o===v}">${o}</button>`).join('')}</div></div>`;
  if(f.type==='style')return `<div class="f"><span class="l">${f.l}</span><div class="sty">${f.opts.map(o=>{const p=T().draw({...D(),style:o},st.co)[0],h=Math.min(p.H,p.W*1.15);return `<button data-k="style" data-v="${o}" aria-pressed="${o===v}">${ENG.svg(p).replace(/viewBox="[^"]*"/,`viewBox="0 0 ${p.W} ${h}"`)}${o}</button>`;}).join('')}</div></div>`;
- if(f.type==='facts')return D().style==='기본'?'':`<div class="f"><span class="l">${f.l}</span>${D().facts.map((q,i)=>`<div class="fx">${['l','v'].map(p=>`<input id="f-mail-facts-${i}-${p}" data-k="facts.${i}.${p}" value="${e(q[p])}" aria-label="${i+1}번째 칸 ${p==='l'?'이름':'내용'}">`).join('')}</div>`).join('')}</div>`;
+ if(f.type==='extra')return `<div class="f"><span class="l">${f.l}${D().extra.length?sz('extra','추가 칸'):''}</span>${D().extra.map((q,i)=>`<div class="fx xt"><input id="f-extra-${i}-l" data-k="extra.${i}.l" value="${e(q.l)}" aria-label="${i+1}번째 추가 칸 이름" placeholder="이름"><input id="f-extra-${i}-v" data-k="extra.${i}.v" value="${e(q.v)}" aria-label="${i+1}번째 추가 칸 내용" placeholder="내용"><button data-xdel="${i}" aria-label="${i+1}번째 추가 칸 지우기">×</button></div>`).join('')}${D().extra.length<3?'<div class="sub"><button class="b" data-xadd>칸 더하기</button></div>':''}<p class="hint" style="margin-top:8px">팩스, 카카오톡, 자격 같은 항목을 연락처 아래에 3개까지 더할 수 있습니다. 예: F / 031-000-0000</p></div>`;
+ if(f.type==='facts')return D().style==='기본'?'':`<div class="f"><span class="l">${f.l}${sz('facts','정보 3칸')}</span>${D().facts.map((q,i)=>`<div class="fx">${['l','v'].map(p=>`<input id="f-mail-facts-${i}-${p}" data-k="facts.${i}.${p}" value="${e(q[p])}" aria-label="${i+1}번째 칸 ${p==='l'?'이름':'내용'}">`).join('')}</div>`).join('')}</div>`;
  if(f.type==='preset')return `<div class="f"><span class="l">${f.l}</span><div class="seg">${Object.keys(TPL.PRE).map(o=>`<button data-pre="${o}" aria-pressed="${o===v}">${o}</button>`).join('')}</div></div>`;
  if(f.type==='photo')return `<div class="f"><label for="photo">${f.l}</label><input type="file" id="photo" accept="image/*">${v?'<div class="sub"><button class="b" data-k="photo" data-v="">사진 빼기</button></div>':''}</div>`;
- if(f.type==='items')return `<div class="f"><span class="l">${f.l}</span>${D().items.map((it,i)=>`<div class="it"><div class="a"><input id="f-${st.cur}-items-${i}-n" data-k="items.${i}.n" value="${e(it.n)}" aria-label="품목" placeholder="품목"><button data-del="${i}" aria-label="${i+1}번째 줄 지우기">×</button></div>${[['s','규격','c2'],['q','수량','c2'],['p','단가','c2'],['m','비고','a']].map(([k,l,c])=>`<input class="${c==='a'?'':c}" ${c==='a'?'style="grid-column:span 6"':''} id="f-${st.cur}-items-${i}-${k}" data-k="items.${i}.${k}" value="${e(it[k])}" aria-label="${l}" placeholder="${l}"${/[qp]/.test(k)?' inputmode="decimal"':''}>`).join('')}</div>`).join('')}<div class="sub"><button class="b" data-add>품목 한 줄 더하기</button></div><p class="hint" style="margin-top:8px">엑셀에서 품목, 규격, 수량, 단가, 비고를 복사해 품목 칸에 붙여 넣으면 여러 줄이 한 번에 채워집니다.</p></div>`;
- return `<div class="f"><label for="${id}">${f.l}</label>${f.type==='area'?`<textarea id="${id}" data-k="${f.k}" rows="${f.rows}">${e(v)}</textarea>`:`<input id="${id}" data-k="${f.k}" value="${e(v)}" placeholder="${e(f.ph||'')}" autocomplete="off">`}</div>`;
+ if(f.type==='items')return `<div class="f"><span class="l">${f.l}${sz('items','품목 표')}</span>${D().items.map((it,i)=>`<div class="it"><div class="a"><input id="f-${st.cur}-items-${i}-n" data-k="items.${i}.n" value="${e(it.n)}" aria-label="품목" placeholder="품목"><button data-del="${i}" aria-label="${i+1}번째 줄 지우기">×</button></div>${[['s','규격','c2'],['q','수량','c2'],['p','단가','c2'],['m','비고','a']].map(([k,l,c])=>`<input class="${c==='a'?'':c}" ${c==='a'?'style="grid-column:span 6"':''} id="f-${st.cur}-items-${i}-${k}" data-k="items.${i}.${k}" value="${e(it[k])}" aria-label="${l}" placeholder="${l}"${/[qp]/.test(k)?' inputmode="decimal"':''}>`).join('')}</div>`).join('')}<div class="sub"><button class="b" data-add>품목 한 줄 더하기</button></div><p class="hint" style="margin-top:8px">엑셀에서 품목, 규격, 수량, 단가, 비고를 복사해 품목 칸에 붙여 넣으면 여러 줄이 한 번에 채워집니다.</p></div>`;
+ const co=f.k.startsWith('co.'),zz=canZ(f.k)&&(!co||hotNow.has(TPL.zkey(f.k,st.cur)));
+ return `<div class="f"><div class="lr"><label for="${id}">${f.l}</label>${zz?sz(f.k,f.l):''}</div>${f.type==='area'?`<textarea id="${id}" data-k="${f.k}" rows="${f.rows}">${e(v)}</textarea>`:`<input id="${id}" data-k="${f.k}" value="${e(v)}" placeholder="${e(f.ph||'')}" autocomplete="off">`}</div>`;
 }
-let raf=0,tt=0;
+let raf=0,tt=0,hotNow=new Set();
 function changed(co){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{view();if(co)coHint();});clearTimeout(tt);tt=setTimeout(()=>{save();thumbs();},400);}
 function all(){closePop();thumbs();side();view();save();}
 function sync(k,v,from){document.querySelectorAll('[data-k]').forEach(x=>{if(x!==from&&x.dataset.k===k&&x.matches('input,textarea'))x.value=v;});}
@@ -2949,14 +2993,14 @@ function closePop(){$('pop').hidden=true;$('pop').innerHTML='';}
 function openPop(k,r){
  if(k==='photo'){$('photo').click();return;}
  const P=$('pop'),L=$('left').getBoundingClientRect(),v=get(k)??'',ar=T().fields.find(f=>f.k===k)?.type==='area';
- P.innerHTML=`<label for="popIn">${e(label(k))}</label>${ar?`<textarea id="popIn" data-k="${e(k)}" rows="6">${e(v)}</textarea>`:`<input id="popIn" data-k="${e(k)}" value="${e(v)}" autocomplete="off">`}<div class="r"><button class="b" data-close style="flex:none">완료</button></div>`;
+ P.innerHTML=`<label for="popIn">${e(label(k))}</label>${ar?`<textarea id="popIn" data-k="${e(k)}" rows="6">${e(v)}</textarea>`:`<input id="popIn" data-k="${e(k)}" value="${e(v)}" autocomplete="off" placeholder="${e(T().fields.find(f=>f.k===k)?.ph||'')}">`}<div class="r">${canZ(k)?`<span class="zl">글씨 크기</span>${sz(k,label(k).replace(/ \(.*/,''))}`:''}<button class="b" data-close style="flex:none">완료</button></div>`;
  P.hidden=false;const w=P.offsetWidth;P.style.left=Math.max(8,Math.min(r.left-L.left,L.width-w-8))+'px';P.style.top=(r.bottom-L.top+8)+'px';const i=$('popIn');i.focus({preventScroll:true});i.select();P.scrollIntoView({block:'nearest'});
 }
 $('view').addEventListener('click',ev=>{const h=ev.target.closest('[data-f]');if(ev.target.closest('a'))ev.preventDefault();if(h)openPop(h.dataset.f,h.getBoundingClientRect());else closePop();});
 $('pop').addEventListener('click',ev=>ev.target.closest('[data-close]')&&closePop());
 $('pop').addEventListener('keydown',ev=>{if(ev.key==='Escape'||(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&!ev.isComposing))closePop();});
 // ── 입력
-document.addEventListener('input',ev=>{const x=ev.target;if(x.id==='batch'){st.batch=x.value;save();return;}const k=x.dataset?.k;if(!k)return;push();put(k,x.value);sync(k,x.value,x);changed(k.startsWith('co.'));});
+document.addEventListener('input',ev=>{const x=ev.target;if(x.id==='batch'){st.batch=x.value;save();return;}if(x.id==='host'){st.opt.host=x.value;save();return;}const k=x.dataset?.k;if(!k)return;push();put(k,x.value);sync(k,x.value,x);changed(k.startsWith('co.'));});
 document.addEventListener('paste',ev=>{const k=ev.target.dataset?.k;if(!/^items\.\d+\.n$/.test(k||''))return;const s=ev.clipboardData.getData('text');if(!s.includes('\t'))return;ev.preventDefault();push();const i=+k.split('.')[1];const R=s.replace(/\r/g,'').split('\n').filter(l=>l.trim()).map(l=>{const [n='',s='',q='',p='',m='']=l.split('\t').map(c=>c.trim());return{n,s,q,p,m};});D().items.splice(i,1,...R);side();view();save();});
 document.addEventListener('change',async ev=>{const x=ev.target;
  if(x.id==='guideOn')view();
@@ -2969,6 +3013,9 @@ document.addEventListener('click',ev=>{const x=ev.target.closest('button');if(!x
  else if(a.opt){push();if(a.opt==='bleed')st.opt.bleed[st.cur]=+a.v;else st.opt[a.opt]=a.v;side();view();save();}
  else if(a.del){push();D().items.splice(+a.del,1);side();view();save();}
  else if(a.add!==undefined){push();D().items.push({n:'',s:'',q:'',p:'',m:''});side();view();save();$(`f-${st.cur}-items-${D().items.length-1}-n`).focus();}
+ else if(a.zf)resize(a.zf,+a.zd);
+ else if(a.xadd!==undefined){push();D().extra.push({l:'',v:''});side();view();save();$(`f-extra-${D().extra.length-1}-l`).focus();}
+ else if(a.xdel){push();D().extra.splice(+a.xdel,1);all();}
  else if(a.g){gi=+a.g;guide();}
  else if(a.o)output(a.o,x);
  else if(x.id==='undo'){const h=hist.pop();lastPush=0;if(h){load(JSON.parse(h));all();}else say('되돌릴 내용이 없습니다.');}
